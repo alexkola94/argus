@@ -37,6 +37,29 @@ stage=summarize
 python3 pipeline/summarize.py --week "$WEEK" --limit 20
 stage=build_issue
 python3 pipeline/build_issue.py --week "$WEEK" --limit 15
+
+# --- PM review gate (2026-09-04): one critic, argus lens. Blocks only on KILL. ---
+stage=review
+python3 - "$WEEK" <<'PY' > /tmp/argus-review.txt
+import json, sys
+w = sys.argv[1]
+d = json.load(open('data/issues/%s.json' % w))
+txt = d.get('editorial', '') or ''
+for it in d.get('items', [])[:12]:
+    txt += '\n- %s: %s' % (it.get('greek_title') or it.get('title') or '', (it.get('greek_summary') or '')[:300])
+print(txt[:3000])
+PY
+srv-opp-review /tmp/argus-review.txt --kind article --site argus > /tmp/argus-review.out 2>&1 && rc=0 || rc=$?
+if [ "$rc" = "3" ]; then
+  trap - ERR
+  log "review: KILL — abort publish"
+  notify "Review gate KILL το τεύχος $WEEK — δεν δημοσιεύτηκε. Δες /tmp/argus-review.out"
+  exit 1
+elif [ "$rc" != "0" ]; then
+  log "review: rc=$rc (publishing anyway)"
+else
+  log "review: ship"
+fi
 stage=render
 python3 pipeline/render.py
 
