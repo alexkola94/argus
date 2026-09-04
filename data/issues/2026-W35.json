@@ -1,0 +1,249 @@
+{
+  "number": 2,
+  "week": "2026-W35",
+  "date_from": "2026-08-23T21:00:00+00:00",
+  "date_to": "2026-08-30T21:00:00+00:00",
+  "published_at": "2026-08-30T03:09:59.817911+00:00",
+  "status": "published",
+  "editorial": "Αυτή την εβδομάδα, η θεματολογία κινήθηκε γύρω από δύο βασικούς άξονες: τα πρακτικά εργαλεία τεχνητής νοημοσύνης για δημιουργούς και προγραμματιστές, και τις ευρύτερες συζητήσεις για την ηθική, την κουλτούρα και την πολιτική διάσταση της τεχνολογίας. Ξεχωρίζουν οι ανοιχτού κώδικα λύσεις όπως το StemDeck και τα AI Engineer Notebooks, που δίνουν πρόσβαση σε ισχυρές δυνατότητες χωρίς εξάρτηση από κλειστά οικοσυστήματα, ενώ παράλληλα αναδεικνύονται προβλήματα όπως τα ψευδή αιτήματα πνευματικών δικαιωμάτων και η υπερφόρτωση έργων με χαμηλής ποιότητας συνεισφορές. Παράλληλα, η είδηση για την ενίσχυση της πολιτικής επιρροής της Nvidia και η ψηφοφορία του Debian για «υπεύθυνη χρήση» γενετικής τεχνητής νοημοσύνης δείχνουν ότι ο κλάδος ωριμάζει και καλείται να ισορροπήσει ανάμεσα στην καινοτομία, τη διαφάνεια και τη λογοδοσία.",
+  "items": [
+    {
+      "id": "0110e72feee352c4",
+      "source": "hackernews",
+      "url": "https://github.com/stemdeckapp/stemdeck",
+      "title": "StemDeck, a free, open-source and local AI stem separator",
+      "greek_title": "StemDeck: Ένα δωρεάν, ανοιχτού κώδικα και τοπικό εργαλείο διαχωρισμού ηχητικών stems με AI",
+      "greek_summary": "Το StemDeck είναι μια δωρεάν και ανοιχτού κώδικα εφαρμογή που επιτρέπει τον τοπικό διαχωρισμό μουσικών κομματιών σε επιμέρους στοιχεία (φωνητικά, τύμπανα, μπάσο κ.λπ.) χρησιμοποιώντας τεχνητή νοημοσύνη. Η σημασία του έγκειται στο ότι προσφέρει μια προσβάσιμη και ιδιωτική λύση, καθώς η επεξεργασία γίνεται εξ ολοκλήρου στον υπολογιστή του χρήστη, χωρίς ανάγκη αποστολής δεδομένων σε cloud υπηρεσίες.",
+      "topics": [
+        "audio separation",
+        "open source",
+        "local AI",
+        "stem separation"
+      ],
+      "technical": true,
+      "published_at": "2026-08-29T01:24:13+00:00",
+      "media": null
+    },
+    {
+      "id": "ebc75e4d00edcd9c",
+      "source": "hackernews",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/",
+      "title": "Gemini-3.5-Transcribe",
+      "greek_title": "Gemini 3.5 Transcribe: Νέο μοντέλο μεταγραφής ομιλίας από την Google",
+      "greek_summary": "Το άρθρο παρουσιάζει το Gemini 3.5 Transcribe, ένα νέο μοντέλο μεταγραφής ομιλίας που βασίζεται στην οικογένεια Gemini 3.5. Το μοντέλο υπόσχεται βελτιωμένη ακρίβεια και κατανόηση συμφραζομένων σε σχέση με προηγούμενες λύσεις, στοχεύοντας σε εφαρμογές όπως συναντήσεις και ανάλυση πολυμέσων. Η σημασία του έγκειται στην ενσωμάτωση προηγμένων γλωσσικών δυνατοτήτων σε εργαλεία μεταγραφής, ανεβάζοντας τον πήχη για την ακρίβεια και την ευφυΐα τέτοιων συστημάτων.",
+      "topics": [
+        "models",
+        "speech-to-text",
+        "google",
+        "gemini"
+      ],
+      "technical": true,
+      "published_at": "2026-08-27T18:03:42+00:00",
+      "media": null
+    },
+    {
+      "id": "6472bbcb1287f6d6",
+      "source": "hackernews",
+      "url": "https://newsletter.eng-leadership.com/p/good-culture-is-the-biggest-productivity",
+      "title": "Good Culture Is the Biggest Productivity Hack, Not AI",
+      "greek_title": "Η Καλή Κουλτούρα Είναι το Μεγαλύτερο Χάκ Παραγωγικότητας, Όχι η Τεχνητή Νοημοσύνη",
+      "greek_summary": "Το άρθρο υποστηρίζει ότι η εταιρική κουλτούρα και το υγιές εργασιακό περιβάλλον έχουν μεγαλύτερο αντίκτυπο στην παραγωγικότητα από ό,τι τα εργαλεία τεχνητής νοημοσύνης. Η σημασία του έγκειται στο ότι μετατοπίζει την προσοχή από τις τεχνολογικές λύσεις στην ανθρώπινη διάσταση της εργασίας, τονίζοντας πως η τεχνολογία δεν μπορεί να αντισταθμίσει ένα δυσλειτουργικό οργανωτικό πλαίσιο.",
+      "topics": [
+        "culture",
+        "productivity",
+        "AI"
+      ],
+      "technical": false,
+      "published_at": "2026-08-29T17:19:47+00:00",
+      "media": null
+    },
+    {
+      "id": "df33b5c46b3bf38c",
+      "source": "hackernews",
+      "url": "https://lwn.net/Articles/1091231/",
+      "title": "Debian votes to allow \"responsible use of generative AI\"",
+      "greek_title": "Το Debian ψηφίζει υπέρ της \"υπεύθυνης χρήσης γενετικής τεχνητής νοημοσύνης\"",
+      "greek_summary": "Η κοινότητα του Debian ενέκρινε με ψηφοφορία ένα γενικό ψήφισμα που επιτρέπει τη χρήση εργαλείων γενετικής τεχνητής νοημοσύνης, εφόσον γίνεται με υπεύθυνο τρόπο. Η απόφαση αυτή έχει σημασία γιατί θέτει ένα πλαίσιο για το πώς μια μεγάλη διανομή Linux μπορεί να ενσωματώσει ή να αξιοποιήσει τέτοια εργαλεία, επηρεάζοντας μελλοντικές πρακτικές ανάπτυξης και συντήρησης λογισμικού.",
+      "topics": [
+        "debian",
+        "generative ai",
+        "policy"
+      ],
+      "technical": false,
+      "published_at": "2026-08-29T14:02:10+00:00",
+      "media": null
+    },
+    {
+      "id": "3d1a94f342fcd599",
+      "source": "hackernews",
+      "url": "https://blog.luanti.org/2026/08/27/luanti-dmca-tracer-ai/",
+      "title": "Luanti removed from Google Play due to baseless AI copyright notice",
+      "greek_title": "Luanti removed from Google Play due to baseless AI copyright notice",
+      "greek_summary": "```json\n{\n  \"greek_title\": \"Το Luanti αφαιρέθηκε από το Google Play λόγω αβάσιμης ειδοποίησης πνευματικών δικαιωμάτων από AI\",\n  \"greek_summary\": \"Το άρθρο αναφέρει ότι η εφαρμογή Luanti αφαιρέθηκε από το Google Play εξαιτίας μιας εσφαλμένης καταγγελίας παραβίασης πνευματικών δικαιωμάτων που πιθανότατα δημιουργήθηκε από σύστημα τεχνητής νοημοσύνης. Το περιστατικό αναδεικνύει τον κίνδυνο αυτοματοποιημένων συστημάτων ελέγχου περιεχομένου να επιβάλλουν κυρώσεις χωρίς ανθρώπινη επαλήθευση, επηρεάζον",
+      "topics": [],
+      "technical": false,
+      "published_at": "2026-08-28T06:33:57+00:00",
+      "media": null
+    },
+    {
+      "id": "bc4e85f2709accbd",
+      "source": "hackernews",
+      "url": "https://neilalexander.dev/2026/06/30/flooding-contributions",
+      "title": "Please stop flooding our projects with AI slop to furnish your CV",
+      "greek_title": "Please stop flooding our projects with AI slop to furnish your CV",
+      "greek_summary": "```json\n{\n  \"greek_title\": \"Σταματήστε να κατακλύζετε τα projects μας με σκουπίδια τεχνητής νοημοσύνης για να γεμίσετε το βιογραφικό σας\",\n  \"greek_summary\": \"Το άρθρο καταγγέλλει την αυξανόμενη τάση προγραμματιστών να υποβάλλουν μαζικά χαμηλής ποιότητας, αυτόματα παραγόμενες συνεισφορές (AI slop) σε έργα ανοιχτού κώδικα, με μοναδικό σκοπό να εμπλουτίσουν το βιογραφικό τους. Αυτό δημιουργεί σημαντικό φόρτο εργασίας στους συντηρητές των έργων, οι οποίοι πρέπει να φιλτράρουν και να απορρίπτουν αυτ",
+      "topics": [],
+      "technical": false,
+      "published_at": "2026-08-28T03:49:33+00:00",
+      "media": null
+    },
+    {
+      "id": "88e336f93728da40",
+      "source": "hackernews",
+      "url": "https://www.terminal-bench-science.ai/announcement",
+      "title": "Terminal-Bench-Science: Evaluating AI agents on scientific research workflows",
+      "greek_title": "Terminal-Bench-Science: Αξιολόγηση πρακτόρων τεχνητής νοημοσύνης σε ροές επιστημονικής έρευνας",
+      "greek_summary": "Το Terminal-Bench-Science είναι ένα νέο benchmark που αξιολογεί την ικανότητα των AI agents να εκτελούν πολύπλοκες επιστημονικές ροές εργασίας μέσω τερματικού. Εστιάζει σε ρεαλιστικά σενάρια έρευνας, όπως ανάλυση δεδομένων και εκτέλεση πειραμάτων, αποκαλύπτοντας τα όρια των σημερινών μοντέλων σε πρακτικά επιστημονικά καθήκοντα. Η σημασία του έγκειται στην προώθηση της ανάπτυξης πιο αξιόπιστων και ικανών συστημάτων AI για την επιτάχυνση της επιστημονικής ανακάλυψης.",
+      "topics": [
+        "benchmark",
+        "AI agents",
+        "scientific research",
+        "terminal",
+        "evaluation"
+      ],
+      "technical": true,
+      "published_at": "2026-08-28T00:06:51+00:00",
+      "media": null
+    },
+    {
+      "id": "a0b834204cb60c86",
+      "source": "hackernews",
+      "url": "https://github.com/calmrocks/ai-engineer-notebooks",
+      "title": "AI Engineer Notebooks – free, framework-free RAG/agents/evals on Colab",
+      "greek_title": "Σημειωματάρια AI Engineer – δωρεάν, χωρίς framework RAG/agents/evals στο Colab",
+      "greek_summary": "Το άρθρο παρουσιάζει μια συλλογή από δωρεάν σημειωματάρια Colab που υλοποιούν τεχνικές RAG, agents και αξιολόγησης χωρίς τη χρήση εξειδικευμένων frameworks. Έχει σημασία γιατί επιτρέπει σε προγραμματιστές να κατανοήσουν και να πειραματιστούν με βασικές αρχές της τεχνητής νοημοσύνης χρησιμοποιώντας μόνο βασικές βιβλιοθήκες, μειώνοντας την πολυπλοκότητα και το κόστος εκμάθησης.",
+      "topics": [
+        "RAG",
+        "agents",
+        "Colab",
+        "evaluation"
+      ],
+      "technical": true,
+      "published_at": "2026-08-27T21:46:39+00:00",
+      "media": null
+    },
+    {
+      "id": "48e514bec26bad33",
+      "source": "hackernews",
+      "url": "https://news.bgov.com/bloomberg-government-news/nvidia-starts-a-pac-as-ai-chip-maker-buids-influence-force-in-dc",
+      "title": "Nvidia Starts Pac as AI Chip Maker Builds DC Influence Force",
+      "greek_title": "Η Nvidia ενισχύει την πολιτική της επιρροή στην Ουάσιγκτον καθώς εξελίσσεται σε κολοσσό των AI chips",
+      "greek_summary": "Η Nvidia δημιουργεί επιτροπή πολιτικής δράσης (PAC) για να ενισχύσει την επιρροή της στην αμερικανική πρωτεύουσα, καθώς η εταιρεία αποκτά ολοένα και πιο κεντρικό ρόλο στην αγορά των τσιπ τεχνητής νοημοσύνης. Η κίνηση αυτή αποσκοπεί στη διαμόρφωση νομοθετικών και ρυθμιστικών πλαισίων που επηρεάζουν την ανάπτυξη και εξαγωγή τεχνολογιών AI. Έχει σημασία γιατί δείχνει πώς οι μεγάλοι παίκτες του κλάδου επιδιώκουν να επηρεάσουν πολιτικές αποφάσεις σε θέματα όπως οι εξαγωγικοί περιορισμοί και η χρηματοδότηση της έρευνας.",
+      "topics": [
+        "nvidia",
+        "lobbying",
+        "ai policy",
+        "chips"
+      ],
+      "technical": false,
+      "published_at": "2026-08-27T18:34:40+00:00",
+      "media": null
+    },
+    {
+      "id": "dc38210b72551afd",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2608.27455",
+      "title": "CritICL: Inference-Time Weak-to-Strong Generalization from Small Language Model Failure Modes",
+      "greek_title": "CritICL: Γενίκευση Από Αδύναμα σε Ισχυρά Μοντέλα κατά τον Χρόνο Εξαγωγής Συμπερασμάτων από Μοτίβα Αποτυχίας Μικρών Γλωσσικών Μοντέλων",
+      "greek_summary": "Το άρθρο παρουσιάζει το CritICL, ένα πλαίσιο που βελτιώνει τη λογική σκέψη μεγάλων γλωσσικών μοντέλων αξιοποιώντας τα μοτίβα αποτυχίας μικρότερων μοντέλων ως παραδείγματα κριτικής, αντί να τα απορρίπτει. Η μέθοδος πετυχαίνει επιδόσεις ανταγωνιστικές ή ανώτερες από τεχνικές κλιμάκωσης χρόνου εξαγωγής συμπερασμάτων, αλλά με σημαντικά λιγότερες γενιές και χαμηλότερο υπολογιστικό κόστος.",
+      "topics": [
+        "inference-time scaling",
+        "weak-to-strong generalization",
+        "in-context learning",
+        "failure modes",
+        "LLM reasoning"
+      ],
+      "technical": true,
+      "published_at": "2026-08-26T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "b61b57d2ebb050c5",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2608.27123",
+      "title": "EditaLive! Unified Character Video Editing for Live Streaming",
+      "greek_title": "EditaLive! Ενιαία Επεξεργασία Βίντεο Χαρακτήρων για Ζωντανή Μετάδοση",
+      "greek_summary": "Το άρθρο παρουσιάζει το EditaLive, ένα νέο πλαίσιο για την επεξεργασία βίντεο ανθρώπινων χαρακτήρων σε πραγματικό χρόνο κατά τη ζωντανή μετάδοση, αντιμετωπίζοντας προβλήματα όπως η ασυνέπεια εκφράσεων προσώπου και η υψηλή καθυστέρηση. Η σημασία του έγκειται στο ότι επιτρέπει την άμεση, καθοδηγούμενη από οδηγίες τροποποίηση της εμφάνισης ενός ατόμου σε ζωντανή ροή, διατηρώντας πιστά τις εκφράσεις του και επιτυγχάνοντας χαμηλή καθυστέρηση, κάτι που δεν ήταν εφικτό με τις προηγούμενες μεθόδους.",
+      "topics": [
+        "video editing",
+        "live streaming",
+        "character animation",
+        "diffusion models",
+        "real-time inference"
+      ],
+      "technical": true,
+      "published_at": "2026-08-26T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "29e1df500c517d0c",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2608.26530",
+      "title": "PILOT in the Loop: Live Self-Improvement for Long-Horizon Agents",
+      "greek_title": "PILOT in the Loop: Live Self-Improvement for Long-Horizon Agents",
+      "greek_summary": "```json\n{\n  \"greek_title\": \"PILOT στον Βρόχο: Ζωντανή Αυτοβελτίωση για Πράκτορες Μακρού Ορίζοντα\",\n  \"greek_summary\": \"Η εργασία παρουσιάζει το PILOT, ένα σύστημα επίβλεψης-εργάτη που επιτρέπει τη ζωντανή αυτοβελτίωση πρακτόρων κατά τη διάρκεια της εκτέλεσης, επιτρέποντας στον επιβλέποντα να ανακατευθύνει τον ενεργό εργάτη και να εξάγει άμεσα επαναχρησιμοποιήσιμες δεξιότητες από την εμπειρία. Το σύστημα επιτυγχάνει σημαντικές βελτιώσεις στην απόδοση, καταλαμβάνοντας την πρώτη θέση σε πέντε από έ",
+      "topics": [],
+      "technical": true,
+      "published_at": "2026-08-26T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "3417bffb771979bf",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2608.26809",
+      "title": "Thinking on Shots: Consistent Multi-Shot Video Editing with Agentic Reasoning",
+      "greek_title": "Thinking on Shots: Consistent Multi-Shot Video Editing with Agentic Reasoning",
+      "greek_summary": "```json\n{\n  \"greek_title\": \"Σκέψη σε Λήψεις: Συνεπής Επεξεργασία Βίντεο Πολλαπλών Λήψεων με Πρακτορική Συλλογιστική\",\n  \"greek_summary\": \"Η εργασία αντιμετωπίζει το πρόβλημα της επεξεργασίας μεγάλων βίντεο με πολλαπλές οδηγίες, όπου οι απλές στρατηγικές κατάτμησης αποτυγχάνουν, προκαλώντας κατακερματισμό οντοτήτων και διακοπή της χρονικής συνέχειας. Προτείνει ένα πρακτορικό πλαίσιο που συνδυάζει Μεγάλα Γλωσσικά Μοντέλα (LLMs) και Οπτικο-Γλωσσικά Μοντέλα (VLMs) για την αποσύνδεση λήψεων και την α",
+      "topics": [],
+      "technical": true,
+      "published_at": "2026-08-26T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "c0c5878d350f4387",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2608.27448",
+      "title": "TTPO: Test-Time Policy Optimization",
+      "greek_title": "TTPO: Test-Time Policy Optimization",
+      "greek_summary": "```json\n{\n  \"greek_title\": \"Βελτιστοποίηση Πολιτικής σε Χρόνο Δοκιμής (TTPO)\",\n  \"greek_summary\": \"Η εργασία προτείνει τη μέθοδο TTPO, η οποία επιτρέπει την εκπαίδευση μεγάλων γλωσσικών μοντέλων κατά τη διάρκεια της εξαγωγής συμπερασμάτων χωρίς ετικέτες, αντικαθιστώντας τις με ψευδο-ετικέτες πλειοψηφίας. Αντιμετωπίζει το πρόβλημα των λανθασμένων ψευδο-ετικετών με έναν ασύμμετρο στόχο που ενισχύει τις σωστές συμφωνίες και τιμωρεί τα σίγουρα λάθη, επιτυγχάνοντας επιδόσεις αντίστοιχες με μεθόδους π",
+      "topics": [],
+      "technical": true,
+      "published_at": "2026-08-26T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "5c85645c2628e99d",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2608.26993",
+      "title": "Aphanta: Diagnosing Task-Aligned Image-Edited Intermediates for Multimodal Reasoning",
+      "greek_title": "Aphanta: Diagnosing Task-Aligned Image-Edited Intermediates for Multimodal Reasoning",
+      "greek_summary": "```json\n{\n  \"greek_title\": \"Aphanta: Διάγνωση Ευθυγραμμισμένων με την Εργασία Ενδιάμεσων Εικόνων για Πολυτροπική Συλλογιστική\",\n  \"greek_summary\": \"Το άρθρο παρουσιάζει το Aphanta, ένα πλαίσιο αυτόματης ανακάλυψης εργασιών και κλειστού βρόχου διάγνωσης για τη σωλήνωση MLLM -> επεξεργαστής εικόνας -> MLLM, αξιολογώντας αν τα ενδιάμεσα οπτικά βήματα βελτιώνουν πραγματικά τη συλλογιστική. Η μελέτη δείχνει ότι η χρησιμότητα της επεξεργασίας εικόνας εξαρτάται έντονα από το είδος της εργασίας, με κέρδ",
+      "topics": [],
+      "technical": true,
+      "published_at": "2026-08-26T20:00:00+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 129,
+    "items_included": 15,
+    "technical": 10,
+    "per_source": {
+      "hackernews": 9,
+      "papers": 6
+    },
+    "videos_transcribed": 0,
+    "videos_total": 0,
+    "dropped": 0
+  }
+}

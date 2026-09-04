@@ -1,0 +1,13 @@
+[Unit]
+Description=Greek AI News weekly pipeline
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Nice=19
+IOSchedulingClass=idle
+MemoryMax=1500M
+ExecStart=/usr/bin/bash /home/deploy/apps/greek-ai-news/pipeline/run.sh
+TimeoutStartSec=3600

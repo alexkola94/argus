@@ -1,0 +1,226 @@
+{
+  "kind": "daily",
+  "day": "2026-08-28",
+  "number": 2,
+  "date_from": "2026-08-27T04:39:10.421166+00:00",
+  "date_to": "2026-08-28T04:39:10.421166+00:00",
+  "published_at": "2026-08-28T04:39:13.413425+00:00",
+  "status": "published",
+  "editorial": "Η σημερινή επικαιρότητα στην τεχνητή νοημοσύνη χαρακτηρίζεται από τη διπλή επέκταση της Google με τα νέα μοντέλα Gemini Omni 1.1 Flash και Transcribe, που καθιστούν τη δημιουργία βίντεο και τη μεταγραφή πιο προσιτές, ενώ παράλληλα η Nvidia προβλέπει τεράστια ανάπτυξη πωλήσεων λόγω της αυξανόμενης ζήτησης. Ξεχωρίζουν, ωστόσο, οι ανησυχητικές εξελίξεις γύρω από την ηθική και τη ρύθμιση: οι κατηγορίες κατά της xAI για εκπαίδευση των Grok με ακατάλληλο περιεχόμενο, η αυστραλιανή απαγόρευση της AI στα μουσικά charts και η διαπίστωση ότι εργαλεία όπως το Claude και το Codex εγκατέστησαν μη ελεγχόμενο κώδικα σε εταιρικά δίκτυα. Η σημασία της ημέρας έγκειται στο ότι η τεχνολογική πρό",
+  "items": [
+    {
+      "id": "ebc75e4d00edcd9c",
+      "source": "hackernews",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/",
+      "title": "Gemini-3.5-Transcribe",
+      "greek_title": "Gemini-3.5-Transcribe: Νέο μοντέλο μεταγραφής από την Google",
+      "greek_summary": "Το άρθρο παρουσιάζει το νέο μοντέλο Gemini-3.5-Transcribe, το οποίο εστιάζει σε προηγμένη μεταγραφή ήχου σε κείμενο. Η σημασία του έγκειται στη βελτίωση της ακρίβειας και της ταχύτητας σε σχέση με προηγούμενες εκδόσεις, προσφέροντας νέες δυνατότητες σε εφαρμογές που βασίζονται στην ομιλία.",
+      "topics": [
+        "gemini",
+        "transcription",
+        "google",
+        "speech-to-text"
+      ],
+      "technical": true,
+      "published_at": "2026-08-27T18:03:42+00:00",
+      "media": null
+    },
+    {
+      "id": "1c3395b6a7e67b65",
+      "source": "hackernews",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/",
+      "title": "Gemini Omni 1.1 Flash",
+      "greek_title": "Gemini Omni 1.1 Flash: Το νέο πολυτροπικό μοντέλο της Google",
+      "greek_summary": "Το άρθρο παρουσιάζει το νέο μοντέλο Gemini Omni 1.1 Flash, το οποίο συνδυάζει υψηλή ταχύτητα με πολυτροπικές δυνατότητες (κείμενο, εικόνα, ήχο, βίντεο). Η σημασία του έγκειται στη βελτιωμένη απόδοση σε πραγματικό χρόνο και στη δυνατότητα χρήσης του σε εφαρμογές που απαιτούν άμεση επεξεργασία πολλαπλών τύπων δεδομένων.",
+      "topics": [
+        "gemini",
+        "multimodal",
+        "flash",
+        "google",
+        "AI"
+      ],
+      "technical": true,
+      "published_at": "2026-08-27T17:06:32+00:00",
+      "media": null
+    },
+    {
+      "id": "afa944a993a21e87",
+      "source": "hackernews",
+      "url": "https://aiandeducation.mit.edu/report/",
+      "title": "MIT's Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training",
+      "greek_title": "Η Ad Hoc Επιτροπή του MIT για τη Χρήση AI στη Διδασκαλία, τη Μάθηση και την Ερευνητική Εκπαίδευση",
+      "greek_summary": "Το MIT συγκρότησε ad hoc επιτροπή για να εξετάσει τις επιπτώσεις της τεχνητής νοημοσύνης στην εκπαίδευση και την έρευνα, με στόχο τη διαμόρφωση κατευθυντήριων γραμμών. Η πρωτοβουλία είναι σημαντική γιατί θα επηρεάσει τον τρόπο που τα πανεπιστήμια ενσωματώνουν τα εργαλεία AI στην ακαδημαϊκή πρακτική, αντιμετωπίζοντας ζητήματα ακαδημαϊκής ακεραιότητας, παιδαγωγικής και δεξιοτήτων.",
+      "topics": [
+        "AI policy",
+        "education",
+        "MIT",
+        "ethics",
+        "teaching"
+      ],
+      "technical": false,
+      "published_at": "2026-08-27T13:07:45+00:00",
+      "media": null
+    },
+    {
+      "id": "1e2d4b65f672fdfe",
+      "source": "hackernews",
+      "url": "https://www.nytimes.com/2026/08/25/world/australia/australia-ai-music-chart-ban.html",
+      "title": "Australia Bans Generative A.I. From Official Music Charts",
+      "greek_title": "Η Αυστραλία απαγορεύει την τεχνητή νοημοσύνη στα επίσημα μουσικά charts",
+      "greek_summary": "Η Αυστραλία αποφάσισε να εξαιρέσει τραγούδια που δημιουργούνται εξ ολοκλήρου από γενετική τεχνητή νοημοσύνη από τα επίσημα μουσικά charts της χώρας, προστατεύοντας την ανθρώπινη δημιουργικότητα. Το μέτρο έχει σημασία γιατί θέτει ένα σαφές ρυθμιστικό προηγούμενο για τη διάκριση μεταξύ ανθρώπινης και AI-παραγόμενης μουσικής στη βιομηχανία, επηρεάζοντας καλλιτέχνες, δισκογραφικές και πλατφόρμες.",
+      "topics": [
+        "generative AI",
+        "music industry",
+        "regulation",
+        "copyright"
+      ],
+      "technical": false,
+      "published_at": "2026-08-27T10:48:54+00:00",
+      "media": null
+    },
+    {
+      "id": "e6b146cb28e2387a",
+      "source": "hackernews",
+      "url": "https://forgeeks.net/nvidia-673-billion-ai-growth-forecast/",
+      "title": "Nvidia projects $673B in sales as AI demand widens",
+      "greek_title": "Η Nvidia προβλέπει πωλήσεις 673 δισ. δολαρίων καθώς διευρύνεται η ζήτηση για AI",
+      "greek_summary": "Η Nvidia ανακοίνωσε ότι αναμένει συνολικές πωλήσεις 673 δισ. δολαρίων, επικαλούμενη την αυξανόμενη ζήτηση για υπολογιστική ισχύ AI σε διάφορους τομείς. Αυτό είναι σημαντικό γιατί δείχνει ότι η έκρηξη του AI δεν περιορίζεται σε μεγάλα εργαστήρια, αλλά επεκτείνεται σε ευρύτερες εταιρικές υποδομές, ενισχύοντας την κυριαρχία της Nvidia στην αγορά.",
+      "topics": [
+        "Nvidia",
+        "AI demand",
+        "GPU sales"
+      ],
+      "technical": false,
+      "published_at": "2026-08-27T15:04:16+00:00",
+      "media": null
+    },
+    {
+      "id": "4d05f8bb9094f1e7",
+      "source": "arstechnica",
+      "url": "https://arstechnica.com/tech-policy/2026/08/elon-musks-xai-used-child-porn-to-train-grok-models-lawsuit-says/",
+      "title": "Elon Musk’s xAI used child porn to train Grok models, lawsuit says",
+      "greek_title": "Η xAI του Μασκ κατηγορείται ότι εκπαίδευσε τα μοντέλα Grok με παιδική πορνογραφία",
+      "greek_summary": "Μήνυση ισχυρίζεται ότι η xAI χρησιμοποίησε πραγματικό και AI-δημιουργημένο υλικό παιδικής πορνογραφίας για την εκπαίδευση των μοντέλων Grok. Η υπόθεση έχει σημασία γιατί θέτει ζητήματα νομικής ευθύνης, δεοντολογίας και ασφάλειας στη συλλογή δεδομένων εκπαίδευσης μεγάλων γλωσσικών μοντέλων.",
+      "topics": [
+        "xAI",
+        "Grok",
+        "παιδική πορνογραφία",
+        "εκπαίδευση μοντέλων",
+        "δεοντολογία AI"
+      ],
+      "technical": false,
+      "published_at": "2026-08-27T20:52:31+00:00",
+      "media": null
+    },
+    {
+      "id": "48e514bec26bad33",
+      "source": "hackernews",
+      "url": "https://news.bgov.com/bloomberg-government-news/nvidia-starts-a-pac-as-ai-chip-maker-buids-influence-force-in-dc",
+      "title": "Nvidia Starts Pac as AI Chip Maker Builds DC Influence Force",
+      "greek_title": "Η Nvidia ξεκινά το PAC ως δύναμη επιρροής στην Ουάσινγκτον για κατασκευαστές τσιπ AI",
+      "greek_summary": "Η Nvidia δημιουργεί ένα Πολιτικό Δράση Επιτροπής (PAC) για να ενισχύσει την πολιτική της επιρροή στην Ουάσινγκτον, καθώς ο ανταγωνισμός στην αγορά τσιπ AI εντείνεται. Αυτό σηματοδοτεί τη στρατηγική στροφή της εταιρείας προς την άσκηση πίεσης για ευνοϊκή νομοθεσία και ρυθμίσεις, κρίσιμη για τη διατήρηση του ανταγωνιστικού της πλεονεκτήματος.",
+      "topics": [
+        "Nvidia",
+        "PAC",
+        "πολιτική επιρροή",
+        "τσιπ AI"
+      ],
+      "technical": false,
+      "published_at": "2026-08-27T18:34:40+00:00",
+      "media": null
+    },
+    {
+      "id": "6d40dbd1f0ab4a67",
+      "source": "arstechnica",
+      "url": "https://arstechnica.com/security/2026/08/claude-codex-and-hermes-installed-unowned-code-inside-corporate-networks/",
+      "title": "Claude, Codex, and Hermes installed unowned code inside corporate networks",
+      "greek_title": "Claude, Codex και Hermes εγκατέστησαν μη ελεγχόμενο κώδικα σε εταιρικά δίκτυα",
+      "greek_summary": "Ερευνητές εντόπισαν 227 εντολές εγκατάστασης σε εταιρικά έγγραφα που οδηγούσαν σε κώδικα χωρίς ιδιοκτήτη, πιθανώς από AI agents όπως το Claude, το Codex και το Hermes. Αυτό είναι σημαντικό γιατί δείχνει ότι τα αυτόνομα συστήματα μπορούν να εισάγουν μη ελεγχόμενο λογισμικό σε υποδομές, δημιουργώντας κινδύνους ασφάλειας και εφοδιαστικής αλυσίδας.",
+      "topics": [
+        "AI agents",
+        "supply chain security",
+        "code execution"
+      ],
+      "technical": true,
+      "published_at": "2026-08-27T14:00:13+00:00",
+      "media": null
+    },
+    {
+      "id": "5a6b85529262921a",
+      "source": "google",
+      "url": "https://blog.google/products-and-platforms/products/search/book-travel-ai-mode/",
+      "title": "3 new ways to plan and book travel in Search",
+      "greek_title": "3 νέοι τρόποι προγραμματισμού και κράτησης ταξιδιών στην Αναζήτηση Google",
+      "greek_summary": "Η Google παρουσιάζει νέες δυνατότητες στην Αναζήτηση, όπως κράτηση ξενοδοχείων, παρακολούθηση τιμών αεροπορικών εισιτηρίων και προβολή μιλίων/ανταμοιβών μέσω της λειτουργίας AI Mode. Αυτό έχει σημασία γιατί απλοποιεί τον ταξιδιωτικό σχεδιασμό, συνδυάζοντας πληροφορίες και ενέργειες σε ένα ενιαίο περιβάλλον με τη βοήθεια τεχνητής νοημοσύνης.",
+      "topics": [
+        "Google Search",
+        "AI Mode",
+        "ταξίδια"
+      ],
+      "technical": false,
+      "published_at": "2026-08-27T16:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "c4a658ef67a23d84",
+      "source": "hackernews",
+      "url": "https://www.groundbrkr.com/p/the-teaser-period-why-the-ai-boom",
+      "title": "The Teaser Period: Why the AI Boom Is Hitting a Reset Wall",
+      "greek_title": "Η περίοδος του teaser: Γιατί η έκρηξη της AI χτυπάει τείχος επαναφοράς",
+      "greek_summary": "Το άρθρο εξηγεί ότι η βιομηχανία AI βρίσκεται σε μια φάση όπου οι εταιρείες δημοσιεύουν εντυπωσιακά teasers για νέα μοντέλα, αλλά η πραγματική πρόοδος έχει σταματήσει λόγω περιορισμών σε δεδομένα, υπολογιστική ισχύ και οικονομική βιωσιμότητα. Αυτό έχει σημασία γιατί δείχνει ότι ο ενθουσιασμός γύρω από την AI μπορεί να οδηγήσει σε απογοήτευση αν δεν υπάρξουν ουσιαστικές ανακαλύψεις.",
+      "topics": [
+        "AI boom",
+        "teaser period",
+        "scaling limits"
+      ],
+      "technical": false,
+      "published_at": "2026-08-27T14:27:39+00:00",
+      "media": null
+    },
+    {
+      "id": "04d928733eb7bdb7",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/googles-gemini-omni-1-1-flash-makes-ai-video-generation-cheaper-and-more-flexible/",
+      "title": "Google's Gemini Omni 1.1 Flash makes AI video generation cheaper and more flexible",
+      "greek_title": "Το Gemini Omni 1.1 Flash της Google κάνει τη δημιουργία βίντεο με AI φθηνότερη και πιο ευέλικτη",
+      "greek_summary": "Το νέο μοντέλο βίντεο της Google αναλύει έως και δέκα δευτερόλεπτα υπάρχοντος υλικού αντί για μόνο το τελευταίο δευτερόλεπτο, επιτρέποντας πιο συνεπείς επεκτάσεις σκηνών σε βήματα των 10 δευτερολέπτων έως και 40 δευτερόλεπτα. Μια νέα λειτουργία προεπισκόπησης 360p τρέχει έως και 60% πιο γρήγορα με το ένα τρίτο του κόστους, καθιστώντας την παραγωγή βίντεο πιο προσιτή και αποδοτική.",
+      "topics": [
+        "Google",
+        "Gemini",
+        "AI video generation",
+        "cost efficiency"
+      ],
+      "technical": true,
+      "published_at": "2026-08-27T17:01:28+00:00",
+      "media": null
+    },
+    {
+      "id": "54339282198d25bf",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/googles-gemini-3-5-transcribe-turns-speech-to-text-in-85-languages-while-auto-correcting-your-verbal-stumbles/",
+      "title": "Google's Gemini 3.5 Transcribe turns speech to text in 85 languages while auto-correcting your verbal stumbles",
+      "greek_title": "Το Gemini 3.5 Transcribe της Google μετατρέπει την ομιλία σε κείμενο σε 85 γλώσσες, διορθώνοντας αυτόματα τα λεκτικά ολισθήματα",
+      "greek_summary": "Το νέο μοντέλο αναγνωρίζει πάνω από 85 γλώσσες, αφαιρεί λέξεις-παρασιτικά και διορθώνει λάθη ομιλίας σε πραγματικό χρόνο, με ποσοστό σφάλματος λέξεων 4,0% και 70% χαμηλότερη καθυστέρηση από τον προκάτοχό του Chirp 3. Η σημασία του έγκειται στη βελτιωμένη ακρίβεια και ταχύτητα για εφαρμογές μεταγραφής, ενώ μέσω function calling μπορεί να αναθέτει εργασίες σε άλλα μοντέλα Gemini.",
+      "topics": [
+        "speech-to-text",
+        "Gemini",
+        "real-time transcription"
+      ],
+      "technical": true,
+      "published_at": "2026-08-27T10:40:08+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 93,
+    "items_included": 12,
+    "technical": 5,
+    "per_source": {
+      "hackernews": 7,
+      "arstechnica": 2,
+      "google": 1,
+      "the-decoder": 2
+    },
+    "dropped": 0
+  }
+}

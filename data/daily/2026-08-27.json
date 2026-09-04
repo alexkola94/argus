@@ -1,0 +1,221 @@
+{
+  "kind": "daily",
+  "day": "2026-08-27",
+  "number": 1,
+  "date_from": "2026-08-26T07:47:04.047480+00:00",
+  "date_to": "2026-08-27T07:47:04.047480+00:00",
+  "published_at": "2026-08-27T07:47:07.305307+00:00",
+  "status": "published",
+  "editorial": "Στις τελευταίες 24 ώρες κυριάρχησαν οι εξελίξεις γύρω από τα ανοιχτά μοντέλα (Z.ai/GLM) και η ένταση στις σχέσεις ανθρώπων και AI στην εργασία, με χαρακτηριστικό παράδειγμα την απόλυση προγραμματιστών που απάντησαν με δικό τους open source εγχείρημα. Ξεχωρίζει επίσης η στροφή της Google σε εξειδικευμένα εργαλεία (Gemini 3.5 Transcribe) και η διεύρυνση της εκπαιδευτικής χρήσης του ChatGPT, ενώ οι αναφορές του Μπιλ Γκέιτς για μια «ταραχώδη εποχή» υπογραμμίζουν το κλίμα αβεβαιότητας και ραγδαίας αλλαγής που διαπερνά τον κλάδο. Η σημασία της ημέρας έγκειται στο ότι συνδυάζει τεχνολογική προόδο με κοινωνικές και εργασιακές προκλήσεις, καθιστώντας σαφές ότι η AI δεν αφορά πλέον",
+  "items": [
+    {
+      "id": "745f8246bc21ac13",
+      "source": "hackernews",
+      "url": "https://www.bloomberg.com/news/articles/2026-08-26/china-s-z-ai-made-ox-alpha-stealth-model-that-rivals-deepseek",
+      "title": "Z.ai confirms Ox Alpha is a new GLM-series model and will release its weights",
+      "greek_title": "Η Z.ai επιβεβαιώνει ότι το Ox Alpha είναι νέο μοντέλο της σειράς GLM και θα δημοσιεύσει τα βάρη του",
+      "greek_summary": "Η Z.ai ανακοίνωσε επίσημα ότι το μοντέλο Ox Alpha ανήκει στη σειρά GLM και δεσμεύτηκε να κυκλοφορήσει τα βάρη του (weights) για δημόσια χρήση. Αυτό έχει σημασία γιατί ενισχύει τη διαφάνεια και την πρόσβαση στην έρευνα ανοιχτού κώδικα, επιτρέποντας στην κοινότητα να αναπαράγει και να βελτιώσει το μοντέλο.",
+      "topics": [
+        "GLM",
+        "open weights",
+        "Z.ai"
+      ],
+      "technical": true,
+      "published_at": "2026-08-26T10:04:55+00:00",
+      "media": null
+    },
+    {
+      "id": "fa7623ee1ba9108d",
+      "source": "hackernews",
+      "url": "https://github.com/SenteLabsAI/OpenExecutive",
+      "title": "CEO fired developers to make room for AI. Developers create open source AI CEO",
+      "greek_title": "CEO απολύει προγραμματιστές για να κάνει χώρο στην AI, εκείνοι δημιουργούν open source AI CEO",
+      "greek_summary": "Ένας CEO απέλυσε τους προγραμματιστές του για να αντικατασταθούν από AI, αλλά εκείνοι απάντησαν δημιουργώντας ένα open source AI σύστημα που μπορεί να αντικαταστήσει τον ίδιο τον CEO. Το γεγονός έχει σημασία γιατί δείχνει την ειρωνεία και την αντίσταση των προγραμματιστών στην αυτοματοποίηση, ενώ αναδεικνύει τη δύναμη του open source στην αντιμετώπιση εταιρικών αποφάσεων.",
+      "topics": [
+        "open source",
+        "AI CEO",
+        "layoffs"
+      ],
+      "technical": false,
+      "published_at": "2026-08-27T01:46:22+00:00",
+      "media": null
+    },
+    {
+      "id": "32ffc25cf5e64095",
+      "source": "hackernews",
+      "url": "https://www.gatesnotes.com/a-turbulent-ai-era-and-critical-choices-to-make",
+      "title": "The turbulent AI era is here",
+      "greek_title": "Η ταραχώδης εποχή της τεχνητής νοημοσύνης έφτασε",
+      "greek_summary": "Το άρθρο αναφέρεται στην τρέχουσα περίοδο ραγδαίων αλλαγών και αναταράξεων στον χώρο της τεχνητής νοημοσύνης, με νέα μοντέλα, ανταγωνισμό και επιχειρηματικές κινήσεις να διαδέχονται η μία την άλλη με ιλιγγιώδη ταχύτητα. Η σημασία του έγκειται στο ότι αυτή η αστάθεια επηρεάζει άμεσα τόσο την τεχνολογική εξέλιξη όσο και τις στρατηγικές των εταιρειών και των ερευνητών.",
+      "topics": [
+        "AI",
+        "τεχνητή νοημοσύνη",
+        "αναταράξεις"
+      ],
+      "technical": false,
+      "published_at": "2026-08-26T15:55:15+00:00",
+      "media": null
+    },
+    {
+      "id": "b2b2da211f0ebf94",
+      "source": "hackernews",
+      "url": "https://www.ssp.sh/brain/using-obsidian-with-ai/",
+      "title": "It’s so hard to finish an idea that is not yours and is just suggested by AI",
+      "greek_title": "Η δυσκολία ολοκλήρωσης μιας ιδέας που δεν είναι δική σου και προτείνεται από AI",
+      "greek_summary": "Το άρθρο εξετάζει γιατί οι άνθρωποι δυσκολεύονται να φέρουν εις πέρας ιδέες που προτείνονται από AI, αντί να τις αναπτύσσουν από μόνοι τους. Η έλλειψη προσωπικής ιδιοκτησίας και δέσμευσης στην ιδέα μειώνει τα κίνητρα και την επιμονή, καθιστώντας δύσκολη την ολοκλήρωση του έργου. Αυτό έχει σημασία για την αποτελεσματική χρήση των εργαλείων AI στη δημιουργική και παραγωγική διαδικασία.",
+      "topics": [
+        "AI",
+        "παραγωγικότητα",
+        "δημιουργικότητα"
+      ],
+      "technical": false,
+      "published_at": "2026-08-26T15:30:05+00:00",
+      "media": null
+    },
+    {
+      "id": "4a4eb0f76b05e2c3",
+      "source": "hackernews",
+      "url": "https://www.gatesnotes.com/work/make-ai-work-for-everyone/reader/a-turbulent-ai-era-and-critical-choices-to-make",
+      "title": "Bill Gates: The turbulent AI era is here",
+      "greek_title": "Μπιλ Γκέιτς: Η ταραχώδης εποχή της τεχνητής νοημοσύνης έφτασε",
+      "greek_summary": "Ο Μπιλ Γκέιτς αναφέρεται στην επερχόμενη περίοδο μεγάλων αναταράξεων και αλλαγών που θα φέρει η τεχνητή νοημοσύνη, τονίζοντας ότι οι κοινωνίες και οι επιχειρήσεις πρέπει να προετοιμαστούν για ραγδαίες εξελίξεις. Το άρθρο έχει σημασία γιατί προειδοποιεί για τις ευρύτερες επιπτώσεις της AI στην εργασία, την οικονομία και την καθημερινή ζωή, πέρα από τις τεχνικές δυνατότητες.",
+      "topics": [
+        "AI",
+        "Bill Gates",
+        "κοινωνικός αντίκτυπος"
+      ],
+      "technical": false,
+      "published_at": "2026-08-26T12:47:47+00:00",
+      "media": null
+    },
+    {
+      "id": "82debd04a7d6c0b1",
+      "source": "hackernews",
+      "url": "https://www.theguardian.com/world/2026/aug/26/fake-thinktank-israel-ai-propaganda",
+      "title": "Fake US thinktank set up and funded by Israel sought to game AI for propaganda",
+      "greek_title": "Ψεύτικο αμερικανικό think tank με χρηματοδότηση από το Ισραήλ επιχείρησε να χρησιμοποιήσει AI για προπαγάνδα",
+      "greek_summary": "Το άρθρο αποκαλύπτει ότι ένα πλαστό αμερικανικό think tank, που χρηματοδοτήθηκε από το Ισραήλ, προσπάθησε να εκμεταλλευτεί τεχνητή νοημοσύνη για να παράγει και να διαδώσει προπαγανδιστικό περιεχόμενο. Η σημασία του έγκειται στην ανάδειξη των κινδύνων κατάχρησης της AI για παραπληροφόρηση και γεωπολιτική χειραγώγηση, θέτοντας ζητήματα διαφάνειας και δεοντολογίας στην τεχνητή νοημοσύνη.",
+      "topics": [
+        "AI propaganda",
+        "disinformation",
+        "think tank"
+      ],
+      "technical": false,
+      "published_at": "2026-08-26T12:11:19+00:00",
+      "media": null
+    },
+    {
+      "id": "3e834173ba777c0b",
+      "source": "hackernews",
+      "url": "https://acceptmarkdown.com/",
+      "title": "Serve Markdown to AI Agents with Accept Headers",
+      "greek_title": "Εξυπηρέτηση Markdown σε AI Agents με Accept Headers",
+      "greek_summary": "Το άρθρο προτείνει τη χρήση των HTTP Accept headers για να εξυπηρετούνται AI agents με περιεχόμενο Markdown αντί για HTML, βελτιστοποιώντας την ανάγνωση και την επεξεργασία από μοντέλα. Αυτό έχει σημασία γιατί απλοποιεί την ενσωμάτωση ιστοσελίδων σε ροές εργασίας AI, μειώνοντας τον θόρυβο και το κόστος token.",
+      "topics": [
+        "markdown",
+        "accept headers",
+        "AI agents",
+        "HTTP",
+        "content negotiation"
+      ],
+      "technical": true,
+      "published_at": "2026-08-26T19:45:59+00:00",
+      "media": null
+    },
+    {
+      "id": "5069764c86d0f7db",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/08/26/googles-gemini-has-a-branding-problem-and-so-does-the-rest-of-ai/",
+      "title": "Google’s Gemini has a branding problem, and so does the rest of AI",
+      "greek_title": "Το πρόβλημα επωνυμίας του Gemini και ολόκληρης της τεχνητής νοημοσύνης",
+      "greek_summary": "Το άρθρο επισημαίνει ότι οι καταναλωτικές εφαρμογές AI αναγκάζουν τους χρήστες να μάθουν την εσωτερική αρχιτεκτονική των προϊόντων (π.χ. διαφορετικά μοντέλα, εκδόσεις, λειτουργίες) αντί να προσφέρουν μια απλή, ενιαία εμπειρία. Αυτό δημιουργεί σύγχυση και αποτελεί εμπόδιο στην υιοθέτηση, καθώς οι χρήστες δεν θα πρέπει να γνωρίζουν ποιο μοντέλο ή ποια υποδομή τρέχει πίσω από μια ενέργεια. Η σημασία έγκειται στο ότι η επιτυχία των AI προϊόντων εξαρτάται από την απλοποίηση της διεπαφής και την απόκρυψη της τεχνικής πολυπλοκότητας.",
+      "topics": [
+        "branding",
+        "user experience",
+        "Gemini",
+        "product design"
+      ],
+      "technical": false,
+      "published_at": "2026-08-26T19:37:34+00:00",
+      "media": null
+    },
+    {
+      "id": "e138211becc3f427",
+      "source": "arstechnica",
+      "url": "https://arstechnica.com/ai/2026/08/google-announces-gemini-3-5-transcribe-for-ai-powered-speech-to-text/",
+      "title": "Google announces Gemini 3.5 Transcribe for AI-powered speech-to-text",
+      "greek_title": "Η Google ανακοινώνει το Gemini 3.5 Transcribe για AI μετατροπή ομιλίας σε κείμενο",
+      "greek_summary": "Το AI που τροφοδοτεί το Rambler του Gboard επεκτείνεται σε περισσότερα προϊόντα της Google, συμπεριλαμβανομένου του Chrome. Αυτό σημαίνει ότι η μετατροπή ομιλίας σε κείμενο θα γίνει πιο προηγμένη και διαθέσιμη σε ευρύτερο φάσμα εφαρμογών, βελτιώνοντας την παραγωγικότητα και την προσβασιμότητα.",
+      "topics": [
+        "Gemini",
+        "speech-to-text",
+        "Chrome"
+      ],
+      "technical": false,
+      "published_at": "2026-08-26T19:19:22+00:00",
+      "media": null
+    },
+    {
+      "id": "d481ce7b5f0061b3",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/08/26/robot-brain-builders-are-pushing-out-of-their-gpt-2-era/",
+      "title": "Robot brain builders are pushing out of their GPT-2 era",
+      "greek_title": "Οι κατασκευαστές ρομποτικών εγκεφάλων βγαίνουν από την εποχή GPT-2",
+      "greek_summary": "Το άρθρο αναφέρει ότι τα ρομποτικά σώματα είναι έτοιμα, αλλά οι τεχνητές νοημοσύνες που τα ελέγχουν υστερούν σημαντικά, βρισκόμενες σε ένα πρώιμο στάδιο ανάπτυξης αντίστοιχο με το GPT-2. Αυτό έχει σημασία γιατί δείχνει ότι το επόμενο μεγάλο άλμα στη ρομποτική εξαρτάται από την πρόοδο των γλωσσικών μοντέλων και των συστημάτων λήψης αποφάσεων, όχι από το υλικό.",
+      "topics": [
+        "robotics",
+        "AI models",
+        "GPT-2",
+        "embodied AI"
+      ],
+      "technical": false,
+      "published_at": "2026-08-26T13:30:00+00:00",
+      "media": null
+    },
+    {
+      "id": "d6bb1031e66bcecd",
+      "source": "openai",
+      "url": "https://openai.com/index/bringing-chatgpt-for-teachers-to-more-us-school-districts",
+      "title": "Bringing ChatGPT for Teachers to more U.S. school districts",
+      "greek_title": "Επέκταση του ChatGPT για Εκπαιδευτικούς σε 55 σχολικές περιφέρειες των ΗΠΑ",
+      "greek_summary": "Το πρόγραμμα ChatGPT for Teachers επεκτείνεται σε 55 σχολικά συστήματα των ΗΠΑ, παρέχοντας ασφαλή εργαλεία AI, εκπαίδευση και υποστήριξη σε πάνω από 100.000 εκπαιδευτικούς και προσωπικό. Η σημασία του έγκειται στην ευρύτερη πρόσβαση σε τεχνητή νοημοσύνη για την ενίσχυση της διδασκαλίας, με έμφαση στην ασφάλεια και την επαγγελματική ανάπτυξη.",
+      "topics": [
+        "ChatGPT",
+        "εκπαίδευση",
+        "σχολικές περιφέρειες"
+      ],
+      "technical": false,
+      "published_at": "2026-08-26T10:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "cdfc10030b4b066d",
+      "source": "openai",
+      "url": "https://openai.com/index/learning-never-stops",
+      "title": "Learning never stops: How AI makes learning continuous",
+      "greek_title": "Η μάθηση δεν σταματά ποτέ: Πώς η τεχνητή νοημοσύνη κάνει τη μάθηση συνεχή",
+      "greek_summary": "Η νέα έκθεση της OpenAI εξετάζει πώς μαθητές και εκπαιδευτικοί χρησιμοποιούν το ChatGPT για να κάνουν τη μάθηση πιο συνεχή, με υποστήριξη που επεκτείνεται πέρα από την τάξη. Αυτό έχει σημασία γιατί δείχνει πώς η τεχνητή νοημοσύνη μπορεί να γεφυρώσει το χάσμα μεταξύ σχολικής και εξωσχολικής μάθησης, ενισχύοντας την αυτονομία και τη διαρκή ανάπτυξη δεξιοτήτων.",
+      "topics": [
+        "OpenAI",
+        "ChatGPT",
+        "εκπαίδευση",
+        "συνεχής μάθηση"
+      ],
+      "technical": false,
+      "published_at": "2026-08-26T10:00:00+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 92,
+    "items_included": 12,
+    "technical": 2,
+    "per_source": {
+      "hackernews": 7,
+      "techcrunch": 2,
+      "arstechnica": 1,
+      "openai": 2
+    },
+    "dropped": 0
+  }
+}

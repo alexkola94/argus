@@ -1,0 +1,228 @@
+{
+  "kind": "daily",
+  "day": "2026-08-29",
+  "number": 3,
+  "date_from": "2026-08-28T04:33:34.645344+00:00",
+  "date_to": "2026-08-29T04:33:34.645344+00:00",
+  "published_at": "2026-08-29T04:33:41.260748+00:00",
+  "status": "published",
+  "editorial": "Οι τελευταίες 24 ώρες στην τεχνητή νοημοσύνη χαρακτηρίστηκαν από έντονη κινητικότητα τόσο σε επιχειρηματικό όσο και σε θεσμικό επίπεδο, με εξαγορές, δικαστικές αποφάσεις και μεγάλες χρηματοδοτήσεις να κυριαρχούν στην επικαιρότητα. Ξεχωρίζει η δικαστική δικαίωση της Anthropic απέναντι σε κυβερνητικούς χαρακτηρισμούς, καθώς και η αποκάλυψη ερευνητή της για αυτοβελτιούμενη ΤΝ, που επαναφέρει τη συζήτηση για τα όρια και τις δυνατότητες των μοντέλων. Παράλληλα, η αφαίρεση του Luanti από το Google Play λόγω αβάσιμης ειδοποίησης πνευματικών δικαιωμάτων από AI αναδεικνύει τις πρακτικές προκλήσεις που φέρνει η αυτοματοποίηση στη διαχείριση περιεχομένου.",
+  "items": [
+    {
+      "id": "3d1a94f342fcd599",
+      "source": "hackernews",
+      "url": "https://blog.luanti.org/2026/08/27/luanti-dmca-tracer-ai/",
+      "title": "Luanti removed from Google Play due to baseless AI copyright notice",
+      "greek_title": "Το Luanti αφαιρέθηκε από το Google Play λόγω αβάσιμης ειδοποίησης παραβίασης πνευματικών δικαιωμάτων από AI",
+      "greek_summary": "Το άρθρο αναφέρει ότι η εφαρμογή Luanti αφαιρέθηκε από το Google Play έπειτα από μια ειδοποίηση παραβίασης πνευματικών δικαιωμάτων που φαίνεται να δημιουργήθηκε αυτόματα από σύστημα τεχνητής νοημοσύνης, χωρίς πραγματική βάση. Το περιστατικό αναδεικνύει τον κίνδυνο των αυτοματοποιημένων συστημάτων ελέγχου περιεχομένου να επιβάλλουν κυρώσεις σε νόμιμες εφαρμογές, πλήττοντας προγραμματιστές και χρήστες.",
+      "topics": [
+        "Google Play",
+        "AI copyright",
+        "automated moderation",
+        "Luanti"
+      ],
+      "technical": false,
+      "published_at": "2026-08-28T06:33:57+00:00",
+      "media": null
+    },
+    {
+      "id": "092c8de02e8b135e",
+      "source": "openai",
+      "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex",
+      "title": "Our decision on Cursor following its acquisition by SpaceX",
+      "greek_title": "Η απόφασή μας για το Cursor μετά την εξαγορά του από τη SpaceX",
+      "greek_summary": "Η OpenAI ανακοινώνει τη λήξη της σύμβασης παροχής μοντέλων προς το Cursor, μετά την εξαγορά του από τη SpaceX. Η κίνηση αυτή έχει σημασία καθώς σηματοδοτεί αλλαγή στις στρατηγικές συνεργασίες και στην πρόσβαση σε κορυφαία μοντέλα τεχνητής νοημοσύνης για εργαλεία ανάπτυξης λογισμικού.",
+      "topics": [
+        "openai",
+        "cursor",
+        "spacex",
+        "models",
+        "partnership"
+      ],
+      "technical": false,
+      "published_at": "2026-08-28T06:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "d63f08afee62f90d",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/08/28/neocloud-lambda-secures-1b-in-debt-to-buy-more-chips/",
+      "title": "Neocloud Lambda secures $1B in debt to buy more chips",
+      "greek_title": "Η Neocloud Lambda εξασφαλίζει δάνειο 1 δισ. δολαρίων για την αγορά περισσότερων chips",
+      "greek_summary": "Η εταιρεία Neocloud Lambda άντλησε 1 δισεκατομμύριο δολάρια μέσω ιδιωτικού δανεισμού για να αγοράσει τσιπ τεχνητής νοημοσύνης της Nvidia και να τα μισθώσει στη Microsoft. Αυτή η κίνηση αποτελεί το πιο πρόσφατο παράδειγμα σε μια σειρά δανείων, υπογραμμίζοντας το υψηλό κόστος που συνεπάγεται η έκρηξη της τεχνητής νοημοσύνης.",
+      "topics": [
+        "Neocloud",
+        "Nvidia",
+        "Microsoft",
+        "AI chips",
+        "χρηματοδότηση"
+      ],
+      "technical": false,
+      "published_at": "2026-08-28T20:24:11+00:00",
+      "media": null
+    },
+    {
+      "id": "09fc2e9c2c2d86c0",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/08/28/an-anthropic-researcher-just-gave-us-a-peek-at-self-improving-ai/",
+      "title": "An Anthropic researcher just gave us a peek at self-improving AI",
+      "greek_title": "Ερευνητής της Anthropic αποκαλύπτει μια γεύση από αυτοβελτιούμενη Τεχνητή Νοημοσύνη",
+      "greek_summary": "Ένας ερευνητής της Anthropic παρουσίασε αυτοματοποιημένα συστήματα που κατάφεραν να βελτιώσουν την απόδοσή τους σε δέκα διαφορετικά benchmarks που αφορούν συγκεκριμένες μη ευθυγραμμισμένες συμπεριφορές, χωρίς να υποβαθμίσουν τη συνολική τους απόδοση. Αυτό έχει σημασία γιατί υποδεικνύει τη δυνατότητα δημιουργίας πιο ασφαλών και αξιόπιστων μοντέλων ΤΝ που μπορούν να διορθώνουν μόνα τους ανεπιθύμητες τάσεις, ένα κρίσιμο βήμα για την ευθυγράμμιση της ΤΝ.",
+      "topics": [
+        "Anthropic",
+        "AI safety",
+        "self-improving AI",
+        "benchmarks",
+        "alignment"
+      ],
+      "technical": true,
+      "published_at": "2026-08-28T19:30:38+00:00",
+      "media": null
+    },
+    {
+      "id": "0110e72feee352c4",
+      "source": "hackernews",
+      "url": "https://github.com/stemdeckapp/stemdeck",
+      "title": "StemDeck, a free, open-source and local AI stem separator",
+      "greek_title": "StemDeck: Ένα δωρεάν, ανοιχτού κώδικα και τοπικό εργαλείο διαχωρισμού μουσικών οργάνων με AI",
+      "greek_summary": "Το StemDeck είναι μια δωρεάν και ανοιχτού κώδικα εφαρμογή που επιτρέπει τον διαχωρισμό ενός μουσικού κομματιού στα επιμέρους όργανά του (stems) χρησιμοποιώντας τεχνητή νοημοσύνη, εξ ολοκλήρου τοπικά στον υπολογιστή του χρήστη. Η σημασία του έγκειται στο ότι προσφέρει μια προσβάσιμη λύση για μουσικούς, παραγωγούς και DJs, χωρίς να απαιτεί σύνδεση στο διαδίκτυο ή πληρωμή, ενώ παράλληλα προστατεύει το απόρρητο των αρχείων τους.",
+      "topics": [
+        "audio separation",
+        "open source",
+        "local AI",
+        "music production"
+      ],
+      "technical": true,
+      "published_at": "2026-08-29T01:24:13+00:00",
+      "media": null
+    },
+    {
+      "id": "883e80af1d5536a8",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/08/28/open-weight-ai-companies-are-the-valleys-hottest-acquisition-targets/",
+      "title": "Open-weight AI companies are the Valley’s hottest acquisition targets",
+      "greek_title": "Οι εταιρείες ανοιχτών μοντέλων τεχνητής νοημοσύνης είναι οι πιο περιζήτητοι στόχοι εξαγορών στη Silicon Valley",
+      "greek_summary": "Το άρθρο αναφέρει ότι υπάρχει μεγάλη εισροή κεφαλαίων σε εταιρείες που διαθέτουν δωρεάν τα μοντέλα τεχνητής νοημοσύνης τους. Αυτές οι εταιρείες γίνονται ελκυστικοί στόχοι εξαγορών, καθώς οι μεγάλοι τεχνολογικοί κολοσσοί επιδιώκουν να αποκτήσουν πρόσβαση σε ταλέντο και τεχνογνωσία. Η τάση αυτή έχει σημασία γιατί αναδεικνύει τη στρατηγική αξία του ανοιχτού λογισμικού και των ανοιχτών μοντέλων στον ανταγωνισμό της τεχνητής νοημοσύνης.",
+      "topics": [
+        "open-weight models",
+        "acquisitions",
+        "AI startups"
+      ],
+      "technical": false,
+      "published_at": "2026-08-28T18:19:40+00:00",
+      "media": null
+    },
+    {
+      "id": "9d521aac8c7888ee",
+      "source": "arstechnica",
+      "url": "https://arstechnica.com/tech-policy/2026/08/trump-blacklisting-of-woke-anthropic-deemed-illegal-by-federal-judge/",
+      "title": "Trump blacklisting of \"woke\" Anthropic deemed illegal by federal judge",
+      "greek_title": "Ομοσπονδιακός δικαστής έκρινε παράνομη τη μαύρη λίστα του Τραμπ κατά της «woke» Anthropic",
+      "greek_summary": "Η Anthropic αρνήθηκε να υποστηρίξει θανατηφόρα αυτόνομα οπλικά συστήματα και μαζική παρακολούθηση, γεγονός που οδήγησε σε απόπειρα αποκλεισμού της από την κυβέρνηση Τραμπ. Ομοσπονδιακός δικαστής έκρινε ότι ο αποκλεισμός αυτός είναι παράνομος, προστατεύοντας την εταιρεία από πολιτικές διώξεις λόγω των ηθικών της θέσεων. Η απόφαση έχει σημασία γιατί θέτει όρια στην κυβερνητική εξουσία να τιμωρεί εταιρείες τεχνητής νοημοσύνης για τις αξιακές τους επιλογές.",
+      "topics": [
+        "Anthropic",
+        "AI ethics",
+        "autonomous weapons",
+        "surveillance",
+        "government policy"
+      ],
+      "technical": false,
+      "published_at": "2026-08-28T18:07:55+00:00",
+      "media": null
+    },
+    {
+      "id": "941119c98ca4f164",
+      "source": "arstechnica",
+      "url": "https://arstechnica.com/tech-policy/2026/08/meta-tweaks-ai-glasses-to-block-some-creepy-recordings-but-privacy-risks-remain/",
+      "title": "Meta makes AI glasses slightly less creepy with limit on nonconsensual recording",
+      "greek_title": "Η Meta κάνει τα AI γυαλιά λιγότερο ανατριχιαστικά με περιορισμό στην μη συναινετική καταγραφή",
+      "greek_summary": "Η Meta διορθώνει τα AI γυαλιά της ώστε να σταματούν την καταγραφή όταν οι χρήστες καλύπτουν το ενδεικτικό φωτάκι ασφαλείας. Αυτό αποτρέπει την μη συναινετική βιντεοσκόπηση, αντιμετωπίζοντας ανησυχίες περί ιδιωτικότητας που είχαν εγερθεί για τη συσκευή. Η αλλαγή είναι σημαντική γιατί ενισχύει την προστασία της ιδιωτικότητας τρίτων σε δημόσιους χώρους.",
+      "topics": [
+        "meta",
+        "ai glasses",
+        "privacy",
+        "recording"
+      ],
+      "technical": false,
+      "published_at": "2026-08-28T15:42:24+00:00",
+      "media": null
+    },
+    {
+      "id": "c6fae4a04883d827",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/08/28/anthropic-gets-its-first-court-win-over-the-pentagons-supply-chain-risk-label/",
+      "title": "Anthropic gets its first court win over the Pentagon’s supply-chain risk label",
+      "greek_title": "Δικαστική νίκη της Anthropic κατά του χαρακτηρισμού κινδύνου εφοδιαστικής αλυσίδας από το Πεντάγωνο",
+      "greek_summary": "Ομοσπονδιακός δικαστής έκρινε ότι η κυβέρνηση Τραμπ χαρακτήρισε παράνομα την Anthropic ως κίνδυνο για την εφοδιαστική αλυσίδα, δικαιώνοντας την εταιρεία τεχνητής νοημοσύνης. Η απόφαση αυτή έχει σημασία καθώς αφορά τη δυνατότητα των εταιρειών AI να συνεργάζονται με το Υπουργείο Άμυνας των ΗΠΑ, ενώ εκκρεμεί και δεύτερη αγωγή της Anthropic κατά του Πενταγώνου στην Ουάσιγκτον.",
+      "topics": [
+        "Anthropic",
+        "Pentagon",
+        "AI regulation",
+        "legal"
+      ],
+      "technical": false,
+      "published_at": "2026-08-28T12:46:12+00:00",
+      "media": null
+    },
+    {
+      "id": "f3970ce5d9ff791c",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/08/28/meta-executive-leaves-for-openai-as-the-social-media-giant-faces-growing-scrutiny-in-india/",
+      "title": "Meta executive leaves for OpenAI as the social media giant faces growing scrutiny in India",
+      "greek_title": "Στέλεχος της Meta μεταπηδά στην OpenAI εν μέσω αυξανόμενου ελέγχου στην Ινδία",
+      "greek_summary": "Η Sandhya Devanathan αναλαμβάνει νέο ρόλο στην OpenAI, επιβλέποντας μέρος των δραστηριοτήτων της εταιρείας στη Νοτιοανατολική Ασία και την Αυστραλία. Η μετακίνηση αυτή αποκτά ιδιαίτερη σημασία καθώς συμπίπτει με την εντατικοποίηση του ρυθμιστικού ελέγχου που αντιμετωπίζει η Meta στην Ινδία, μια από τις μεγαλύτερες αγορές της. Η πρόσληψη υψηλόβαθμου στελέχους με εμπειρία στην περιοχή υπογραμμίζει τη στρατηγική επέκτασης της OpenAI σε βασικές ασιατικές αγορές.",
+      "topics": [
+        "OpenAI",
+        "Meta",
+        "India",
+        "executive move",
+        "Southeast Asia"
+      ],
+      "technical": false,
+      "published_at": "2026-08-28T12:21:06+00:00",
+      "media": null
+    },
+    {
+      "id": "60674643e5148193",
+      "source": "wired",
+      "url": "https://www.wired.com/story/ai-has-human-doctors-asking-whats-left-for-us/",
+      "title": "AI Has Human Doctors Asking: What’s Left for Us?",
+      "greek_title": "Η Τεχνητή Νοημοσύνη κάνει τους γιατρούς να αναρωτιούνται: Τι μένει για εμάς;",
+      "greek_summary": "Το άρθρο εξετάζει μια πρόσφατη μελέτη που υποστηρίζει ότι η τεχνητή νοημοσύνη συχνά υπερτερεί των γιατρών στη διάγνωση και τη φροντίδα. Η διαπίστωση αυτή προκαλεί ανησυχία στον ιατρικό κλάδο σχετικά με τον μελλοντικό ρόλο των ανθρώπινων επαγγελματιών υγείας. Η σημασία έγκειται στην αναγκαία επαναξιολόγηση της σχέσης ανθρώπου-μηχανής στην ιατρική πράξη.",
+      "topics": [
+        "AI in healthcare",
+        "medical diagnosis",
+        "human-AI collaboration",
+        "future of work"
+      ],
+      "technical": false,
+      "published_at": "2026-08-28T15:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "4b8efe897b3744de",
+      "source": "wired",
+      "url": "https://www.wired.com/story/he-scraped-art-from-cara-for-ai-now-he-is-collaborating-on-a-tool-to-help-them/",
+      "title": "He Scraped All of Their Art for AI. Now He’s Collaborating on a Tool to Help Them",
+      "greek_title": "He Scraped All of Their Art for AI. Now He’s Collaborating on a Tool to Help Them",
+      "greek_summary": "```json\n{\"greek_title\": \"Ξέσπασε όλη την τέχνη τους για AI. Τώρα συνεργάζεται σε ένα εργαλείο για να τους βοηθήσει\", \"greek_summary\": \"Η πλατφόρμα χαρτοφυλακίου τέχνης Cara, που απευθύνεται σε δημιουργούς που δεν θέλουν τα έργα τους να χρησιμοποιούνται για εκπαίδευση AI, δέχεται επίθεση από τρολ που αρπάζουν και δημοσιεύουν τα δεδομένα της. Το άρθρο εξετάζει την προσπάθεια ενός ατόμου που προηγουμένως είχε συλλέξει μαζικά δεδομένα τέχνης για AI να συνεργαστεί τώρα στη δημιουργία ενός εργαλείου π",
+      "topics": [],
+      "technical": false,
+      "published_at": "2026-08-28T11:00:00+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 26,
+    "items_included": 12,
+    "technical": 2,
+    "per_source": {
+      "hackernews": 2,
+      "openai": 1,
+      "techcrunch": 5,
+      "arstechnica": 2,
+      "wired": 2
+    },
+    "dropped": 0
+  }
+}

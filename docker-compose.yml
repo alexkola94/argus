@@ -1,0 +1,17 @@
+services:
+  greek-ai-news:
+    image: nginx:alpine
+    container_name: greek-ai-news
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./conf.d/server_tokens.conf:/etc/nginx/conf.d/server_tokens.conf:ro
+    ports:
+      - "127.0.0.1:8099:80"      # HTTP on the server IP (46.225.237.118:8099); no Caddy route
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    external: true
+    name: infra_appnet
