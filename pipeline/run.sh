@@ -63,11 +63,22 @@ fi
 stage=render
 python3 pipeline/render.py
 
-# archive: commit data/ so there's history (site/ is gitignored, regenerated).
+# archive: commit data/ to the local history (best-effort)
 { git -c safe.directory=$REPO add data/
   git -c safe.directory=$REPO commit -q -m "weekly: $WEEK" || true; } 2>/dev/null || true
-# back up history to GitHub (best-effort; never fail the run if offline)
-git push origin master 2>/dev/null || true
+# sync to the harness repo (the source of truth since the weelkly_ai_news repo
+# was deleted by Alex on 2026-09-04): mirror data/ + pipeline/ into
+# projects/argus/ and push. Best-effort, never fails the run.
+HARNESS=/home/deploy/apps/agent_harness_product_driven
+if [ -d "$HARNESS/.git" ]; then
+  cp -a "$REPO/data/." "$HARNESS/projects/argus/data/" 2>/dev/null || true
+  cp -a "$REPO/pipeline/." "$HARNESS/projects/argus/pipeline/" 2>/dev/null || true
+  chown -R deploy:deploy "$HARNESS/projects/argus" 2>/dev/null || true
+  runuser -u deploy -- git -C "$HARNESS" add projects/argus >/dev/null 2>&1 || true
+  runuser -u deploy -- git -C "$HARNESS" -c user.name=greek-ai-news -c user.email=greek-ai-news@thepaire.org commit -q -m "argus: weekly $WEEK" >/dev/null 2>&1 || true
+  runuser -u deploy -- git -C "$HARNESS" push origin main >/dev/null 2>&1 || true
+  log "harness sync done"
+fi
 
 ISSUE_NUM=$(python3 -c "import json;print(json.load(open('data/issues/$WEEK.json'))['number'])" 2>/dev/null || echo "?")
 log "done: issue #$ISSUE_NUM, $WEEK"
