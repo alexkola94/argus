@@ -310,7 +310,7 @@ def _nav(num_issues=None, has_dailies=True):
 def _footer():
     return (
         "<footer><div class='wrap'><div class='foot'>"
-        "<span class='brand'>ARG<i>U</i>S</span><span>Καθημερινά & εβδομαδιαία νέα τεχνητής νοημοσύνης</span>"
+        "<span class='brand'>ARG<i>U</i>S</span><span>Εβδομαδιαία νέα τεχνητής νοημοσύνης</span>"
         "<nav><a href='https://toolbout.com' target='_blank' rel='noopener'>Σύγκριση εργαλείων</a><a href='/feed.xml'>RSS</a><a href='/feed.json'>JSON</a></nav>"
         "</div></div></footer>"
     )
