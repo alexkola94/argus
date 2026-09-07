@@ -1,0 +1,273 @@
+{
+  "number": 3,
+  "week": "2026-W36",
+  "date_from": "2026-08-30T21:00:00+00:00",
+  "date_to": "2026-09-06T21:00:00+00:00",
+  "published_at": "2026-09-06T03:07:19.767231+00:00",
+  "status": "published",
+  "editorial": "Αυτή την εβδομάδα κυριάρχησε το GPT-6 Astra, με τη σταδιακή διάθεσή του από το OpenAI να συνοδεύεται από έντονες συζητήσεις για τις επιδόσεις, την ασφάλεια και την αξιοπιστία του. Παράλληλα, ξεχώρισε η αυξανόμενη εξάρτηση της εταιρικής Αμερικής από την τεχνητή νοημοσύνη ανοιχτού κώδικα, καθώς και ερωτήματα για το κατά πόσο η τεχνητή νοημοσύνη μπορεί πλέον να αναλάβει σύνθετες εργασίες όπως ο σχεδιασμός πλακετών κυκλωμάτων. Η εβδομάδα ανέδειξε επίσης πρακτικές αλλά και ανησυχητικές πτυχές της τεχνητής νοημοσύνης, από τη διάσωση πεζοπόρων μέχρι τις αποκλίσεις τιμών στο AI Mode της Google και την απομάκρυνση των μηχανικών από τα συστήματά τους. Συνολικά, πρόκειται για μια περίοδο όπου η τεχνητή νοημοσύνη περνά από τη θεωρητική υπόσχεση στην καθημερινή εφαρμογή, με όλα τα οφέλη και τους κινδύνους που αυτό συνεπάγεται.",
+  "items": [
+    {
+      "id": "ade027b561e87283",
+      "source": "hackernews",
+      "url": "https://www.nytimes.com/2026/09/04/technology/open-source-ai-anthropic-openai.html",
+      "title": "Corporate America is getting hooked on open-source AI",
+      "greek_title": "Η εταιρική Αμερική εξαρτάται όλο και περισσότερο από την τεχνητή νοημοσύνη ανοιχτού κώδικα",
+      "greek_summary": "Το άρθρο εξετάζει την αυξανόμενη υιοθέτηση μοντέλων τεχνητής νοημοσύνης ανοιχτού κώδικα από μεγάλες αμερικανικές εταιρείες, οι οποίες στρέφονται σε αυτά για λόγους κόστους, ευελιξίας και αποφυγής εξάρτησης από συγκεκριμένους παρόχους. Η τάση αυτή έχει σημασία διότι αναδιαμορφώνει το ανταγωνιστικό τοπίο της αγοράς ΑΙ, ενισχύοντας την καινοτομία και αμφισβητώντας την κυριαρχία κλειστών, ιδιόκτητων μοντέλων.",
+      "topics": [
+        "open-source AI",
+        "corporate adoption",
+        "models"
+      ],
+      "technical": false,
+      "published_at": "2026-09-04T15:33:45+00:00",
+      "media": null
+    },
+    {
+      "id": "3a1a5311d29809bc",
+      "source": "hackernews",
+      "url": "https://openrouter.ai/openai/gpt-6-astra",
+      "title": "GPT-6 Astra on OpenRouter",
+      "greek_title": "Το GPT-6 Astra εμφανίζεται στο OpenRouter",
+      "greek_summary": "Η πηγή αναφέρει την εμφάνιση ενός μοντέλου με την ονομασία GPT-6 Astra στην πλατφόρμα OpenRouter. Η είδηση έχει σημασία καθώς υποδηλώνει πιθανή πρώιμη πρόσβαση ή διαρροή ενός πολύ προηγμένου μοντέλου τεχνητής νοημοσύνης, προκαλώντας συζητήσεις για τις δυνατότητές του και τη στρατηγική της OpenAI.",
+      "topics": [
+        "models",
+        "openai",
+        "openrouter",
+        "gpt-6"
+      ],
+      "technical": false,
+      "published_at": "2026-09-04T21:39:19+00:00",
+      "media": null
+    },
+    {
+      "id": "c77b77ac8ca5214f",
+      "source": "hackernews",
+      "url": "https://www.cnbc.com/2026/09/03/open-ai-astra-gpt-6-cyber.html",
+      "title": "OpenAI begins rolling out GPT-6 Astra",
+      "greek_title": "OpenAI: Ξεκινά η σταδιακή διάθεση του GPT-6 Astra",
+      "greek_summary": "Η OpenAI ανακοίνωσε την έναρξη της σταδιακής κυκλοφορίας του νέου μοντέλου GPT-6 Astra. Το μοντέλο αναμένεται να φέρει σημαντικές βελτιώσεις στην απόδοση και τις δυνατότητες σε σχέση με τους προκατόχους του. Η είδηση είναι σημαντική γιατί υποδεικνύει την πρόοδο της εταιρείας στην ανάπτυξη πιο προηγμένων συστημάτων τεχνητής νοημοσύνης.",
+      "topics": [
+        "openai",
+        "gpt-6",
+        "astra",
+        "models"
+      ],
+      "technical": false,
+      "published_at": "2026-09-03T18:18:22+00:00",
+      "media": null
+    },
+    {
+      "id": "40d7d24c82bdadc7",
+      "source": "hackernews",
+      "url": "https://www.sylvainkalache.com/blog/ai-handles-incidents-engineers-lose-touch-with-their-systems",
+      "title": "AI handles incidents, engineers lose touch with their systems",
+      "greek_title": "Η τεχνητή νοημοσύνη διαχειρίζεται περιστατικά, οι μηχανικοί χάνουν την επαφή με τα συστήματά τους",
+      "greek_summary": "Το άρθρο εξετάζει πώς η αυξανόμενη χρήση εργαλείων τεχνητής νοημοσύνης για την αυτόματη αντιμετώπιση τεχνικών περιστατικών μπορεί να οδηγήσει τους μηχανικούς να χάσουν τη βαθιά κατανόηση των συστημάτων τους. Αυτό είναι σημαντικό γιατί εγείρει ανησυχίες σχετικά με τη μακροπρόθεσμη ικανότητα των ομάδων να επιλύουν πολύπλοκα προβλήματα όταν η τεχνητή νοημοσύνη αποτυγχάνει ή αντιμετωπίζει πρωτόγνωρες καταστάσεις.",
+      "topics": [
+        "incident management",
+        "ai agents",
+        "devops",
+        "system reliability"
+      ],
+      "technical": false,
+      "published_at": "2026-09-05T07:52:50+00:00",
+      "media": null
+    },
+    {
+      "id": "2079f49c8f8db836",
+      "source": "hackernews",
+      "url": "https://eebench.org/blog/can-ai-design-circuit-boards-yet/",
+      "title": "Can AI design circuit boards yet?",
+      "greek_title": "Μπορεί πλέον η Τεχνητή Νοημοσύνη να σχεδιάσει πλακέτες κυκλωμάτων;",
+      "greek_summary": "Το άρθρο εξετάζει την τρέχουσα κατάσταση και τους περιορισμούς των εργαλείων ΤΝ στον σχεδιασμό πλακετών τυπωμένων κυκλωμάτων (PCB). Αν και υπάρχουν πειραματικές προσπάθειες και βοηθητικά εργαλεία, η πλήρης αυτοματοποίηση της σχεδίασης δεν είναι ακόμη εφικτή λόγω της πολυπλοκότητας, των φυσικών περιορισμών και της ανάγκης για πρακτική εμπειρία. Το θέμα είναι σημαντικό γιατί η επιτυχής αυτοματοποίηση θα μπορούσε να επιταχύνει δραματικά την ανάπτυξη ηλεκτρονικών συσκευών.",
+      "topics": [
+        "PCB design",
+        "EDA",
+        "generative AI"
+      ],
+      "technical": false,
+      "published_at": "2026-09-04T19:48:29+00:00",
+      "media": null
+    },
+    {
+      "id": "959aa5be4bcd38b1",
+      "source": "hackernews",
+      "url": "https://productrise.app/blog/google-ai-mode-prefers-more-expensive-products",
+      "title": "Google AI Mode shows same products 21.6% more expensive than traditional search",
+      "greek_title": "Το AI Mode της Google εμφανίζει τα ίδια προϊόντα 21,6% ακριβότερα από την παραδοσιακή αναζήτηση",
+      "greek_summary": "Έρευνα διαπίστωσε ότι το νέο AI Mode της Google προτείνει προϊόντα σε τιμές έως και 21,6% υψηλότερες σε σύγκριση με τα αποτελέσματα της κλασικής αναζήτησης για τα ίδια αντικείμενα. Αυτό εγείρει ανησυχίες για πιθανή μεροληψία ή προώθηση ακριβότερων επιλογών μέσω της τεχνητής νοημοσύνης, επηρεάζοντας την καταναλωτική εμπιστοσύνη και τη διαφάνεια των αποτελεσμάτων.",
+      "topics": [
+        "Google AI Mode",
+        "e-commerce",
+        "search bias"
+      ],
+      "technical": false,
+      "published_at": "2026-09-04T11:59:15+00:00",
+      "media": null
+    },
+    {
+      "id": "e2a0f6185b9a2a5b",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/09/05/hikers-rescued-after-using-google-gemini-for-planning/",
+      "title": "Hikers rescued after using Google Gemini for planning",
+      "greek_title": "Πεζοπόροι διασώθηκαν αφού χρησιμοποίησαν το Google Gemini για προγραμματισμό",
+      "greek_summary": "Το γραφείο του σερίφη ανέφερε ότι οι πεζοπόροι «έλαβαν συμβουλή από το Gemini να φέρουν πολύ λιγότερο φαγητό και νερό από όσο απαιτούσε η ομάδα τους». Το περιστατικό αναδεικνύει τους κινδύνους της τυφλής εμπιστοσύνης σε γενετικά μοντέλα τεχνητής νοημοσύνης για κρίσιμες αποφάσεις ασφάλειας, όπως ο εξοπλισμός σε εξορμήσεις στην ύπαιθρο.",
+      "topics": [
+        "gemini",
+        "safety",
+        "generative-ai"
+      ],
+      "technical": false,
+      "published_at": "2026-09-05T19:35:24+00:00",
+      "media": null
+    },
+    {
+      "id": "7a45b185cff53085",
+      "source": "openai",
+      "url": "https://openai.com/index/playco-game-prototyping-with-astra",
+      "title": "Playco cut manual fixes 50% prototyping games with GPT-6 Astra",
+      "greek_title": "Η Playco μειώνει τις χειροκίνητες διορθώσεις κατά 50% στη δημιουργία πρωτοτύπων παιχνιδιών με το GPT-6 Astra",
+      "greek_summary": "Η Playco χρησιμοποίησε το GPT-6 Astra για να δημιουργήσει τρία θεματικά πρωτότυπα παιχνιδιών από ένα κοινό βασικό πλαίσιο (grey box). Η εταιρεία ανέφερε 50% λιγότερες χειροκίνητες διορθώσεις σε σύγκριση με το προηγούμενο μοντέλο, γεγονός που υποδεικνύει βελτιωμένη αποδοτικότητα και ποιότητα στην αυτοματοποιημένη ανάπτυξη πρωτοτύπων.",
+      "topics": [
+        "GPT-6 Astra",
+        "game prototyping",
+        "Playco",
+        "automation"
+      ],
+      "technical": false,
+      "published_at": "2026-09-03T12:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "be4a3c5426264d71",
+      "source": "openai",
+      "url": "https://openai.com/index/legora-financial-statement-review-with-astra",
+      "title": "Legora reviewed 41 documents in minutes with GPT-6 Astra",
+      "greek_title": "Η Legora εξέτασε 41 έγγραφα σε λίγα λεπτά με το GPT-6 Astra",
+      "greek_summary": "Η Legora χρησιμοποίησε το GPT-6 Astra για να εξετάσει 41 έγγραφα μέσα σε λίγα λεπτά, εντοπίζοντας και τα τέσσερα σκόπιμα σφάλματα. Η απόδοση βελτιώθηκε κατά σχεδόν 40% σε αυτή τη ροή εργασίας οικονομικού ελέγχου, αναδεικνύοντας τη σημαντική εξοικονόμηση χρόνου και την αυξημένη ακρίβεια που προσφέρει το μοντέλο σε επαγγελματικές εφαρμογές.",
+      "topics": [
+        "models",
+        "openai",
+        "agent",
+        "financial-review"
+      ],
+      "technical": false,
+      "published_at": "2026-09-03T12:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "0f3b76bc480d3619",
+      "source": "openai",
+      "url": "https://openai.com/index/gpt-6-astra",
+      "title": "GPT-6 Astra: A new generation of intelligence",
+      "greek_title": "GPT-6 Astra: Μια νέα γενιά νοημοσύνης",
+      "greek_summary": "Η OpenAI παρουσιάζει το GPT-6 Astra, το πιο προηγμένο και ευθυγραμμισμένο μοντέλο της μέχρι σήμερα, με κορυφαίες επιδόσεις σε χρήση υπολογιστή, προγραμματισμό, κυβερνοασφάλεια και επιστήμη. Η ανακοίνωση έχει σημασία γιατί σηματοδοτεί ένα σημαντικό βήμα προς πιο ικανά και ασφαλή συστήματα τεχνητής νοημοσύνης με ευρύ φάσμα εφαρμογών.",
+      "topics": [
+        "models",
+        "openai",
+        "GPT-6 Astra",
+        "agent",
+        "cybersecurity"
+      ],
+      "technical": false,
+      "published_at": "2026-09-03T11:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "aa6c90f3238cedfd",
+      "source": "hackernews",
+      "url": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
+      "title": "GPT-6 Astra in code review: Gains, privacy, and cost",
+      "greek_title": "GPT-6 Astra στην αξιολόγηση κώδικα: Οφέλη, απόρρητο και κόστος",
+      "greek_summary": "Το άρθρο εξετάζει τη χρήση του GPT-6 Astra για την αξιολόγηση κώδικα, αναλύοντας τα πλεονεκτήματα στην ποιότητα και την ταχύτητα των ελέγχων. Παράλληλα, εγείρει σημαντικά ζητήματα σχετικά με το απόρρητο του κώδικα που αποστέλλεται σε τρίτους παρόχους και το συνολικό κόστος χρήσης ενός τόσο προηγμένου μοντέλου. Η σημασία του έγκειται στην ανάδειξη της πρακτικής εφαρμογής των μεγάλων γλωσσικών μοντέλων σε κρίσιμες διαδικασίες ανάπτυξης λογισμικού, ζυγίζοντας την αποδοτικότητα έναντι των κινδύνων.",
+      "topics": [
+        "models",
+        "code review",
+        "privacy",
+        "cost",
+        "GPT-6 Astra"
+      ],
+      "technical": false,
+      "published_at": "2026-09-05T03:38:56+00:00",
+      "media": null
+    },
+    {
+      "id": "2e155b11d8093d3e",
+      "source": "openai",
+      "url": "https://openai.com/index/safety-overview-gpt-6-astra",
+      "title": "Safety overview: GPT-6 Astra",
+      "greek_title": "Επισκόπηση ασφάλειας: GPT-6 Astra",
+      "greek_summary": "Το GPT-6 Astra είναι το πιο ικανό μοντέλο της OpenAI που έχει αναπτυχθεί ευρέως και το πρώτο που φτάνει το επίπεδο 'Κρίσιμο' στην ικανότητα κυβερνοασφάλειας σύμφωνα με το Πλαίσιο Ετοιμότητας. Αυτό σημαίνει ότι το μοντέλο έχει επιδείξει δυνατότητες που θα μπορούσαν να χρησιμοποιηθούν για προηγμένες επιθέσεις στον κυβερνοχώρο, καθιστώντας την αξιολόγηση και διαχείριση των κινδύνων ασφαλείας υψίστης σημασίας.",
+      "topics": [
+        "openai",
+        "GPT-6 Astra",
+        "cybersecurity",
+        "Preparedness Framework",
+        "model safety"
+      ],
+      "technical": false,
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "205ef995a147ab8e",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/artificial-analysis-overhauls-its-intelligence-index-after-gpt-6-astra-scoring-drew-skepticism/",
+      "title": "Artificial Analysis overhauls its Intelligence Index after GPT-6 Astra scoring drew skepticism",
+      "greek_title": "Το Artificial Analysis αναθεωρεί τον Δείκτη Νοημοσύνης του μετά τον σκεπτικισμό για τη βαθμολογία του GPT-6 Astra",
+      "greek_summary": "Το Artificial Analysis κυκλοφόρησε την έκδοση 4.2 του Intelligence Index, πιθανώς ως απάντηση στην κριτική ότι τα benchmarks του δεν αποτύπωναν την πραγματική πρόοδο του GPT-6 Astra. Το Astra σημειώνει πλέον τέσσερις πόντους υψηλότερα από τον προκάτοχό του, αλλά εξακολουθεί να υπολείπεται του Claude Fable 5.1 της Anthropic. Η αναθεώρηση έχει σημασία γιατί δείχνει πώς οι μεθοδολογίες αξιολόγησης προσαρμόζονται υπό την πίεση της κοινότητας, επηρεάζοντας την αντίληψη για την κατάταξη των κορυφαίων μοντέλων τεχνητής νοημοσύνης.",
+      "topics": [
+        "benchmarks",
+        "models",
+        "evaluation"
+      ],
+      "technical": true,
+      "published_at": "2026-09-05T18:21:02+00:00",
+      "media": null
+    },
+    {
+      "id": "a1df2d1b43ee82b7",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2609.04094",
+      "title": "DRACO: Fine-Grained Credit Assignment with Dynamic Rubrics for Long-Horizon Agent Training",
+      "greek_title": "DRACO: Fine-Grained Credit Assignment with Dynamic Rubrics for Long-Horizon Agent Training",
+      "greek_summary": "```json\n{\n  \"greek_title\": \"DRACO: Λεπτομερής Κατανομή Αξιοπιστίας με Δυναμικές Ρουμπρίκες για Εκπαίδευση Πρακτόρων Μακρού Ορίζοντα\",\n  \"greek_summary\": \"Το άρθρο προτείνει τον DRACO, μια μέθοδο που δημιουργεί δυναμικές ρουμπρίκες κατά την εκπαίδευση για να αξιολογεί τροχιές χωρίς διαθέσιμο ground-truth σήμα επιτυχίας, και ανακατανέμει την κρίση αυτή σε επιμέρους βήματα για πιο αποτελεσματική ενισχυτική μάθηση. Η προσέγγιση βελτιώνει σημαντικά την απόδοση σε περιβάλλοντα όπως το AppWorld και το ",
+      "topics": [],
+      "technical": true,
+      "published_at": "2026-09-02T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "0392fa49762c6b19",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2609.04173",
+      "title": "Last Translation Benchmark",
+      "greek_title": "Τελευταίο Σημείο Αναφοράς Μετάφρασης",
+      "greek_summary": "Το άρθρο παρουσιάζει το Last Translation Benchmark, μια συλλογή από ανθρωπογενή και αξιολογημένα παραδείγματα που στοχεύουν να εκθέσουν τα όρια των κορυφαίων μοντέλων μηχανικής μετάφρασης. Η σημασία του έγκειται στην αντιμετώπιση του κορεσμού των υπαρχόντων benchmarks και της αναξιοπιστίας των αυτόματων μετρικών, προσφέροντας μια νέα μέθοδο αξιολόγησης με χειροποίητους κανόνες επαλήθευσης για αντικειμενική και αξιοποιήσιμη μέτρηση της προόδου.",
+      "topics": [
+        "benchmark",
+        "machine translation",
+        "evaluation"
+      ],
+      "technical": true,
+      "published_at": "2026-09-02T20:00:00+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 109,
+    "items_included": 15,
+    "technical": 3,
+    "per_source": {
+      "hackernews": 7,
+      "techcrunch": 1,
+      "openai": 4,
+      "the-decoder": 1,
+      "papers": 2
+    },
+    "videos_transcribed": 0,
+    "videos_total": 0,
+    "dropped": 0
+  }
+}
