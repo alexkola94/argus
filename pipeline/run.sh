@@ -46,7 +46,9 @@ w = sys.argv[1]
 d = json.load(open('data/issues/%s.json' % w))
 txt = d.get('editorial', '') or ''
 for it in d.get('items', [])[:12]:
-    txt += '\n- %s: %s' % (it.get('greek_title') or it.get('title') or '', (it.get('greek_summary') or '')[:300])
+    src = it.get('source') or ''
+    url = it.get('url') or ''
+    txt += '\n- [%s] %s: %s\n   URL: %s' % (src, it.get('greek_title') or it.get('title') or '', (it.get('greek_summary') or '')[:300], url)
 print(txt[:3000])
 PY
 srv-opp-review /tmp/argus-review.txt --kind article --site argus > /tmp/argus-review.out 2>&1 && rc=0 || rc=$?
