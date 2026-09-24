@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-24T12:35:40Z",
+  "title": "Design System: ARGUS",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Signal Red", "canonical": "oklch(0.51 0.155 29)", "tonalRamp": ["oklch(15% 0.078 29)", "oklch(26% 0.116 29)", "oklch(37% 0.140 29)", "oklch(48% 0.155 29)", "oklch(60% 0.155 29)", "oklch(72% 0.140 29)", "oklch(84% 0.093 29)", "oklch(95% 0.047 29)"] },
+      "bg": { "role": "neutral", "displayName": "Paper", "canonical": "oklch(0.955 0.008 159)", "tonalRamp": ["oklch(15% 0.004 159)", "oklch(26% 0.006 159)", "oklch(37% 0.007 159)", "oklch(48% 0.008 159)", "oklch(60% 0.008 159)", "oklch(72% 0.007 159)", "oklch(84% 0.005 159)", "oklch(95% 0.002 159)"] },
+      "surface": { "role": "neutral", "displayName": "Sheet", "canonical": "oklch(0.987 0.004 159)", "tonalRamp": ["oklch(15% 0.002 159)", "oklch(26% 0.003 159)", "oklch(37% 0.004 159)", "oklch(48% 0.004 159)", "oklch(60% 0.004 159)", "oklch(72% 0.004 159)", "oklch(84% 0.003 159)", "oklch(95% 0.001 159)"] },
+      "text": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(0.22 0.025 159)", "tonalRamp": ["oklch(15% 0.013 159)", "oklch(26% 0.019 159)", "oklch(37% 0.023 159)", "oklch(48% 0.025 159)", "oklch(60% 0.025 159)", "oklch(72% 0.023 159)", "oklch(84% 0.015 159)", "oklch(95% 0.008 159)"] }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The only easing; used for the story-headline link color fade." },
+      { "name": "duration-fast", "value": "0.15s", "purpose": "Story-headline link color fade. In-page jumps use native smooth scrolling; both collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "index-folds", "value": "800px" },
+      { "name": "masthead-stacks", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Sticky sheet with the eye mark, the ARGUS wordmark (red U) and muted nav links that turn red on hover.",
+      "html": "<header class='ds-mast'><span class='ds-logo'>ARG<i>U</i>S</span><nav><a href='#'>Πρωτοσέλιδο</a><a href='#'>Καθημερινά</a><a href='#'>Αρχείο</a><a href='#'>RSS</a></nav></header>",
+      "css": ".ds-mast { display: flex; justify-content: space-between; align-items: center; gap: 32px; min-height: 76px; padding: 0 32px; background: var(--color-surface, oklch(0.987 0.004 159)); border-bottom: 1px solid var(--color-line, oklch(0.82 0.018 159)); } .ds-logo { color: var(--color-text, oklch(0.22 0.025 159)); font: 600 2rem/1 var(--font-display, 'Fira Sans Condensed', sans-serif); } .ds-logo i { color: var(--color-accent, oklch(0.51 0.155 29)); font-style: normal; } .ds-mast nav { display: flex; gap: 24px; } .ds-mast nav a { color: var(--color-text-muted, oklch(0.42 0.027 159)); font: 600 0.9rem var(--font-body, 'Source Sans 3', sans-serif); text-decoration: none; } .ds-mast nav a:hover { color: var(--color-accent, oklch(0.51 0.155 29)); }"
+    },
+    {
+      "name": "Story Item",
+      "kind": "custom",
+      "refersTo": "story-headline",
+      "description": "The signature ruled entry: red source label, muted topic, faint meta, condensed headline link, muted summary at 72ch.",
+      "html": "<article class='ds-item'><div class='ds-meta'><span class='ds-src'>Πηγή</span><span class='ds-dot'>·</span><span class='ds-tech'>Μοντέλα</span><span class='ds-dot'>·</span><time>24 Σεπ</time></div><h2><a href='#'>Τίτλος θέματος σε δύο γραμμές για τον αναγνώστη</a></h2><p>Σύντομη περίληψη του θέματος στα ελληνικά, σε άνετο μήκος γραμμής για διάβασμα.</p></article>",
+      "css": ".ds-item { padding: 32px 0 48px; border-top: 1px solid var(--color-line, oklch(0.82 0.018 159)); font-family: var(--font-body, 'Source Sans 3', sans-serif); } .ds-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; color: var(--color-text-faint, oklch(0.51 0.025 159)); font-size: 0.9rem; } .ds-src { color: var(--color-accent, oklch(0.51 0.155 29)); font-weight: 700; } .ds-tech { color: var(--color-text-muted, oklch(0.42 0.027 159)); font-weight: 600; } .ds-dot { color: var(--color-line-strong, oklch(0.66 0.03 159)); } .ds-item h2 { max-width: 34ch; margin: 0 0 16px; font: 600 2rem/1.12 var(--font-display, 'Fira Sans Condensed', sans-serif); } .ds-item h2 a { color: var(--color-text, oklch(0.22 0.025 159)); text-decoration-color: var(--color-line-strong, oklch(0.66 0.03 159)); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.15s cubic-bezier(0.16, 1, 0.3, 1); } .ds-item h2 a:hover { color: var(--color-accent-hover, oklch(0.42 0.132 29)); text-decoration-color: currentColor; } .ds-item p { max-width: 72ch; margin: 0; color: var(--color-text-muted, oklch(0.42 0.027 159)); font-size: 1.125rem; line-height: 1.62; }"
+    },
+    {
+      "name": "Story Index",
+      "kind": "nav",
+      "refersTo": "source-label",
+      "description": "Sticky numbered index beside the stories; tabular red numbers, hairline separators, red hover.",
+      "html": "<nav class='ds-index'><h2>Θέματα</h2><ol><li><a href='#'><span>01</span>Πρώτο θέμα της εβδομάδας</a></li><li><a href='#'><span>02</span>Δεύτερο θέμα της εβδομάδας</a></li></ol></nav>",
+      "css": ".ds-index { width: 220px; font-family: var(--font-body, 'Source Sans 3', sans-serif); } .ds-index h2 { margin: 0 0 16px; font: 600 1.406rem/1.2 var(--font-display, 'Fira Sans Condensed', sans-serif); } .ds-index ol { margin: 0; padding: 0; list-style: none; } .ds-index li { border-top: 1px solid var(--color-line, oklch(0.82 0.018 159)); } .ds-index a { display: flex; gap: 12px; padding: 8px 0; color: var(--color-text-muted, oklch(0.42 0.027 159)); font-size: 0.9rem; line-height: 1.35; text-decoration: none; } .ds-index a:hover { color: var(--color-accent, oklch(0.51 0.155 29)); } .ds-index span { color: var(--color-accent, oklch(0.51 0.155 29)); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Jump Link",
+      "kind": "custom",
+      "refersTo": "source-label",
+      "description": "The way into the stories under the issue headline; bold Signal Red, underlines on hover.",
+      "html": "<a class='ds-jump' href='#'>Στα 12 θέματα <span aria-hidden='true'>↓</span></a>",
+      "css": ".ds-jump { display: inline-flex; gap: 8px; align-items: center; color: var(--color-accent, oklch(0.51 0.155 29)); font: 700 0.9rem var(--font-body, 'Source Sans 3', sans-serif); text-decoration: none; } .ds-jump:hover { text-decoration: underline; }"
+    },
+    {
+      "name": "Editorial Note",
+      "kind": "custom",
+      "refersTo": "story-summary",
+      "description": "Red label column beside a relaxed paragraph; sits under the issue header.",
+      "html": "<section class='ds-ed'><h2>Η εικόνα της εβδομάδας</h2><p>Ένα σύντομο εισαγωγικό σημείωμα που δένει τα θέματα της εβδομάδας.</p></section>",
+      "css": ".ds-ed { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 48px; padding: 32px 0; font-family: var(--font-body, 'Source Sans 3', sans-serif); } .ds-ed h2 { margin: 0; color: var(--color-accent, oklch(0.51 0.155 29)); font-size: 0.9rem; font-weight: 700; } .ds-ed p { max-width: 72ch; margin: 0; color: var(--color-text, oklch(0.22 0.025 159)); font-size: 1.125rem; line-height: 1.62; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Greek Newswire",
+    "overview": "ARGUS reads like a well-set wire service printed on cool, green-tinted paper: deep ink, hairline rules, a condensed headline face and one red signal mark that points at sources, numbers and the way into the stories. It is a reading surface first — long Greek summaries at a comfortable measure — and the frame never competes with the news it carries. The weekly and daily editions share the same system. There is almost no motion: story-headline links fade their color over 150ms and in-page jumps scroll smoothly, and both collapse under prefers-reduced-motion. No animation runs on its own.",
+    "keyCharacteristics": [
+      "Cool paper, deep ink, one red signal; no dashboard or terminal styling.",
+      "Condensed display headlines over a relaxed, 18px body.",
+      "Stories are ruled entries in one column, not cards.",
+      "A numbered story index beside the column on desktop, a folded list on mobile.",
+      "Greek throughout, with self-hosted Greek font subsets."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Red marks where to look or go — source, number, label, jump — and nothing else. It is never a background fill, never body text.", "section": "colors" },
+      { "name": "The Measure Rule", "body": "Body copy never runs wider than 72ch and headlines never wider than 34ch; comfort beats filling the screen.", "section": "typography" },
+      { "name": "The Paper Rule", "body": "If something needs separating, draw a rule or add space — never a card, shadow or tinted box.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the news loudest: condensed headlines, summaries at 72ch.",
+      "Do spend red only on sources, index numbers, labels, the jump link and hover.",
+      "Do separate stories with rules and whitespace.",
+      "Do keep daily and weekly editions on the same system.",
+      "Do self-host every font with its Greek subset and set lang=\"el\"."
+    ],
+    "donts": [
+      "Don't add cards, shadows, gradients, glass, or terminal and dashboard styling.",
+      "Don't use red as a fill or for body text.",
+      "Don't load fonts or scripts from a CDN.",
+      "Don't add motion beyond the headline-link fade and smooth jumps."
+    ]
+  }
+}

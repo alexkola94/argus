@@ -19,16 +19,17 @@ issue is and invite reading.
 
 ## Brand identity
 - Name: ARGUS (the all-seeing hundred-eyed watchman — the thing that watches/watchmen).
-- Tonality: futuristic "terminal / intelligence" aesthetic, but READABLE, not gimmicky.
-  Not a toy, not corporate. Precise, slightly cinematic, restrained.
-- The sci-fi gear is the frame, not the content: the content (the AI news) is the
-  product and must stay legible and credible.
+- Visual direction: a Greek-language newswire. Cool green-tinted paper, deep ink,
+  one red signal mark, clear issue dates, a concise story index, and comfortable
+  long-form reading. The daily and weekly editions share the same visual system.
+- Tonality: precise and readable, never a terminal simulation or a dashboard.
+  The news and its sources stay more important than the frame around them.
 
 ## Constraints / facts
 - Greek language, UTF-8 throughout, `lang="el"`.
-- No external JS/CSS/font CDN deps (must stay dependency-free; system fonts only).
-- Static site rendered from JSON by `pipeline/render.py`; served by nginx on the
-  server IP (http://46.225.237.118), no domain/TLS yet.
+- No external JS/CSS/font CDN deps; self-hosted fonts with Greek glyphs are allowed.
+- Static site rendered from JSON by `pipeline/render.py`; served by nginx at
+  https://ai.generalsvc.com/.
 - Must respect `prefers-reduced-motion`.
 - Content (titles, summaries, editorial) is LLM-generated Greek — do not invent
   facts, do not replace copy meaning.
