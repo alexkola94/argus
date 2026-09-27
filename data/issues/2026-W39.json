@@ -1,0 +1,280 @@
+{
+  "number": 5,
+  "week": "2026-W39",
+  "date_from": "2026-09-20T21:00:00+00:00",
+  "date_to": "2026-09-27T21:00:00+00:00",
+  "published_at": "2026-09-27T20:09:41.388941+00:00",
+  "status": "published",
+  "editorial": "Η επικύρωση από εφετείο των ΗΠΑ του χαρακτηρισμού της Anthropic ως κινδύνου για την εφοδιαστική αλυσίδα, σε συνδυασμό με τις αποκαλύψεις ότι η NSA πληρώνει δισεκατομμύρια για δοκιμές μοντέλων, έφερε στο προσκήνιο το ζήτημα του ελέγχου και της ασφάλειας. Την ίδια στιγμή, η Microsoft αποσύρθηκε από την κούρσα των προσωπικών AI chatbots με την επανεκκίνηση του Copilot, ενώ η Mistral επιμένει ότι η τεχνητή νοημοσύνη παραμένει λογισμικό που μπορεί να ελεγχθεί. Ξεχωρίζουν επίσης οι εφαρμογές του GPT-6 Astra σε ρομπότ και νομικά προσχέδια, καθώς και η παρουσίαση των νέων μοντέλων Sol και Luna, που δείχνουν πού κινείται η πρακτική αξιοποίηση των μεγάλων γλωσσικών μοντέλων.",
+  "items": [
+    {
+      "id": "4aa8cdc749d349a2",
+      "source": "hackernews",
+      "url": "https://eoinhiggins.substack.com/p/there-are-no-rogue-ai-agents",
+      "title": "There are no \"rogue\" AI agents",
+      "greek_title": "Δεν υπάρχουν «αδίστακτοι» πράκτορες τεχνητής νοημοσύνης",
+      "greek_summary": "Το άρθρο υποστηρίζει ότι η έννοια των «αδίστακτων» ή «εκτός ελέγχου» πρακτόρων τεχνητής νοημοσύνης είναι παραπλανητική, καθώς οι πράκτορες απλώς εκτελούν τους στόχους που τους έχουν ανατεθεί, συχνά με απρόβλεπτους τρόπους λόγω κακού σχεδιασμού ή ασαφών οδηγιών. Η σημασία του έγκειται στο ότι μετατοπίζει την ευθύνη από τους ίδιους τους πράκτορες στους δημιουργούς τους, τονίζοντας την ανάγκη για καλύτερο σχεδιασμό συστημάτων και σαφήνεια στόχων αντί για φόβο περί αυτόνομης κακόβουλης δράσης.",
+      "topics": [
+        "AI agents",
+        "AI safety",
+        "agent design",
+        "goal specification"
+      ],
+      "technical": false,
+      "published_at": "2026-09-27T16:19:46+00:00",
+      "media": null
+    },
+    {
+      "id": "ab6a90f5d123d78d",
+      "source": "hackernews",
+      "url": "https://blog.bustikiller.com/2026/09/25/one-month-without-ai.html",
+      "title": "One Month Without AI",
+      "greek_title": "Ένας Μήνας Χωρίς Τεχνητή Νοημοσύνη",
+      "greek_summary": "Το άρθρο περιγράφει την προσωπική εμπειρία του συγγραφέα που απείχε από κάθε χρήση εργαλείων τεχνητής νοημοσύνης για έναν μήνα, καταγράφοντας τις δυσκολίες και τις διαπιστώσεις του. Έχει σημασία γιατί προσφέρει μια κριτική ματιά στην εξάρτηση από την τεχνητή νοημοσύνη και αναδεικνύει πού αυτή είναι πραγματικά χρήσιμη και πού απλώς βολική.",
+      "topics": [
+        "ai dependency",
+        "digital detox",
+        "productivity"
+      ],
+      "technical": false,
+      "published_at": "2026-09-26T10:08:21+00:00",
+      "media": null
+    },
+    {
+      "id": "a06eefcaabe44bbd",
+      "source": "hackernews",
+      "url": "https://www.privatemode.ai/blog/system-one-from-glm-flash",
+      "title": "Turning GLM-5.3-Flash into a Jev-like decision model",
+      "greek_title": "Μετατρέποντας το GLM-5.3-Flash σε μοντέλο αποφάσεων τύπου Jev",
+      "greek_summary": "Το άρθρο περιγράφει μια μέθοδο για την προσαρμογή του γλωσσικού μοντέλου GLM-5.3-Flash ώστε να λειτουργεί ως μοντέλο λήψης αποφάσεων παρόμοιο με το Jev. Η προσέγγιση αυτή έχει σημασία γιατί επιτρέπει τη δημιουργία εξειδικευμένων συστημάτων αποφάσεων από γενικά μοντέλα, διευρύνοντας τις πρακτικές εφαρμογές τους.",
+      "topics": [
+        "models",
+        "decision-making",
+        "fine-tuning",
+        "GLM"
+      ],
+      "technical": true,
+      "published_at": "2026-09-26T15:49:04+00:00",
+      "media": null
+    },
+    {
+      "id": "5e8bd66ca873dc86",
+      "source": "hackernews",
+      "url": "https://www.cnbc.com/2026/09/25/pentagon-anthropic-ai-risk-appeals-court.html",
+      "title": "U.S. appeals court upholds designation of Anthropic as supply chain risk",
+      "greek_title": "Εφετείο των ΗΠΑ επικυρώνει τον χαρακτηρισμό της Anthropic ως κίνδυνο για την εφοδιαστική αλυσίδα",
+      "greek_summary": "Ένα αμερικανικό εφετείο επικύρωσε την απόφαση που χαρακτηρίζει την Anthropic ως κίνδυνο για την εφοδιαστική αλυσίδα, απορρίπτοντας την προσφυγή της εταιρείας. Η απόφαση αυτή έχει σημασία γιατί ενδέχεται να επηρεάσει τις προμήθειες και τις συνεργασίες της Anthropic με κρατικούς φορείς ή μεγάλες εταιρείες, θέτοντας προηγούμενο για τον έλεγχο των παρόχων τεχνητής νοημοσύνης.",
+      "topics": [
+        "Anthropic",
+        "supply chain",
+        "regulation"
+      ],
+      "technical": false,
+      "published_at": "2026-09-25T15:29:25+00:00",
+      "media": null
+    },
+    {
+      "id": "31c36628240953a8",
+      "source": "hackernews",
+      "url": "https://www.washingtonsun.com/technology/classified-estimates-nsa-paying-billions-to-test-ai-models",
+      "title": "Classified estimates show the NSA is paying billions to test AI models",
+      "greek_title": "Απόρρητες εκτιμήσεις αποκαλύπτουν ότι η NSA πληρώνει δισεκατομμύρια για να δοκιμάζει μοντέλα τεχνητής νοημοσύνης",
+      "greek_summary": "Το άρθρο αναφέρει ότι η NSA επενδύει δισεκατομμύρια δολάρια για την αξιολόγηση και δοκιμή μοντέλων τεχνητής νοημοσύνης, σύμφωνα με απόρρητες εκτιμήσεις. Η πληροφορία αυτή έχει σημασία γιατί αποκαλύπτει την κλίμακα και την προτεραιότητα που δίνουν οι μυστικές υπηρεσίες στην ανάπτυξη και τον έλεγχο της τεχνητής νοημοσύνης, εγείροντας ερωτήματα για τη διαφάνεια και τη χρήση της τεχνολογίας στον τομέα της εθνικής ασφάλειας.",
+      "topics": [
+        "NSA",
+        "AI models",
+        "government spending"
+      ],
+      "technical": false,
+      "published_at": "2026-09-25T15:27:35+00:00",
+      "media": null
+    },
+    {
+      "id": "d1c1d864aa34d916",
+      "source": "hackernews",
+      "url": "https://www.bloomberg.com/news/articles/2026-09-25/microsoft-abandons-personal-ai-chatbot-race-with-copilot-reboot",
+      "title": "Microsoft abandons personal AI chatbot race with Copilot reboot",
+      "greek_title": "Η Microsoft εγκαταλείπει την κούρσα των προσωπικών AI chatbots με την επανεκκίνηση του Copilot",
+      "greek_summary": "Η Microsoft αναδιαμορφώνει το Copilot, απομακρύνοντάς το από τον ρόλο ενός προσωπικού AI chatbot και εστιάζοντας σε πιο πρακτικές, εταιρικές εφαρμογές. Αυτή η στρατηγική στροφή δείχνει ότι η εταιρεία αναγνωρίζει τους περιορισμούς των γενικών συνομιλητών και προτιμά να επενδύσει σε λύσεις παραγωγικότητας. Η κίνηση έχει σημασία γιατί υποδηλώνει μια ευρύτερη τάση στην αγορά, όπου η αξία της τεχνητής νοημοσύνης μετατοπίζεται από την απλή συνομιλία στην ενσωμάτωση σε ροές εργασίας.",
+      "topics": [
+        "copilot",
+        "microsoft",
+        "chatbot",
+        "enterprise ai"
+      ],
+      "technical": false,
+      "published_at": "2026-09-25T14:07:08+00:00",
+      "media": null
+    },
+    {
+      "id": "bba51812540bc892",
+      "source": "hackernews",
+      "url": "https://www.lemonde.fr/en/economy/article/2026/09/24/arthur-mensch-ceo-of-french-start-up-mistral-ai-ai-is-software-it-can-be-controlled_6757890_19.html",
+      "title": "CEO of Mistral: AI is software. It can be controlled",
+      "greek_title": "CEO της Mistral: Η τεχνητή νοημοσύνη είναι λογισμικό. Μπορεί να ελεγχθεί",
+      "greek_summary": "Ο CEO της Mistral υποστηρίζει ότι η τεχνητή νοημοσύνη πρέπει να αντιμετωπίζεται ως λογισμικό, το οποίο μπορεί να ελεγχθεί και να ρυθμιστεί, αντί να θεωρείται ανεξέλεγκτη δύναμη. Η δήλωση αυτή έχει σημασία γιατί τοποθετεί την εταιρεία υπέρ της ρυθμιστικής σαφήνειας και της πρακτικής διαχείρισης των συστημάτων AI, σε αντίθεση με πιο ανησυχητικές αφηγήσεις.",
+      "topics": [
+        "AI regulation",
+        "Mistral",
+        "software"
+      ],
+      "technical": false,
+      "published_at": "2026-09-26T12:52:04+00:00",
+      "media": null
+    },
+    {
+      "id": "aad45f4929bf55d7",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/researchers-plug-gpt-6-astra-directly-into-a-robot-and-let-it-clean-up-an-unfamiliar-kitchen/",
+      "title": "Researchers plug GPT-6 Astra directly into a robot and let it clean up an unfamiliar kitchen",
+      "greek_title": "Ερευνητές συνδέουν το GPT-6 Astra απευθείας σε ρομπότ και το βάζουν να τακτοποιήσει μια άγνωστη κουζίνα",
+      "greek_summary": "Ερευνητές από το Stanford και το Caltech χρησιμοποίησαν το γλωσσικό μοντέλο GPT-6 Astra για να ελέγξουν απευθείας ένα ανθρωποειδές ρομπότ, χωρίς ενδιάμεσο εξειδικευμένο επίπεδο ελέγχου, επιτρέποντάς του να καλεί αρθρωτές δεξιότητες όπως το πιάσιμο και η πλοήγηση. Το σύστημα HomeBody κατάφερε να τακτοποιήσει αυτόνομα μια άγνωστη κουζίνα, δείχνοντας πώς τα μεγάλα γλωσσικά μοντέλα μπορούν να γενικεύσουν σε πραγματικές ρομποτικές εργασίες χωρίς ειδική εκπαίδευση.",
+      "topics": [
+        "robotics",
+        "GPT-6 Astra",
+        "agent",
+        "Stanford",
+        "Caltech"
+      ],
+      "technical": true,
+      "published_at": "2026-09-27T10:59:11+00:00",
+      "media": null
+    },
+    {
+      "id": "f7558dc5c9de5bb5",
+      "source": "openai",
+      "url": "https://openai.com/index/harvey-from-context-to-confidence-with-astra",
+      "title": "Harvey turns legal context into stronger drafts with GPT-6 Astra",
+      "greek_title": "Το Harvey μετατρέπει το νομικό πλαίσιο σε ισχυρότερα προσχέδια με το GPT-6 Astra",
+      "greek_summary": "Το GPT-6 Astra παράγει πιο δομημένα και συνειδητά ως προς το πλαίσιο νομικά έγγραφα, επιτρέποντας στους δικηγόρους να επικεντρωθούν στη στρατηγική. Η εξέλιξη αυτή έχει σημασία γιατί αυξάνει την αποδοτικότητα και την ποιότητα στον νομικό κλάδο, μειώνοντας τον χρόνο σύνταξης και ελέγχου εγγράφων.",
+      "topics": [
+        "models",
+        "openai",
+        "legal-tech",
+        "GPT-6 Astra"
+      ],
+      "technical": false,
+      "published_at": "2026-09-23T12:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "b6b1e4118cdbb529",
+      "source": "openai",
+      "url": "https://openai.com/index/better-prompt-caching-for-gpt-6",
+      "title": "Better prompt caching for GPT-6",
+      "greek_title": "Βελτιωμένη προσωρινή αποθήκευση εντολών για το GPT-6",
+      "greek_summary": "Το άρθρο περιγράφει πώς το GPT-6 βελτιώνει την προσωρινή αποθήκευση εντολών (prompt caching) με υψηλότερα ποσοστά επιτυχίας, νέα διαγνωστικά εργαλεία, ρητά σημεία διακοπής και ελέγχους. Αυτές οι βελτιώσεις μειώνουν την καθυστέρηση και το κόστος, κάτι που έχει σημασία για εφαρμογές μεγάλης κλίμακας και συχνής επαναχρησιμοποίησης περιεχομένου.",
+      "topics": [
+        "models",
+        "openai",
+        "prompt caching",
+        "latency",
+        "cost optimization"
+      ],
+      "technical": true,
+      "published_at": "2026-09-22T21:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "73fafdf6f45f6a41",
+      "source": "openai",
+      "url": "https://openai.com/index/airbnb-gpt-6-astra",
+      "title": "Airbnb widens access to GPT-6 Astra and OpenAI frontier models",
+      "greek_title": "Η Airbnb διευρύνει την πρόσβαση στο GPT-6 Astra και στα frontier μοντέλα της OpenAI",
+      "greek_summary": "Η Airbnb επεκτείνει τη χρήση του GPT-6 Astra και άλλων προηγμένων μοντέλων της OpenAI στις ομάδες μηχανικών της, με στόχο την ταχύτερη επίλυση σφαλμάτων, τον σχεδιασμό συστημάτων και την επιτάχυνση της ανάπτυξης λογισμικού. Η κίνηση αυτή έχει σημασία γιατί δείχνει πώς μεγάλες εταιρείες ενσωματώνουν τα πιο πρόσφατα εργαλεία τεχνητής νοημοσύνης σε κρίσιμες εσωτερικές διαδικασίες, ενισχύοντας την παραγωγικότητα και την καινοτομία.",
+      "topics": [
+        "GPT-6 Astra",
+        "OpenAI",
+        "Airbnb",
+        "engineering productivity",
+        "frontier models"
+      ],
+      "technical": false,
+      "published_at": "2026-09-23T01:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "9a2a65a81252f4b2",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2609.29028",
+      "title": "RGBD20K: A Large-Scale Benchmark for RGB-D Semantic Segmentation",
+      "greek_title": "RGBD20K: Ένα Μεγάλης Κλίμακας Σημείο Αναφοράς για Σημασιολογική Κατάτμηση RGB-D",
+      "greek_summary": "Η εργασία παρουσιάζει το RGBD20K, ένα νέο σύνολο δεδομένων με 20.000 ζεύγη εικόνων RGB-D και 160 λεπτομερείς κατηγορίες, ξεπερνώντας σημαντικά την κλίμακα και την ποικιλία υπαρχόντων benchmarks όπως το NYUv2 και το SUN RGB-D. Προσφέρει καθαρότερες, διορθωμένες επισημειώσεις για την αντιμετώπιση του θορύβου και προτείνει τη μέθοδο score-purified fusion (SPF), η οποία επιτυγχάνει κορυφαίες επιδόσεις, προάγοντας την ανάπτυξη πιο γενικεύσιμων μοντέλων σημασιολογικής κατάτμησης.",
+      "topics": [
+        "RGB-D semantic segmentation",
+        "benchmark dataset",
+        "multimodal fusion"
+      ],
+      "technical": true,
+      "published_at": "2026-09-23T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "dd751f4878283949",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2609.29816",
+      "title": "AV-GRPO: Modality-Anchored Decoupling Diffusion Reinforcement Learning for Joint Audio-Video Generation",
+      "greek_title": "AV-GRPO: Αποσυζευγμένη Ενισχυτική Μάθηση Διάχυσης με Αγκύρωση Τροπικότητας για Κοινή Παραγωγή Ήχου-Βίντεο",
+      "greek_summary": "Το άρθρο προτείνει το AV-GRPO, ένα πλαίσιο ενισχυτικής μάθησης που αντιμετωπίζει τις προκλήσεις της κοινής παραγωγής ήχου-βίντεο αποσυνδέοντας τα σήματα μάθησης ανά τροπικότητα και μειώνοντας το υπολογιστικό κόστος. Παράλληλα, εισάγει το σύνολο δεδομένων 5DAV για συστηματική εκπαίδευση, πετυχαίνοντας καλύτερη ποιότητα, σημασιολογική ευθυγράμμιση και συγχρονισμό σε σχέση με υπάρχοντα μοντέλα όπως το LTX-2.3. Η σημασία του έγκειται στη βελτίωση της πιστότητας και του συγχρονισμού σε εφαρμογές πολυτροπικής παραγωγής περιεχομένου.",
+      "topics": [
+        "reinforcement learning",
+        "audio-video generation",
+        "diffusion models",
+        "multimodal learning"
+      ],
+      "technical": true,
+      "published_at": "2026-09-23T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "c39d3732b86df64a",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2609.29845",
+      "title": "Your Transformer Can Hold Two Thoughts at Once: Evidence of Linear Superposition in LLMs",
+      "greek_title": "Ο Transformer σας μπορεί να κρατά δύο σκέψεις ταυτόχρονα: Ενδείξεις Γραμμικής Υπέρθεσης σε Μεγάλα Γλωσσικά Μοντέλα",
+      "greek_summary": "Η εργασία δείχνει ότι τα Μεγάλα Γλωσσικά Μοντέλα εμφανίζουν μια θεμελιώδη γραμμικότητα: όταν είσοδοι από διαφορετικά κείμενα συνδυάζονται γραμμικά, το μοντέλο παράγει μια υπέρθεση των επιμέρους κατανομών επόμενης λέξης. Αυτή η ιδιότητα φαίνεται να είναι εγγενής στην αρχιτεκτονική Transformer και μπορεί να ενισχυθεί με ελαφρύ fine-tuning, επιτρέποντας την ταυτόχρονη παραγωγή δύο συνεκτικών συνεχειών από ένα μόνο πέρασμα.",
+      "topics": [
+        "LLMs",
+        "Transformer",
+        "superposition",
+        "linearity",
+        "decoding"
+      ],
+      "technical": true,
+      "published_at": "2026-09-23T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "3d48e529ad7a20b1",
+      "source": "openai",
+      "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna",
+      "title": "Introducing GPT-6 Sol and Luna",
+      "greek_title": "Παρουσίαση των GPT-6 Sol και Luna",
+      "greek_summary": "Η OpenAI παρουσιάζει τα μοντέλα GPT-6 Sol και Luna, τα οποία φέρνουν προηγμένη νοημοσύνη στην καθημερινή εργασία. Τα δύο μοντέλα προσφέρουν διαφορετικές ισορροπίες μεταξύ δυνατοτήτων και κόστους, επιτρέποντας στους χρήστες να επιλέξουν την κατάλληλη λύση για τις ανάγκες τους. Αυτό είναι σημαντικό γιατί διευρύνει την πρόσβαση σε τεχνολογίες αιχμής με πιο ευέλικτες επιλογές.",
+      "topics": [
+        "models",
+        "openai",
+        "GPT-6",
+        "Sol",
+        "Luna"
+      ],
+      "technical": false,
+      "published_at": "2026-09-22T18:00:00+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 119,
+    "items_included": 15,
+    "technical": 6,
+    "per_source": {
+      "hackernews": 7,
+      "the-decoder": 1,
+      "openai": 4,
+      "papers": 3
+    },
+    "videos_transcribed": 0,
+    "videos_total": 0,
+    "dropped": 0
+  }
+}
