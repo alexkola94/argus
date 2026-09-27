@@ -393,6 +393,10 @@ def main():
         shutil.copyfile(_icon, SITE / "apple-touch-icon.png")
     shutil.copyfile(_REPO / "assets" / "argus-mark.svg", SITE / "argus-mark.svg")
     shutil.copyfile(_REPO / "assets" / "foundation.css", SITE / "foundation.css")
+    # Google Search Console ownership proof — must stay at the site root forever
+    # ("To stay verified, don't remove the file"). Re-copied on every render so
+    # a rebuild can never drop the verification.
+    shutil.copyfile(_REPO / "assets" / "google406e91747628b83d.html", SITE / "google406e91747628b83d.html")
     shutil.copytree(_REPO / "assets" / "fonts", SITE / "fonts", dirs_exist_ok=True)
     (SITE / "index.html").write_text(render_index(dailies, latest, n), encoding="utf-8")
     (SITE / "archive.html").write_text(render_archive(issues, dailies), encoding="utf-8")
