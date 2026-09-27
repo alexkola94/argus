@@ -25,6 +25,20 @@ SITE = _REPO / "site"
 
 STYLE = (_REPO / "assets" / "newswire.css").read_text(encoding="utf-8")
 
+# Canonical public base for sitemap.xml, robots.txt, canonical links and the
+# feeds. config.env on the VPS sets SITE_BASE_URL=https://ai.generalsvc.com.
+BASE = config.get_env("SITE_BASE_URL", "https://ai.generalsvc.com").rstrip("/")
+
+SITE_DESC = "Ειδήσεις τεχνητής νοημοσύνης στα ελληνικά — εβδομαδιαία τεύχη και ημερήσιες συνόψεις."
+
+
+def _desc(text, fallback=SITE_DESC):
+    """Meta-description from free text: one line, ~155 chars, ellipsis."""
+    t = " ".join((text or "").split())
+    if not t:
+        return fallback
+    return t[:155].rstrip() + ("…" if len(t) > 155 else "")
+
 def esc(s):
     return _html.escape(s or "", quote=True)
 
@@ -83,15 +97,44 @@ def story_list(items):
     )
 
 
-def _head(title):
+def _head(title, description="", path="/"):
+    # Google-standard head: description, robots, canonical, Open Graph,
+    # Twitter card, JSON-LD WebSite, RSS autodiscovery. Every page carries the
+    # full set so crawlers (Google, Facebook, X, feed readers) get consistent
+    # metadata without extra round-trips.
+    desc = _desc(description)
+    canonical = BASE + path
+    ld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Argus",
+        "url": BASE + "/",
+        "inLanguage": "el",
+        "description": SITE_DESC,
+        "publisher": {"@type": "Organization", "name": "Argus", "url": BASE + "/"},
+    }, ensure_ascii=False).replace("</", "<\\/")
     return (
         "<!DOCTYPE html><html lang='el'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"<title>{esc(title)}</title>"
+        f"<meta name='description' content='{desc}'>"
+        "<meta name='robots' content='index,follow'>"
+        f"<link rel='canonical' href='{canonical}'>"
         "<meta name='theme-color' content='#eef2ee'>"
         "<link rel='icon' type='image/svg+xml' href='/argus-mark.svg'>"
         "<link rel='apple-touch-icon' href='/apple-touch-icon.png'>"
         "<meta name='apple-mobile-web-app-title' content='Argus'>"
+        "<link rel='alternate' type='application/rss+xml' title='Argus RSS' href='/feed.xml'>"
+        f"<meta property='og:site_name' content='Argus'>"
+        f"<meta property='og:type' content='website'>"
+        f"<meta property='og:locale' content='el_GR'>"
+        f"<meta property='og:title' content='{esc(title)}'>"
+        f"<meta property='og:description' content='{desc}'>"
+        f"<meta property='og:url' content='{canonical}'>"
+        f"<meta name='twitter:card' content='summary'>"
+        f"<meta name='twitter:title' content='{esc(title)}'>"
+        f"<meta name='twitter:description' content='{desc}'>"
+        f"<script type='application/ld+json'>{ld}</script>"
         "<link rel='stylesheet' href='/foundation.css'>"
         "<link rel='stylesheet' href='/style.css'>"
         "</head><body>"
@@ -182,7 +225,8 @@ def render_index(dailies, latest, num_issues):
         out.append("</body></html>")
         return "\n".join(out)
     title = f"{daily_title(dailies[0])} | Argus" if dailies else f"{week_title(latest)} | Argus"
-    out = [_head(title), _nav(num_issues, has_dailies=bool(dailies))]
+    desc = (dailies[0].get("editorial", "") if dailies else latest.get("editorial", ""))
+    out = [_head(title, desc, "/"), _nav(num_issues, has_dailies=bool(dailies))]
     if not dailies:
         # no daily brief yet -> fall back to the weekly issue as the homepage
         out.append("<main id='content' tabindex='-1'><div class='wrap'>")
@@ -210,7 +254,7 @@ def render_index(dailies, latest, num_issues):
 
 
 def render_daily_page(daily):
-    out = [_head(f"{daily_title(daily)} | Argus"), _nav()]
+    out = [_head(f"{daily_title(daily)} | Argus", daily.get("editorial", ""), f"/daily/{esc(daily['day'])}.html"), _nav()]
     out.append("<main id='content' tabindex='-1'><div class='wrap'>")
     out.append(daily_hero(daily))
     out.append(daily_editorial(daily))
@@ -223,7 +267,7 @@ def render_daily_page(daily):
 
 
 def render_daily_index(dailies):
-    out = [_head("Καθημερινές | Argus"), _nav()]
+    out = [_head("Καθημερινές | Argus", "Όλες οι ημερήσιες συνόψεις του Argus — ειδήσεις τεχνητής νοημοσύνης στα ελληνικά.", "/daily.html"), _nav()]
     out.append("<main id='content' tabindex='-1'><div class='wrap'>")
     out.append("<div class='hero'><time>Καθημερινά δελτία</time><h1>Καθημερινές</h1></div>")
     for d in dailies:
@@ -240,7 +284,7 @@ def render_daily_index(dailies):
 
 
 def render_archive(issues, dailies):
-    out = [_head("Αρχείο | Argus"), _nav(len(issues) if issues else None, has_dailies=bool(dailies))]
+    out = [_head("Αρχείο | Argus", "Το αρχείο όλων των τευχών του Argus — ειδήσεις τεχνητής νοημοσύνης στα ελληνικά.", "/archive.html"), _nav(len(issues) if issues else None, has_dailies=bool(dailies))]
     out.append("<main id='content' tabindex='-1'><div class='wrap'>")
     out.append("<div class='hero'><time>Όλα τα τεύχη</time><h1>Αρχείο</h1></div>")
     if dailies:
@@ -267,7 +311,7 @@ def render_archive(issues, dailies):
 
 
 def render_issue_html(issue, index, has_dailies=True):
-    out = [_head(f"{week_title(issue)} | Argus"), _nav(has_dailies=has_dailies)]
+    out = [_head(f"{week_title(issue)} | Argus", issue.get("editorial", ""), f"/issues/{esc(issue['week'])}.html"), _nav(has_dailies=has_dailies)]
     out.append("<main id='content' tabindex='-1'><div class='wrap'>")
     out.append(_hero(issue))
     out.append(_editorial(issue))
@@ -277,6 +321,56 @@ def render_issue_html(issue, index, has_dailies=True):
     out.append(_footer())
     out.append("</body></html>")
     return "\n".join(out)
+
+
+def _lastmod(iso):
+    """YYYY-MM-DD from an ISO date/datetime — the sitemap lastmod field."""
+    if not iso:
+        return ""
+    s = str(iso)
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).strftime("%Y-%m-%d")
+    except Exception:
+        return s[:10] if len(s) >= 10 else ""
+
+
+def render_sitemap(issues, dailies):
+    """Google sitemap over every public HTML page (home, archive, daily index,
+    issue pages, daily pages) with lastmod from the underlying data."""
+    home_mod = _lastmod(dailies[0].get("day")) if dailies else _lastmod((issues[-1].get("date_to") or issues[-1].get("published_at")) if issues else None)
+    urls = [("/", home_mod, "daily", "1.0")]
+    if issues:
+        urls.append(("/archive.html", _lastmod(issues[-1].get("date_to") or issues[-1].get("published_at")), "weekly", "0.7"))
+    if dailies:
+        urls.append(("/daily.html", _lastmod(dailies[0].get("day")), "daily", "0.8"))
+    for issue in issues:
+        urls.append((f"/issues/{issue['week']}.html", _lastmod(issue.get("date_to") or issue.get("published_at")), "weekly", "0.6"))
+    for d in dailies:
+        urls.append((f"/daily/{d['day']}.html", _lastmod(d.get("day")), "daily", "0.6"))
+    rows = []
+    for path, mod, freq, prio in urls:
+        rows.append(
+            "<url>"
+            f"<loc>{BASE}{path}</loc>"
+            + (f"<lastmod>{mod}</lastmod>" if mod else "")
+            + f"<changefreq>{freq}</changefreq>"
+            f"<priority>{prio}</priority>"
+            "</url>"
+        )
+    return (
+        "<?xml version='1.0' encoding='UTF-8'?>\n"
+        "<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>\n"
+        + "\n".join(rows) + "\n</urlset>\n"
+    )
+
+
+def render_robots():
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {BASE}/sitemap.xml\n"
+    )
 
 
 def render_rss(latest):
@@ -408,6 +502,14 @@ def main():
         (SITE / "feed.json").write_text(render_jsonfeed(latest), encoding="utf-8")
     (SITE / "style.css").write_text(STYLE, encoding="utf-8")
     (SITE / "site.js").unlink(missing_ok=True)
+
+    # Google: sitemap + robots (crawlers find them at /sitemap.xml + /robots.txt)
+    # and a friendly 404 (nginx serves it on missing pages with a real 404 code).
+    (SITE / "sitemap.xml").write_text(render_sitemap(issues, dailies), encoding="utf-8")
+    (SITE / "robots.txt").write_text(render_robots(), encoding="utf-8")
+    _404 = _REPO / "assets" / "404.html"
+    if _404.is_file():
+        shutil.copyfile(_404, SITE / "404.html")
 
     # Weekly per-issue pages under site/issues/
     (SITE / "issues").mkdir(parents=True, exist_ok=True)
