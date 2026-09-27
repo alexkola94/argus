@@ -14,7 +14,26 @@ if ! flock -n 9; then echo "[run] already running, abort"; exit 1; fi
 
 notify() { srv-discord "Greek AI News: $1" 2>/dev/null || true; }
 
-log() { echo "[run] $(date -u +%FT%TZ) $*"; }
+RUNLOG="$REPO/pipeline/run.log"
+[ -f "$RUNLOG" ] && [ "$(stat -c%s "$RUNLOG" 2>/dev/null || echo 0)" -gt 1000000 ] && : > "$RUNLOG"
+log() { echo "[run] $(date -u +%FT%TZ) $*" | tee -a "$RUNLOG"; }
+
+# lr_write key value [key value ...] -> pipeline/last-run.json (manual-run status)
+lr_write() {
+  python3 - "$REPO/pipeline/last-run.json" "$@" <<'PY'
+import json, sys
+p = sys.argv[1]
+d = {}
+try:
+    d = json.load(open(p))
+except Exception:
+    pass
+args = sys.argv[2:]
+for i in range(0, len(args) - 1, 2):
+    d[args[i]] = args[i + 1]
+json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
+PY
+}
 
 # --- resource guard: never start a weekly run if RAM is already tight -----
 AVAIL_MB=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
@@ -24,8 +43,9 @@ fi
 
 WEEK=$(cd pipeline && python3 -c "from collect import current_week; print(current_week())")
 log "week=$WEEK start"
+lr_write started "$(date -u +%FT%TZ)" week "$WEEK" result running || true
 
-trap 'log "FAILED at stage: $stage"; notify "Απέτυχε στο ${stage:-?}."' ERR
+trap 'log "FAILED at stage: $stage"; lr_write result failed stage "$stage" finished "$(date -u +%FT%TZ)" || true; notify "Απέτυχε στο ${stage:-?}."' ERR
 
 stage=collect
 python3 pipeline/collect.py --week "$WEEK" --limit 20
@@ -44,12 +64,19 @@ python3 - "$WEEK" <<'PY' > /tmp/argus-review.txt
 import json, sys
 w = sys.argv[1]
 d = json.load(open('data/issues/%s.json' % w))
-txt = d.get('editorial', '') or ''
+def clip(s, n):
+    s = (s or '').strip()
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    i = cut.rfind(' ')
+    return (cut[:i] if i > 0 else cut) + '\u2026'
+txt = clip(d.get('editorial', '') or '', 3000)
 for it in d.get('items', [])[:12]:
     src = it.get('source') or ''
     url = it.get('url') or ''
-    txt += '\n- [%s] %s: %s\n   URL: %s' % (src, it.get('greek_title') or it.get('title') or '', (it.get('greek_summary') or '')[:300], url)
-print(txt[:3000])
+    txt += '\n- [%s] %s: %s\n   URL: %s' % (src, it.get('greek_title') or it.get('title') or '', clip(it.get('greek_summary') or '', 300), url)
+print(clip(txt, 3000))
 PY
 srv-opp-review /tmp/argus-review.txt --kind article --site argus > /tmp/argus-review.out 2>&1 && rc=0 || rc=$?
 if [ "$rc" = "3" ]; then
@@ -84,6 +111,8 @@ fi
 
 ISSUE_NUM=$(python3 -c "import json;print(json.load(open('data/issues/$WEEK.json'))['number'])" 2>/dev/null || echo "?")
 log "done: issue #$ISSUE_NUM, $WEEK"
+lr_write finished "$(date -u +%FT%TZ)" result ok issue "$ISSUE_NUM" || true
 notify "Νέο τεύχος #$ISSUE_NUM ready στο https://ai.generalsvc.com/"
 
 trap - ERR
+exit 0

@@ -35,16 +35,25 @@ def _extract_json(text):
             return json.loads(cand)
         except (json.JSONDecodeError, TypeError):
             continue
+    # Truncated JSON (model hit max_tokens): salvage the fields we care about.
+    title = re.search(r'"greek_title"\s*:\s*"([^"]*)"', text)
+    summary = re.search(r'"greek_summary"\s*:\s*"([^"]*)"', text)
+    if title or summary:
+        return {
+            "greek_title": title.group(1) if title else None,
+            "greek_summary": summary.group(1) if summary else "",
+        }
     return None
 
 
 def summarize_item(item, temperature=0.3):
     prompt = prompts.summarize_item(item)
-    text = llm.chat(prompts.user_message(prompt), max_tokens=320, temperature=temperature)
+    text = llm.chat(prompts.user_message(prompt), max_tokens=800, temperature=temperature)
     parsed = _extract_json(text)
     if not parsed:
-        # Robust-ish fallback: keep the raw reply as a flat summary, no topics.
-        return {"greek_title": item["title"], "greek_summary": text[:500], "topics": [], "technical": bool(item.get("technical"))}
+        # Fallback: never leak the model's JSON scaffolding into the description.
+        flat = re.sub(r"```(?:json)?", "", text).strip()
+        return {"greek_title": item["title"], "greek_summary": flat[:500], "topics": [], "technical": bool(item.get("technical"))}
     return {
         "greek_title": str(parsed.get("greek_title", item["title"]))[:300],
         "greek_summary": str(parsed.get("greek_summary", ""))[:1000],

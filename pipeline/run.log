@@ -1,0 +1,16 @@
+[run] 2026-09-15T16:47:50Z week=2026-W38 start
+[run] 2026-09-15T16:49:24Z review: rc=2 (publishing anyway)
+[run] 2026-09-15T16:49:25Z harness sync done
+[run] 2026-09-15T16:49:25Z done: issue #4, 2026-W38
+[run] 2026-09-20T21:30:59Z week=2026-W39 start
+[run] 2026-09-20T21:31:02Z FAILED at stage: build_issue
+[run] 2026-09-20T21:31:35Z week=2026-W39 start
+[run] 2026-09-20T21:31:39Z FAILED at stage: build_issue
+[run] 2026-09-20T21:57:28Z week=2026-W38 start
+[run] 2026-09-20T21:58:49Z review: KILL — abort publish
+[run] 2026-09-20T21:59:33Z week=2026-W38 start
+[run] 2026-09-20T22:01:49Z review: rc=2 (publishing anyway)
+[run] 2026-09-20T22:01:51Z harness sync done
+[run] 2026-09-20T22:01:51Z done: issue #4, 2026-W38
+[run] 2026-09-27T20:08:04Z week=2026-W39 start
+[run] 2026-09-27T20:09:42Z review: rc=2 (publishing anyway)

@@ -124,6 +124,11 @@ def week_window(week):
 
 def current_week():
     now = datetime.now(ATHENS)
+    # A weekly run is scheduled Sunday morning (timer). If it slips past midnight
+    # into Monday, the issue must still cover the week that just ended, not the
+    # brand-new (empty) week. On Monday, roll back one day to Sunday first.
+    if now.weekday() == 0:  # Monday
+        now = now - timedelta(days=1)
     monday = (now - timedelta(days=now.weekday())).replace(
         hour=0, minute=0, second=0, microsecond=0
     )
