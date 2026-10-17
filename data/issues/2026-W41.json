@@ -1,0 +1,262 @@
+{
+  "number": 7,
+  "week": "2026-W41",
+  "date_from": "2026-10-04T21:00:00+00:00",
+  "date_to": "2026-10-11T21:00:00+00:00",
+  "published_at": "2026-10-17T12:18:23.315088+00:00",
+  "status": "published",
+  "editorial": "Η Asana ανακοίνωσε μείωση κόστους μοντέλων κατά 76 φορές σε δοκιμές browser με το GPT-6.1 Sol, ενώ η Sophos ανέφερε 96% ταχύτερη διερεύνηση απειλών με το OpenAI Daybreak. Ξεχωρίζουν επίσης ερευνητικές εργασίες για κατευθυνόμενη εξερεύνηση σε LLM RLVR και για γεφύρωση αντίληψης-δράσης σε μοντέλα όρασης-γλώσσας-δράσης. Στο πεδίο της ασφάλειας, η OpenAI διέκοψε επιχειρήσεις επιρροής με ψευδείς δημοσιογράφους υποστηριζόμενους από AI, ενώ ουκρανικά drones έπληξαν κέντρο δεδομένων της Yandex. Η εβδομάδα δείχνει ότι η εξοικονόμηση κόστους και η ταχύτητα σε πραγματικές εφαρμογές αποκτούν πλέον την ίδια βαρύτητα με τα ίδια τα μοντέλα.",
+  "items": [
+    {
+      "id": "195efd2b822ad19f",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.16105",
+      "title": "Beyond Policy Rollouts: Embedding-Space Directional Exploration with Anchored Noise for LLM RLVR",
+      "greek_title": "Πέρα από τα Policy Rollouts: Κατευθυνόμενη Εξερεύνηση στον Χώρο Ενσωμάτωσης με Θόρυβο Αγκύρωσης για LLM RLVR",
+      "greek_summary": "Η εργασία προτείνει τη μέθοδο EDEN, η οποία εισάγει διαταραχές στην είσοδο (anchored noise) για να αυξήσει την ποικιλομορφία των δειγμάτων κατά την ενισχυτική μάθηση με επαληθεύσιμες ανταμοιβές (RLVR), ξεπερνώντας τους περιορισμούς των παραδοσιακών προσεγγίσεων που βασίζονται σε μικρές ομάδες rollouts. Η μέθοδος βελτιώνει την κάλυψη λύσεων και τα σήματα μάθησης, οδηγώντας σε καλύτερες επιδόσεις σε μαθηματικά benchmarks χωρίς αλλαγές στην αρχιτεκτονική ή την εξαγωγή συμπερασμάτων.",
+      "topics": [
+        "RLVR",
+        "LLM",
+        "exploration",
+        "GRPO",
+        "reinforcement learning"
+      ],
+      "technical": true,
+      "published_at": "2026-10-11T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "257ebb099953a7e5",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.15924",
+      "title": "Scalable Weak-to-Strong Verifier Hardening for Agent Environments",
+      "greek_title": "Κλιμακούμενη Ενίσχυση Επαληθευτών από Αδύναμο σε Ισχυρό για Περιβάλλοντα Πρακτόρων",
+      "greek_summary": "Η εργασία προτείνει μια αυτόματη μέθοδο για την ενίσχυση προγραμματιζόμενων επαληθευτών σε περιβάλλοντα πρακτόρων, ώστε να αποτρέπεται η εξαπάτησή τους από ισχυρότερα μελλοντικά μοντέλα. Χρησιμοποιεί έναν επαναληπτικό βρόχο χάκερ-διορθωτή μέσα σε απομονωμένο sandbox, μειώνοντας σημαντικά την επιτυχία επιθέσεων σε benchmarks όπως τα Terminal Bench, KernelBench και SETA. Η σημασία έγκειται στη διασφάλιση αξιόπιστης αξιολόγησης και εκπαίδευσης καθώς τα περιβάλλοντα κλιμακώνονται σε αριθμό και δυσκολία.",
+      "topics": [
+        "verifier hardening",
+        "agent environments",
+        "reward hacking",
+        "weak-to-strong",
+        "LLM evaluation"
+      ],
+      "technical": true,
+      "published_at": "2026-10-10T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "90995f7dbc9c2674",
+      "source": "openai",
+      "url": "https://openai.com/index/asana-browser-agent",
+      "title": "Asana cuts model costs 76x in browser tests with GPT-6.1 Sol",
+      "greek_title": "Η Asana μειώνει το κόστος μοντέλων κατά 76 φορές σε δοκιμές browser με το GPT-6.1 Sol",
+      "greek_summary": "Η Asana χρησιμοποίησε το GPT-6 Astra στο Codex για να κάνει τον browser agent της 76 φορές φθηνότερο και 5 φορές ταχύτερο σε δοκιμές. Αυτό επιτρέπει στην εταιρεία να προσφέρει πιο ικανά μοντέλα στους πελάτες της, βελτιώνοντας την αποδοτικότητα κόστους και την ταχύτητα εκτέλεσης.",
+      "topics": [
+        "models",
+        "openai",
+        "agent",
+        "cost reduction",
+        "browser automation"
+      ],
+      "technical": false,
+      "published_at": "2026-10-09T07:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "31b33a8b74e550c5",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.14232",
+      "title": "Speech event detector: Timestamped detection of non-verbal vocalizations and background sounds for rich speech transcription",
+      "greek_title": "Ανιχνευτής γεγονότων ομιλίας: Χρονικά εντοπισμένη ανίχνευση μη λεκτικών φωνημάτων και ήχων περιβάλλοντος για εμπλουτισμένη μεταγραφή ομιλίας",
+      "greek_summary": "Το άρθρο παρουσιάζει ένα μοντέλο που ανιχνεύει μη λεκτικά φωνήματα (όπως βήχα, γέλιο, αναστεναγμό) και ήχους περιβάλλοντος, προσθέτοντας χρονικές σημάνσεις σε αυτά τα γεγονότα και ενσωματώνοντάς τα σε μεταγραφές Whisper. Η σημασία του έγκειται στην ικανότητά του να εμπλουτίζει τις αυτόματες μεταγραφές με πληροφορία που συνήθως χάνεται, όπως συναισθηματικές ενδείξεις ή ηχητικό πλαίσιο, χρησιμοποιώντας μια ενοποιημένη προσέγγιση εκπαίδευσης από ετερογενή δημόσια δεδομένα.",
+      "topics": [
+        "speech event detection",
+        "audio processing",
+        "transformer",
+        "whisper",
+        "non-verbal vocalizations"
+      ],
+      "technical": true,
+      "published_at": "2026-10-08T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "edd58468d564448f",
+      "source": "openai",
+      "url": "https://openai.com/index/sophos",
+      "title": "Sophos cuts threat investigation time by 96% with OpenAI Daybreak",
+      "greek_title": "Η Sophos μειώνει τον χρόνο διερεύνησης απειλών κατά 96% με το OpenAI Daybreak",
+      "greek_summary": "Το άρθρο παρουσιάζει πώς η Sophos αξιοποιεί το σύστημα Daybreak της OpenAI για να επιταχύνει δραστικά την ανάλυση κυβερνοαπειλών, αυτοματοποιώντας το 52% των υποθέσεων MDR. Η σημασία του έγκειται στην απόδειξη ότι η τεχνητή νοημοσύνη μπορεί να μειώσει σημαντικά τον φόρτο εργασίας των αναλυτών ασφαλείας, διατηρώντας παράλληλα την ανθρώπινη εποπτεία για κρίσιμες αποφάσεις.",
+      "topics": [
+        "OpenAI",
+        "Daybreak",
+        "MDR",
+        "Cybersecurity",
+        "Automation"
+      ],
+      "technical": false,
+      "published_at": "2026-10-09T07:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "6597d28b905b2ee0",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.09016",
+      "title": "PAIR: Bridging Perception and Action in Vision-Language-Action Models",
+      "greek_title": "PAIR: Γεφυρώνοντας Αντίληψη και Δράση σε Μοντέλα Όρασης-Γλώσσας-Δράσης",
+      "greek_summary": "Το άρθρο παρουσιάζει το PAIR, ένα πλαίσιο που μαθαίνει μια κοινή αναπαράσταση αντίληψης-δράσης για μοντέλα όρασης-γλώσσας-δράσης (VLA), ευθυγραμμίζοντας χαρακτηριστικά από την τρέχουσα παρατήρηση και εντολή με κωδικοποιημένες ειδικές ενέργειες μέσω ενός Masked Action Autoencoder. Αυτή η προσέγγιση βελτιώνει σημαντικά την επιτυχία σε προσομοιωμένα και πραγματικά ρομποτικά καθήκοντα, υποστηρίζοντας ότι μια κοινή ενδιάμεση αναπαράσταση αποτελεί χρήσιμη διεπαφή μεταξύ αντίληψης και δράσης.",
+      "topics": [
+        "vision-language-action models",
+        "robotics",
+        "representation learning",
+        "action autoencoder"
+      ],
+      "technical": true,
+      "published_at": "2026-10-05T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "ca1ec6c6a1a1314d",
+      "source": "openai",
+      "url": "https://openai.com/index/pollo-ai",
+      "title": "Pollo AI turns creative ideas into campaigns with OpenAI",
+      "greek_title": "Το Pollo AI μετατρέπει δημιουργικές ιδέες σε καμπάνιες με το OpenAI",
+      "greek_summary": "Το Pollo AI αξιοποιεί τα μοντέλα GPT-5.6, GPT-6 Astra και GPT-Image-2.5 για να βοηθήσει τους δημιουργούς να μετατρέπουν τολμηρές ιδέες σε λεπτομερείς εικόνες και κινηματογραφικές βιντεοδιαφημίσεις. Η σημασία του έγκειται στην ενσωμάτωση προηγμένων εργαλείων παραγωγής εικόνας και βίντεο σε μια πλατφόρμα που απλοποιεί τη δημιουργία διαφημιστικού περιεχομένου.",
+      "topics": [
+        "openai",
+        "models",
+        "image generation",
+        "video generation",
+        "advertising"
+      ],
+      "technical": false,
+      "published_at": "2026-10-08T12:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "077dea1e8a7adb2e",
+      "source": "openai",
+      "url": "https://openai.com/index/disrupting-ai-enabled-false-front-operations",
+      "title": "Disrupting AI-enabled “false front” operations",
+      "greek_title": "Η OpenAI διακόπτει επιχειρήσεις επιρροής με «ψευδείς δημοσιογράφους» και think tank που υποστηρίζονται από AI",
+      "greek_summary": "Η OpenAI ανακοίνωσε ότι εντόπισε και διέκοψε δύο επιχειρήσεις επιρροής που χρησιμοποιούσαν εργαλεία τεχνητής νοημοσύνης για να δημιουργούν ψεύτικους δημοσιογράφους και ένα think tank, με σκοπό τη διάδοση γεωπολιτικών μηνυμάτων. Η αποκάλυψη έχει σημασία γιατί δείχνει πώς τα μοντέλα AI μπορούν να αξιοποιηθούν σε συντονισμένες εκστρατείες παραπληροφόρησης, ενώ παράλληλα αναδεικνύει τις προσπάθειες των εταιρειών να εντοπίζουν και να αντιμετωπίζουν τέτοιες απειλές.",
+      "topics": [
+        "openai",
+        "influence operations",
+        "disinformation",
+        "AI safety"
+      ],
+      "technical": false,
+      "published_at": "2026-10-08T00:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "5df45c5813134c05",
+      "source": "arstechnica",
+      "url": "https://arstechnica.com/gadgets/2026/10/ukraines-drones-knock-out-ai-data-center-belonging-to-russias-google/",
+      "title": "Ukraine’s drones knock out AI data center belonging to \"Russia’s Google\"",
+      "greek_title": "Ουκρανικά drones έπληξαν κέντρο δεδομένων τεχνητής νοημοσύνης της «ρωσικής Google» Yandex",
+      "greek_summary": "Ουκρανική επίθεση με drones προκάλεσε ζημιές σε κέντρο δεδομένων στη Ρωσία που φιλοξενεί υπερυπολογιστές για την εκπαίδευση μοντέλων τεχνητής νοημοσύνης της Yandex. Το πλήγμα θεωρείται σημαντικό καθώς πλήττει κρίσιμες υποδομές για την ανάπτυξη ρωσικών συστημάτων ΑΙ, εν μέσω του πολέμου και των κυρώσεων που ήδη περιορίζουν την πρόσβαση σε προηγμένα τσιπ.",
+      "topics": [
+        "data center",
+        "Yandex",
+        "AI infrastructure",
+        "Ukraine conflict"
+      ],
+      "technical": false,
+      "published_at": "2026-10-09T22:04:07+00:00",
+      "media": null
+    },
+    {
+      "id": "ad4e14640e358f44",
+      "source": "openai",
+      "url": "https://openai.com/index/teens-learn-and-plan",
+      "title": "Helping teens learn, plan, and shape the future of AI",
+      "greek_title": "Νέα εργαλεία τεχνητής νοημοσύνης για εφήβους: Σχεδιασμός σπουδών και συμβούλιο διαμόρφωσης του μέλλοντος της ΑΙ",
+      "greek_summary": "Το OpenAI εισάγει το College Planner στο ChatGPT για εφήβους, βοηθώντας τους μαθητές να διαχειριστούν τις αιτήσεις για κολέγια, μαζί με νέες κάρτες μελέτης και κουίζ. Παράλληλα, ανακοινώνει τη δημιουργία ενός συμβουλίου εφήβων για τη διαμόρφωση του μέλλοντος της τεχνητής νοημοσύνης. Η κίνηση αυτή έχει σημασία καθώς επεκτείνει τη χρήση της ΑΙ στην εκπαίδευση και εμπλέκει ενεργά τους νέους στη λήψη αποφάσεων για την τεχνολογία.",
+      "topics": [
+        "education",
+        "ChatGPT",
+        "OpenAI",
+        "teen AI council"
+      ],
+      "technical": false,
+      "published_at": "2026-10-07T12:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "04e9dc3828b5420c",
+      "source": "openai",
+      "url": "https://openai.com/index/radisson",
+      "title": "Radisson Hotel Group brings hotel discovery into ChatGPT",
+      "greek_title": "Ο Όμιλος Radisson φέρνει την ανακάλυψη ξενοδοχείων στο ChatGPT",
+      "greek_summary": "Ο Όμιλος Radisson συνεργάστηκε με την Accenture για να δημιουργήσει ένα πρόσθετο (plugin) για το ChatGPT, επιτρέποντας στους ταξιδιώτες να βρίσκουν, να συγκρίνουν και να κρατούν ξενοδοχεία κατά τον προγραμματισμό του ταξιδιού τους. Η κίνηση αυτή έχει σημασία καθώς εντάσσει τις υπηρεσίες φιλοξενίας απευθείας σε περιβάλλοντα συνομιλητικής τεχνητής νοημοσύνης, απλοποιώντας την εμπειρία αναζήτησης και κράτησης για τον χρήστη.",
+      "topics": [
+        "ChatGPT plugin",
+        "OpenAI",
+        "Radisson Hotel Group",
+        "Accenture",
+        "travel tech"
+      ],
+      "technical": false,
+      "published_at": "2026-10-07T07:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "493824dfd3329e32",
+      "source": "youtube",
+      "url": "https://www.youtube.com/watch?v=Ju-JyxDgV7g",
+      "title": "How Oracle Uses Codex to Help Business Users Get Answers",
+      "greek_title": "Πώς η Oracle χρησιμοποιεί το Codex για να βοηθά επιχειρηματικούς χρήστες να λαμβάνουν απαντήσεις",
+      "greek_summary": "Ο Richard Lam, Group Vice President στο Oracle Applications Lab, εξηγεί πώς η ομάδα του αξιοποιεί το Codex για να επιτρέπει στους επιχειρηματικούς χρήστες να αντλούν απαντήσεις από εταιρικά δεδομένα. Οι χρήστες περιγράφουν το επιθυμητό αποτέλεσμα και το Codex συγκεντρώνει τις πληροφορίες από εσωτερικά συστήματα, παράγοντας αναλύσεις, αναφορές ή εφαρμογές. Αυτό έχει σημασία γιατί εκδημοκρατίζει την πρόσβαση στην ανάλυση δεδομένων, μειώνοντας την εξάρτηση από εξειδικευμένο τεχνικό προσωπικό.",
+      "topics": [
+        "codex",
+        "oracle",
+        "enterprise",
+        "data analysis",
+        "business intelligence"
+      ],
+      "technical": false,
+      "published_at": "2026-10-10T21:40:25+00:00",
+      "media": {
+        "type": "video",
+        "video_id": "Ju-JyxDgV7g",
+        "duration_s": null
+      }
+    },
+    {
+      "id": "6f5b0778c6e6e6e3",
+      "source": "youtube",
+      "url": "https://www.youtube.com/watch?v=p5KxBTUncoE",
+      "title": "Set up your dot in the ChatGPT mobile app",
+      "greek_title": "Δημιουργήστε το dot σας στην εφαρμογή ChatGPT για κινητά",
+      "greek_summary": "Η εφαρμογή ChatGPT για κινητά επιτρέπει πλέον τη δημιουργία και προσαρμογή ενός dot, συμπεριλαμβανομένης της επεξεργασίας ονόματος και avatar. Ο χρήστης μπορεί να ορίσει το dot ως την πρώτη συνομιλία που βλέπει κατά το άνοιγμα της εφαρμογής, προσφέροντας μια πιο εξατομικευμένη εμπειρία. Αυτή η λειτουργία ενισχύει την αμεσότητα και την προσαρμοστικότητα της εφαρμογής στις ανάγκες του χρήστη.",
+      "topics": [
+        "chatgpt",
+        "mobile app",
+        "personalization",
+        "dots"
+      ],
+      "technical": false,
+      "published_at": "2026-10-09T19:13:03+00:00",
+      "media": {
+        "type": "video",
+        "video_id": "p5KxBTUncoE",
+        "duration_s": null
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 13,
+    "items_included": 13,
+    "technical": 4,
+    "per_source": {
+      "papers": 4,
+      "openai": 6,
+      "arstechnica": 1,
+      "youtube": 2
+    },
+    "videos_transcribed": 0,
+    "videos_total": 2,
+    "dropped": 0
+  }
+}

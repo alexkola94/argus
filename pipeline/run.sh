@@ -41,7 +41,11 @@ if [ -n "$AVAIL_MB" ] && [ "$AVAIL_MB" -lt 1200 ]; then
   log "abort: only ${AVAIL_MB}MB available (<1200MB)"; notify "Aποτυχία: λίγη RAM (${AVAIL_MB}MB)."; exit 1
 fi
 
-WEEK=$(cd pipeline && python3 -c "from collect import current_week; print(current_week())")
+if [ "${1:-}" = "--week" ] && [ -n "${2:-}" ]; then
+  WEEK="$2"
+else
+  WEEK=$(cd pipeline && python3 -c "from collect import current_week; print(current_week())")
+fi
 log "week=$WEEK start"
 lr_write started "$(date -u +%FT%TZ)" week "$WEEK" result running || true
 
