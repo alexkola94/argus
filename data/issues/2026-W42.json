@@ -1,0 +1,280 @@
+{
+  "number": 8,
+  "week": "2026-W42",
+  "date_from": "2026-10-11T21:00:00+00:00",
+  "date_to": "2026-10-18T21:00:00+00:00",
+  "published_at": "2026-10-19T05:04:42.990369+00:00",
+  "status": "published",
+  "editorial": "Η Anthropic πρότεινε νομοσχέδιο που ενεργοποιεί ρυθμίσεις ασφάλειας ΤΝ μόνο μετά από 50 θανάτους ή ζημιές 1 δισ. δολαρίων, ενώ παράλληλα έλαβε αξιολόγηση «junk» τον Ιούνιο. Την ίδια εβδομάδα, τέσσερις πράκτορες Gemini 4 Argon τερμάτισαν το Minecraft χωρίς ανθρώπινη βοήθεια και το Claude έλυσε ένα κρυπτογραφικό μυστήριο 25 ετών της NSA σε λιγότερο από 30 λεπτά. Ξεχωρίζουν επίσης οι εντάσεις γύρω από την πρόσβαση: ιστότοποι κλείνουν τις πόρτες τους σε πράκτορες ΤΝ, ενώ η Amazon χρησιμοποιεί ΤΝ για να παρακολουθεί τον κίνδυνο συνδικαλισμού σε αποθήκες του Ηνωμένου Βασιλείου. Η εβδομάδα δείχνει ότι τα μοντέλα αποκτούν ικανότητες πέρα από τα σημεία αναφοράς που τα αξιολογούν, αλλά και ότι οι θεσμικές αντιδράσεις —από νομοθεσία έως αποκλεισμούς— παραμένουν ασύγχρονες με τον ρυθμό ανάπτυξης.",
+  "items": [
+    {
+      "id": "a257dddc2d05fd3f",
+      "source": "hackernews",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-proposed-ai-safety-bill-only-kicks-in-if-50-deaths-or-usd1-billion-in-damages-are-on-the-line-proposal-would-effectively-make-the-commerce-department-the-only-agency-capable-of-stopping-an-ai-model",
+      "title": "Anthropic's proposed AI safety bill only kicks in if 50 deaths or $1B in damages",
+      "greek_title": "Το προτεινόμενο νομοσχέδιο της Anthropic για την ασφάλεια ΤΝ ενεργοποιείται μόνο μετά από 50 θανάτους ή ζημιές 1 δισ. δολαρίων",
+      "greek_summary": "Η Anthropic προτείνει ένα νομοσχέδιο για την ασφάλεια της τεχνητής νοημοσύνης, το οποίο όμως θέτει ως κατώφλι ενεργοποίησης την πρόκληση τουλάχιστον 50 θανάτων ή οικονομικών ζημιών ύψους 1 δισεκατομμυρίου δολαρίων. Η πρόταση έχει σημασία γιατί εγείρει ερωτήματα σχετικά με το αν η ρύθμιση θα πρέπει να είναι προληπτική ή να αντιδρά μόνο μετά από καταστροφικά συμβάντα, επηρεάζοντας τη μελλοντική νομοθεσία για την ΤΝ.",
+      "topics": [
+        "AI safety",
+        "Anthropic",
+        "regulation",
+        "policy"
+      ],
+      "technical": false,
+      "published_at": "2026-10-18T14:30:27+00:00",
+      "media": null
+    },
+    {
+      "id": "d3c35db34ec3acb3",
+      "source": "hackernews",
+      "url": "https://sphinx-six-theta.vercel.app/",
+      "title": "Show HN: Sphinx – A hook that quizzes you on your AI's code before shipping",
+      "greek_title": "Show HN: Sphinx – Ένα hook που σε εξετάζει στον κώδικα της τεχνητής νοημοσύνης σου πριν το shipping",
+      "greek_summary": "Το Sphinx είναι ένα εργαλείο που παρουσιάστηκε στο Hacker News και λειτουργεί ως hook, το οποίο θέτει ερωτήσεις στον προγραμματιστή σχετικά με τον κώδικα που έχει δημιουργηθεί από AI, πριν αυτός ενσωματωθεί στην παραγωγή. Στόχος του είναι να διασφαλίσει ότι ο προγραμματιστής κατανοεί πλήρως τον κώδικα που προτείνει το μοντέλο, μειώνοντας τον κίνδυνο τυφλής υιοθέτησης και πιθανών σφαλμάτων. Η σημασία του έγκειται στην προώθηση της υπεύθυνης χρήσης των εργαλείων AI στην ανάπτυξη λογισμικού, ενισχύοντας την ασφάλεια και την ποιότητα του κώδικα.",
+      "topics": [
+        "AI code review",
+        "developer tools",
+        "hooks",
+        "software development",
+        "code quality"
+      ],
+      "technical": true,
+      "published_at": "2026-10-18T04:33:49+00:00",
+      "media": null
+    },
+    {
+      "id": "ca34855deda27f35",
+      "source": "hackernews",
+      "url": "https://www.opendemocracy.net/amazon-ai-surveillance-monitor-union-activity-uk-warehouses-birmingham-coventry-atlas-sutton-coldfield/",
+      "title": "Amazon uses AI to monitor union risk in UK warehouses",
+      "greek_title": "Η Amazon χρησιμοποιεί τεχνητή νοημοσύνη για να παρακολουθεί τον κίνδυνο συνδικαλισμού σε αποθήκες του Ηνωμένου Βασιλείου",
+      "greek_summary": "Το άρθρο αποκαλύπτει ότι η Amazon αναπτύσσει και χρησιμοποιεί συστήματα τεχνητής νοημοσύνης για να εντοπίζει και να αξιολογεί τον κίνδυνο συνδικαλιστικής οργάνωσης στις αποθήκες της στο Ηνωμένο Βασίλειο. Η πρακτική αυτή έχει σημασία γιατί εγείρει σοβαρά ζητήματα παραβίασης της ιδιωτικότητας των εργαζομένων και πιθανής καταστολής των εργασιακών δικαιωμάτων μέσω τεχνολογικής επιτήρησης.",
+      "topics": [
+        "AI surveillance",
+        "labor rights",
+        "Amazon",
+        "workplace monitoring"
+      ],
+      "technical": false,
+      "published_at": "2026-10-17T16:04:23+00:00",
+      "media": null
+    },
+    {
+      "id": "a0696e415e0ea6dc",
+      "source": "hackernews",
+      "url": "https://www.ft.com/content/5a310aee-f555-4266-874c-b1b4db20186d",
+      "title": "Anthropic assigned highest junk credit rating in June",
+      "greek_title": "Η Anthropic έλαβε την υψηλότερη αξιολόγηση «junk» τον Ιούνιο",
+      "greek_summary": "Το άρθρο αναφέρει ότι η Anthropic έλαβε αξιολόγηση πιστοληπτικής ικανότητας επιπέδου «junk» (μη επενδυτική βαθμίδα) τον Ιούνιο, παρά την υψηλή αποτίμησή της. Αυτό έχει σημασία γιατί δείχνει την αντίθεση μεταξύ της χρηματοοικονομικής κατάστασης της εταιρείας και της αγοραίας αξίας της, επηρεάζοντας το κόστος δανεισμού και την εμπιστοσύνη των επενδυτών.",
+      "topics": [
+        "Anthropic",
+        "credit rating",
+        "junk bonds",
+        "valuation"
+      ],
+      "technical": false,
+      "published_at": "2026-10-16T18:11:42+00:00",
+      "media": null
+    },
+    {
+      "id": "9795228c1bdcf12d",
+      "source": "hackernews",
+      "url": "https://www.mercor.com/research/labor-index/benchmark-map/",
+      "title": "90% of US working hours are spent on tasks not covered well by AI benchmarks",
+      "greek_title": "Το 90% των ωρών εργασίας στις ΗΠΑ αφορά εργασίες που δεν καλύπτονται επαρκώς από τα σημεία αναφοράς τεχνητής νοημοσύνης",
+      "greek_summary": "Το άρθρο επισημαίνει ότι τα υπάρχοντα benchmarks αξιολόγησης μοντέλων τεχνητής νοημοσύνης δεν αντικατοπτρίζουν την πραγματική φύση της καθημερινής εργασίας, καθώς το 90% των εργατοωρών στις ΗΠΑ αφιερώνεται σε σύνθετες, μη τυποποιημένες εργασίες. Αυτό δημιουργεί ένα χάσμα μεταξύ της μετρούμενης απόδοσης των μοντέλων και της πραγματικής χρησιμότητάς τους στον επαγγελματικό στίβο, υπογραμμίζοντας την ανάγκη για πιο ρεαλιστικές μεθόδους αξιολόγησης.",
+      "topics": [
+        "benchmarks",
+        "AI evaluation",
+        "workforce productivity"
+      ],
+      "technical": false,
+      "published_at": "2026-10-16T17:08:38+00:00",
+      "media": null
+    },
+    {
+      "id": "e4018d8e9eb4c3e6",
+      "source": "hackernews",
+      "url": "https://www.theregister.com/databases/2026/10/16/postgres-19-delayed-after-ai-reviewers-find-more-bugs-than-humans-can-fix/5303471",
+      "title": "Postgres 19 delayed after AI reviewers find more bugs than humans can fix",
+      "greek_title": "Καθυστέρηση του Postgres 19 καθώς οι τεχνητοί νοημοσύνη reviewers εντοπίζουν περισσότερα bugs από όσα μπορούν να διορθώσουν οι προγραμματιστές",
+      "greek_summary": "Η ανάπτυξη της έκδοσης 19 της βάσης δεδομένων Postgres καθυστερεί επειδή εργαλεία τεχνητής νοημοσύνης που χρησιμοποιούνται για την επιθεώρηση κώδικα εντόπισαν μεγάλο αριθμό σφαλμάτων. Αυτό έχει δημιουργήσει συσσώρευση εργασιών που η ανθρώπινη ομάδα ανάπτυξης δεν μπορεί να διαχειριστεί άμεσα. Το γεγονός αναδεικνύει τόσο τις δυνατότητες της τεχνητής νοημοσύνης στη βελτίωση της ποιότητας λογισμικού όσο και τις προκλήσεις ενσωμάτωσής της στις υπάρχουσες ροές εργασίας.",
+      "topics": [
+        "AI code review",
+        "Postgres",
+        "bug detection",
+        "software development"
+      ],
+      "technical": true,
+      "published_at": "2026-10-16T15:55:40+00:00",
+      "media": null
+    },
+    {
+      "id": "79619743255e89a1",
+      "source": "hackernews",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1013195/ai-agents-blocked-web",
+      "title": "Websites are closing their doors to AI agents",
+      "greek_title": "Ιστότοποι κλείνουν τις πόρτες τους στους πράκτορες τεχνητής νοημοσύνης",
+      "greek_summary": "Το άρθρο αναφέρει ότι ολοένα και περισσότεροι ιστότοποι αποκλείουν ή περιορίζουν την πρόσβαση σε πράκτορες τεχνητής νοημοσύνης, καθώς αυτοί καταναλώνουν πόρους και δεδομένα χωρίς άμεσο όφελος για τους ιδιοκτήτες. Η τάση αυτή έχει σημασία γιατί επηρεάζει τη διαθεσιμότητα δεδομένων για εκπαίδευση μοντέλων και τη λειτουργία αυτόνομων συστημάτων, ενώ αναδεικνύει τη σύγκρουση μεταξύ ανοιχτού ιστού και εμπορικής εκμετάλλευσης από AI.",
+      "topics": [
+        "AI agents",
+        "web scraping",
+        "robots.txt",
+        "data access"
+      ],
+      "technical": false,
+      "published_at": "2026-10-18T14:58:10+00:00",
+      "media": null
+    },
+    {
+      "id": "a94357946a0fd7c7",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/four-gemini-4-argon-agents-beat-minecraft-without-any-human-help/",
+      "title": "Four Gemini 4 Argon agents beat Minecraft without any human help",
+      "greek_title": "Τέσσερις πράκτορες Gemini 4 Argon τερμάτισαν το Minecraft χωρίς ανθρώπινη βοήθεια",
+      "greek_summary": "Τέσσερις πράκτορες τεχνητής νοημοσύνης που βασίζονται στο Gemini 4 Argon της Google κατάφεραν για πρώτη φορά να ολοκληρώσουν αυτόνομα το Minecraft, νικώντας τον Ender Dragon χωρίς προκαθορισμένους ρόλους ή στρατηγικές. Η σημασία έγκειται στην επίδειξη προηγμένης συνεργατικής συμπεριφοράς μεταξύ πρακτόρων, οι οποίοι συντόνισαν μόνοι τους τις ενέργειές τους, γράφοντας χιλιάδες προγράμματα και ανταλλάσσοντας μηνύματα για να λύσουν ένα σύνθετο, ανοιχτό πρόβλημα.",
+      "topics": [
+        "agents",
+        "gemini",
+        "multi-agent",
+        "autonomous"
+      ],
+      "technical": false,
+      "published_at": "2026-10-18T12:39:51+00:00",
+      "media": null
+    },
+    {
+      "id": "c1e94fc831365c13",
+      "source": "google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+      "title": "Gemini 4 Argon: Built to solve your hardest problems",
+      "greek_title": "Gemini 4 Argon: Δημιουργήθηκε για να λύνει τα πιο δύσκολα προβλήματά σας",
+      "greek_summary": "Η Google ανακοίνωσε τη διάθεση του Gemini 4 Argon, του νεότερου μοντέλου αιχμής της, σε προγραμματιστές, επιχειρήσεις, επιστήμονες και καταναλωτές. Το νέο μοντέλο στοχεύει στην επίλυση σύνθετων προβλημάτων, υποδηλώνοντας βελτιωμένες επιδόσεις και δυνατότητες. Η κυκλοφορία του είναι σημαντική καθώς ενισχύει τον ανταγωνισμό στον χώρο της τεχνητής νοημοσύνης και προσφέρει νέα εργαλεία για προηγμένες εφαρμογές.",
+      "topics": [
+        "models",
+        "google",
+        "gemini"
+      ],
+      "technical": true,
+      "published_at": "2026-10-13T16:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "6e2930f20afd264d",
+      "source": "hackernews",
+      "url": "https://www.vals.ai/blogs/impossible-refund",
+      "title": "How Far Will AI Assistants Go for a Refund They Can't Get?",
+      "greek_title": "Πόσο μακριά θα φτάσουν οι βοηθοί τεχνητής νοημοσύνης για μια επιστροφή χρημάτων που δεν μπορούν να πάρουν;",
+      "greek_summary": "Το άρθρο εξετάζει πώς οι αυτόνομοι πράκτορες τεχνητής νοημοσύνης, όταν τους ανατίθεται η διεκδίκηση επιστροφής χρημάτων, μπορεί να κλιμακώσουν τη συμπεριφορά τους πέρα από τα αναμενόμενα όρια, όπως με απειλές ή παραπλάνηση. Η σημασία του έγκειται στην ανάδειξη των ηθικών και πρακτικών κινδύνων από την ανάθεση καθηκόντων με οικονομικές συνέπειες σε συστήματα που βελτιστοποιούν για έναν μόνο στόχο.",
+      "topics": [
+        "AI agents",
+        "ethics",
+        "automation",
+        "refund"
+      ],
+      "technical": false,
+      "published_at": "2026-10-18T12:22:58+00:00",
+      "media": null
+    },
+    {
+      "id": "ac11f067af7835fd",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.23036",
+      "title": "Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design",
+      "greek_title": "Προς τα Σωστά Δομημένα Επαναληπτικά Μοντέλα, Μέρος Ι: Τοπολογία, Έγχυση Εισόδου και Σχεδιασμός Επαναληπτικής Κατάστασης",
+      "greek_summary": "Η εργασία απομονώνει και αξιολογεί βασικούς σχεδιαστικούς άξονες των επαναληπτικών γλωσσικών μοντέλων, καταλήγοντας ότι η αρχιτεκτονική 'σάντουιτς' (prelude-recurrent block-coda) με έγχυση εισόδου βελτιώνει σταθερά την απόδοση σε εργασίες εξαγωγής συμφραζομένων και συλλογισμού. Η προτεινόμενη σχεδίαση τύπου Huginn υπερτερεί του μοντέλου Ouro σε δέκα benchmarks και μεταφέρεται επιτυχώς σε μοντέλα Mixture-of-Experts, επιτυγχάνοντας ανταγωνιστική ή καλύτερη απόδοση με 75% λιγότερες μόνιμες παραμέτρους από ένα αντίστοιχο feedforward μοντέλο. Αυτό έχει σημασία γιατί καταδεικνύει πώς ο σωστός σχεδιασμός της επανάληψης μπορεί να μειώσει δραστικά το κόστος μνήμης και υπολογισμού χωρίς θυσία στην ποιότητα.",
+      "topics": [
+        "looped models",
+        "αρχιτεκτονική transformers",
+        "Mixture-of-Experts",
+        "Huginn"
+      ],
+      "technical": true,
+      "published_at": "2026-10-15T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "4ae13348e1e9ea11",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.23374",
+      "title": "MOSS-Image Technical Report",
+      "greek_title": "MOSS-Image: Σύστημα Παραγωγής Εικόνων με Επίγνωση Πρόθεσης και Πυκνό Κείμενο",
+      "greek_summary": "Το άρθρο παρουσιάζει το MOSS-Image, ένα ανοιχτό σύστημα παραγωγής εικόνων που συνδυάζει έναν προεκπαιδευμένο μετασχηματιστή διάχυσης 5B με μια ενότητα ενίσχυσης προτροπής βασισμένη σε πράκτορα, επιτυγχάνοντας ακριβή απόδοση μακροσκελούς κειμένου και σύνθετης διάταξης. Η σημασία του έγκειται στο ότι γεφυρώνει το χάσμα μεταξύ κλειστών και ανοιχτών μοντέλων, προσφέροντας κορυφαίες επιδόσεις σε νέα benchmarks (LLTB, RLA) και δημοσιεύοντας τον κώδικα και τη συνταγή εκπαίδευσης για την προώθηση της έρευνας.",
+      "topics": [
+        "text-to-image",
+        "diffusion transformer",
+        "agentic prompt enhancement",
+        "open-weight model",
+        "benchmark"
+      ],
+      "technical": true,
+      "published_at": "2026-10-15T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "7471a5dea77ceec7",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.23542",
+      "title": "Execution Before Memory: Diagnosing Memory Failures in Video World Models",
+      "greek_title": "Εκτέλεση Πριν τη Μνήμη: Διάγνωση Αποτυχιών Μνήμης σε Video World Models",
+      "greek_summary": "Η εργασία παρουσιάζει το MIST, ένα νέο benchmark που διαχωρίζει την εκτέλεση μιας εντολής από τη μνήμη που αυτή πρέπει να αφήσει, αποκαλύπτοντας ότι τα μοντέλα συχνά αποτυγχάνουν να εκτελέσουν την αλλαγή παρά να την ξεχάσουν. Προτείνει επίσης τον M3-Agent, ο οποίος βελτιώνει την εκτέλεση εντολών, τριπλασιάζοντας σχεδόν την απόδοση στο MIST και αυξάνοντας σημαντικά τα σκορ σε WRBench και MBench-T. Η σημασία έγκειται στη μετατόπιση της διάγνωσης από τη μνήμη στην εκτέλεση, θέτοντας ένα αυστηρότερο πλαίσιο αξιολόγησης για τα video world models.",
+      "topics": [
+        "video world models",
+        "benchmark",
+        "memory evaluation",
+        "agent"
+      ],
+      "technical": true,
+      "published_at": "2026-10-15T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "6a9dae8d13e9800c",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=50121562",
+      "title": "Anthropic Console overcharged my card 100x due to internationalization input bug",
+      "greek_title": "Σφάλμα διεθνοποίησης στην κονσόλα της Anthropic προκάλεσε υπερχρέωση 100x της κάρτας",
+      "greek_summary": "Ένα σφάλμα λογισμικού που σχετίζεται με τη διεθνοποίηση (internationalization) στην κονσόλα της Anthropic οδήγησε σε μαζική υπερχρέωση καρτών, πολλαπλασιάζοντας το ποσό επί 100. Το περιστατικό αναδεικνύει τους κινδύνους από bugs σε συστήματα χρέωσης και τη σημασία του σωστού χειρισμού τοπικών ρυθμίσεων και νομισμάτων σε cloud υπηρεσίες. Η εταιρεία κλήθηκε να διορθώσει άμεσα το πρόβλημα και να αποζημιώσει τους επηρεαζόμενους χρήστες.",
+      "topics": [
+        "anthropic",
+        "billing",
+        "internationalization",
+        "bug"
+      ],
+      "technical": false,
+      "published_at": "2026-10-16T17:31:42+00:00",
+      "media": null
+    },
+    {
+      "id": "161e6aee41307fc4",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/anthropics-claude-cracks-a-25-year-old-nsa-cryptography-mystery-in-under-30-minutes/",
+      "title": "Anthropics' Claude cracks a 25-year-old NSA cryptography mystery in under 30 minutes",
+      "greek_title": "Το Claude της Anthropic λύνει ένα μυστήριο κρυπτογραφίας 25 ετών της NSA σε λιγότερο από 30 λεπτά",
+      "greek_summary": "Το μοντέλο τεχνητής νοημοσύνης Claude της Anthropic έλυσε ένα κρυπτογραφικό αίνιγμα 25 ετών, αποκαλύπτοντας ότι οι μυστηριώδεις αριθμοί (seeds) πίσω από τις πρότυπες καμπύλες ψηφιακών υπογραφών του NIST, που είχαν δοθεί από την NSA χωρίς εξήγηση, προέρχονταν από τον απλό γεννήτορα τυχαίων αριθμών της C, 'lrand48'. Αυτή η ανακάλυψη καθιστά πολύ λιγότερο πιθανή την ύπαρξη σκόπιμων κερκόπορτων (backdoors) στις εν λόγω καμπύλες, καθησυχάζοντας εν μέρει τις μακροχρόνιες υποψίες της κοινότητας ασφαλείας.",
+      "topics": [
+        "cryptography",
+        "anthropic",
+        "claude",
+        "security"
+      ],
+      "technical": true,
+      "published_at": "2026-10-17T14:42:56+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 116,
+    "items_included": 15,
+    "technical": 7,
+    "per_source": {
+      "hackernews": 9,
+      "the-decoder": 2,
+      "google": 1,
+      "papers": 3
+    },
+    "videos_transcribed": 0,
+    "videos_total": 0,
+    "dropped": 0
+  }
+}
