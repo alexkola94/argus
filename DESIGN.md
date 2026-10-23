@@ -83,7 +83,7 @@ components:
 **Creative North Star: "The Greek Newswire" («Πρακτορείο ειδήσεων»)**
 
 ARGUS reads like a well-set wire service printed on cool, green-tinted paper:
-deep ink, hairline rules, a condensed headline face and one red signal mark
+  deep ink, hairline rules, a condensed headline face and one red signal mark
 that points at sources, numbers and the way into the stories. It is a reading
 surface first — long Greek summaries at a comfortable measure — and the frame
 never competes with the news it carries. The weekly and daily editions share
@@ -106,7 +106,8 @@ One neutral green-gray ramp (hue 159) and one red signal (hue 29), all defined
 in OKLCH in `assets/newswire.css`.
 
 ### Primary
-- **Signal Red** (`oklch(0.51 0.155 29)`): the U in the wordmark, story source
+- **Signal Red** (`oklch(0.51 0.155 29)`): the center of the watch-grid mark,
+  the wordmark underline, story source
   labels, story-index numbers, section labels, the "to the stories" jump link,
   the mobile index toggle, and link hover. **Signal Red Deep**
   (`oklch(0.42 0.132 29)`) is plain-link hover; **Focus Red**
@@ -180,13 +181,13 @@ never a card, shadow or tinted box.
 
 ## Shapes
 
-Square corners throughout. The only rounding is 2px on the 36px ARGUS eye
+Square corners throughout. The only rounding is 2px on the 36px ARGUS watch-grid
 mark in the masthead.
 
 ## Components
 
 ### Navigation
-- **Masthead:** eye mark + wordmark (ARG*U*S, the U in Signal Red) on the left,
+- **Masthead:** nine-point watch grid + ink ARGUS wordmark with a Signal Red underline on the left,
   nav links on the right; links are Muted Ink Label type and turn red on hover
   and focus.
 - **Jump link:** "Στα N θέματα ↓" under the issue headline, Signal Red, bold;

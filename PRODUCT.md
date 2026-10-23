@@ -22,6 +22,8 @@ issue is and invite reading.
 - Visual direction: a Greek-language newswire. Cool green-tinted paper, deep ink,
   one red signal mark, clear issue dates, a concise story index, and comfortable
   long-form reading. The daily and weekly editions share the same visual system.
+- Selected logo: a nine-point watch grid with one red center signal, paired with
+  an ink ARGUS wordmark and a red underline (option 3).
 - Tonality: precise and readable, never a terminal simulation or a dashboard.
   The news and its sources stay more important than the frame around them.
 

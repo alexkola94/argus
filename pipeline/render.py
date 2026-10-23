@@ -121,6 +121,10 @@ def _head(title, description="", path="/"):
         "<meta name='robots' content='index,follow'>"
         f"<link rel='canonical' href='{canonical}'>"
         "<meta name='theme-color' content='#eef2ee'>"
+        "<link rel='icon' href='/favicon.ico' sizes='any'>"
+        "<link rel='icon' type='image/png' sizes='16x16' href='/favicon-16.png'>"
+        "<link rel='icon' type='image/png' sizes='32x32' href='/favicon-32.png'>"
+        "<link rel='icon' type='image/png' sizes='48x48' href='/favicon-48.png'>"
         "<link rel='icon' type='image/svg+xml' href='/argus-mark.svg'>"
         "<link rel='apple-touch-icon' href='/apple-touch-icon.png'>"
         "<meta name='apple-mobile-web-app-title' content='Argus'>"
@@ -148,7 +152,7 @@ def _nav(num_issues=None, has_dailies=True):
     return (
         "<header><div class='wrap'><div class='identity'>"
         "<img class='mark' src='/argus-mark.svg' alt='' aria-hidden='true'>"
-        "<a class='logo' href='/'>ARG<i>U</i>S</a></div>"
+        "<a class='logo' href='/'>ARGUS</a></div>"
         f"<nav aria-label='Κύρια πλοήγηση'><a href='/'>Πρωτοσέλιδο</a>{daily}{archive}"
         "<a href='/feed.xml'>RSS</a></nav></div></header>"
     )
@@ -157,7 +161,7 @@ def _nav(num_issues=None, has_dailies=True):
 def _footer():
     return (
         "<footer><div class='wrap'><div class='foot'>"
-        "<span class='brand'>ARG<i>U</i>S</span><span>Ειδήσεις τεχνητής νοημοσύνης στα ελληνικά</span>"
+        "<span class='brand'>ARGUS</span><span>Ειδήσεις τεχνητής νοημοσύνης στα ελληνικά</span>"
         "<nav><a href='https://toolbout.com' target='_blank' rel='noopener'>Σύγκριση εργαλείων</a><a href='/feed.xml'>RSS</a><a href='/feed.json'>JSON</a></nav>"
         "</div></div></footer>"
     )
@@ -482,10 +486,11 @@ def main():
     n = len(issues)
 
     SITE.mkdir(parents=True, exist_ok=True)
-    _icon = _REPO / "assets" / "apple-touch-icon.png"
-    if _icon.is_file():
-        shutil.copyfile(_icon, SITE / "apple-touch-icon.png")
-    shutil.copyfile(_REPO / "assets" / "argus-mark.svg", SITE / "argus-mark.svg")
+    for asset in (
+        "apple-touch-icon.png", "argus-mark.svg", "favicon-16.png",
+        "favicon-32.png", "favicon-48.png", "favicon.ico",
+    ):
+        shutil.copyfile(_REPO / "assets" / asset, SITE / asset)
     shutil.copyfile(_REPO / "assets" / "foundation.css", SITE / "foundation.css")
     # Google Search Console ownership proof — must stay at the site root forever
     # ("To stay verified, don't remove the file"). Re-copied on every render so
