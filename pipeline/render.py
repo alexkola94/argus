@@ -86,6 +86,9 @@ def item_block(it, index=None):
 
 
 def story_list(items):
+    if not items:
+        return ("<div class='wrap wide reading-layout' id='stories'><div class='story-content'>"
+                "<p class='empty-edition'>Δεν υπάρχουν θέματα σε αυτή την έκδοση.</p></div></div>")
     links = []
     articles = []
     for index, item in enumerate(items, 1):
@@ -94,8 +97,8 @@ def story_list(items):
         articles.append(item_block(item, index))
     topics = sorted({str(topic) for item in items for topic in item.get("topics", [])})
     options = "".join(f"<option value='{esc(topic)}'>{esc(topic)}</option>" for topic in topics)
-    controls = ("<form class='reader-tools' role='search' hidden><label>Αναζήτηση στο τεύχος<input type='search' id='story-search' placeholder='Τίτλος, πηγή ή λέξη…'></label>"
-                f"<label>Θέμα<select id='story-topic'><option value=''>Όλα τα θέματα</option>{options}</select></label>"
+    controls = ("<form class='reader-tools' role='search' hidden><label>Αναζήτηση στο τεύχος<input type='search' id='story-search' aria-controls='story-list' enterkeyhint='search' autocomplete='off' placeholder='Τίτλος, πηγή ή λέξη…'></label>"
+                f"<label>Θέμα<select id='story-topic' aria-controls='story-list'><option value=''>Όλα τα θέματα</option>{options}</select></label>"
                 "<button type='reset'>Καθαρισμός</button><p id='story-count' role='status' aria-live='polite'></p></form>")
     index_html = f"<ol>{''.join(links)}</ol>"
     return (
@@ -103,7 +106,7 @@ def story_list(items):
         f"<details class='mobile-index'><summary>Στο δελτίο · {len(items)} θέματα</summary>{index_html}</details>"
         f"<aside class='desk-index' aria-label='Περιεχόμενα έκδοσης'><h2>Στο δελτίο</h2>"
         f"<p>{len(items)} θέματα</p>{index_html}</aside>"
-        f"<div class='story-content'>{controls}<div class='story-list'>{''.join(articles)}</div><p id='no-stories' hidden>Δεν βρέθηκαν θέματα. Δοκιμάστε άλλη λέξη ή κατηγορία.</p></div></div>"
+        f"<div class='story-content'>{controls}<div class='story-list' id='story-list'>{''.join(articles)}</div><p id='no-stories' hidden>Δεν βρέθηκαν θέματα. Δοκιμάστε άλλη λέξη ή κατηγορία. <button type='button' class='reset-story-filters'>Καθαρισμός φίλτρων</button></p></div></div>"
     )
 
 
@@ -292,7 +295,7 @@ def render_daily_page(daily):
 
 def render_daily_index(dailies):
     out = [_head("Καθημερινές | Argus", "Όλες οι ημερήσιες συνόψεις του Argus — ειδήσεις τεχνητής νοημοσύνης στα ελληνικά.", "/daily.html"), _nav()]
-    out.append("<main id='content' tabindex='-1'><div class='wrap'>")
+    out.append("<main id='content' tabindex='-1' class='edition-index'><div class='wrap'>")
     out.append("<div class='hero'><time>Καθημερινά δελτία</time><h1>Καθημερινές</h1></div>")
     for d in dailies:
         out.append(
@@ -309,7 +312,7 @@ def render_daily_index(dailies):
 
 def render_archive(issues, dailies):
     out = [_head("Αρχείο | Argus", "Το αρχείο όλων των τευχών του Argus — ειδήσεις τεχνητής νοημοσύνης στα ελληνικά.", "/archive.html"), _nav(len(issues) if issues else None, has_dailies=bool(dailies))]
-    out.append("<main id='content' tabindex='-1'><div class='wrap'>")
+    out.append("<main id='content' tabindex='-1' class='edition-index'><div class='wrap'>")
     out.append("<div class='hero'><time>Όλα τα τεύχη</time><h1>Αρχείο</h1></div>")
     if dailies:
         out.append("<section class='editorial'><h2>Καθημερινά</h2></section>")
