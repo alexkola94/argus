@@ -1,0 +1,278 @@
+{
+  "number": 9,
+  "week": "2026-W43",
+  "date_from": "2026-10-18T21:00:00+00:00",
+  "date_to": "2026-10-25T22:00:00+00:00",
+  "published_at": "2026-10-26T04:10:38.515511+00:00",
+  "status": "published",
+  "editorial": "Η είδηση ότι καθηγητής μαθηματικών του UC Berkeley δηλώνει πως δεν βρίσκει πλέον «νόημα» στη βαθμολόγηση εργασιών λόγω της χρήσης τεχνητής νοημοσύνης από φοιτητές συνοψίζει το κλίμα της εβδομάδας. Παράλληλα, η Cerebras ανακοίνωσε μοντέλα με τρισεκατομμύρια παραμέτρους, ενώ μελέτη δείχνει ότι το Grok κλίνει προς Ρεπουμπλικάνους και το GPT προς Δημοκρατικούς. Ξεχωρίζουν επίσης η ακύρωση νικητή διαγωνισμού φωτογραφίας της Nikon λόγω εντοπισμού σημαδιών ΤΝ και η επιστημονική εργασία που επικαλέστηκε ανύπαρκτο άρθρο του TorrentFreak. Η εβδομάδα αναδεικνύει ένα επαναλαμβανόμενο μοτίβο: η τεχνητή νοημοσύνη εισχωρεί σε χώρους όπου η αυθεντικότητα, η αξιολόγηση και η πολιτική ουδετερότητα θεωρούνταν δεδομένες, χωρίς ακόμη να υπάρχουν σαφείς κανόνες για το πώς αντιμετωπίζεται αυτό.",
+  "items": [
+    {
+      "id": "2af7003f0e2faf2b",
+      "source": "hackernews",
+      "url": "https://www.dailycal.org/news/campus/academics/ai-use-leads-uc-berkeley-math-professor-to-see-no-point-in-grading-homework/article_bdf1eae2-c08b-491f-b9f1-81a7cea177de.html",
+      "title": "AI use leads UC Berkeley math professor to see 'no point' in grading homework",
+      "greek_title": "Η χρήση τεχνητής νοημοσύνης οδηγεί καθηγητή μαθηματικών του UC Berkeley να μην βρίσκει «νόημα» στη βαθμολόγηση εργασιών",
+      "greek_summary": "Καθηγητής μαθηματικών στο UC Berkeley δηλώνει ότι η ευρεία χρήση εργαλείων τεχνητής νοημοσύνης από φοιτητές καθιστά την παραδοσιακή βαθμολόγηση εργασιών άσκοπη, καθώς δεν αντανακλά πλέον την πραγματική κατανόηση. Το ζήτημα αναδεικνύει την ανάγκη για επανασχεδιασμό των μεθόδων αξιολόγησης στην τριτοβάθμια εκπαίδευση, ώστε να αντιμετωπιστεί η επίδραση της τεχνητής νοημοσύνης στην ακαδημαϊκή ακεραιότητα.",
+      "topics": [
+        "AI in education",
+        "academic integrity",
+        "assessment"
+      ],
+      "technical": false,
+      "published_at": "2026-10-25T16:28:26+00:00",
+      "media": null
+    },
+    {
+      "id": "2325af3360e06716",
+      "source": "hackernews",
+      "url": "https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras",
+      "title": "Cerebras Deploys Trillion-Parameter AI Models",
+      "greek_title": "Η Cerebras αναπτύσσει μοντέλα τεχνητής νοημοσύνης με τρισεκατομμύρια παραμέτρους",
+      "greek_summary": "Η Cerebras ανακοίνωσε την ανάπτυξη μοντέλων τεχνητής νοημοσύνης κλίμακας τρισεκατομμυρίων παραμέτρων, αξιοποιώντας την εξειδικευμένη αρχιτεκτονική υλικού της. Η εξέλιξη αυτή είναι σημαντική γιατί επιτρέπει την εκπαίδευση και εξυπηρέτηση εξαιρετικά μεγάλων μοντέλων με υψηλή απόδοση, μειώνοντας το κόστος και την πολυπλοκότητα σε σύγκριση με παραδοσιακά συστήματα GPU.",
+      "topics": [
+        "models",
+        "hardware",
+        "training",
+        "Cerebras"
+      ],
+      "technical": true,
+      "published_at": "2026-10-25T01:33:49+00:00",
+      "media": null
+    },
+    {
+      "id": "8f5707e9a13cb370",
+      "source": "hackernews",
+      "url": "https://www.apricitas.io/p/ai-and-the-fall-of-the-creative-class",
+      "title": "America has lost 200k of jobs in media, film and the arts. How much is AI?",
+      "greek_title": "Η Αμερική έχει χάσει 200 χιλιάδες θέσεις εργασίας στα μέσα ενημέρωσης, τον κινηματογράφο και τις τέχνες. Πόσο ευθύνεται η Τεχνητή Νοημοσύνη;",
+      "greek_summary": "Το άρθρο εξετάζει τη δραματική μείωση των θέσεων εργασίας στους δημιουργικούς τομείς στις ΗΠΑ και διερευνά τον βαθμό στον οποίο η υιοθέτηση εργαλείων Τεχνητής Νοημοσύνης ευθύνεται για αυτή την απώλεια. Η σημασία του έγκειται στην ανάδειξη των κοινωνικοοικονομικών επιπτώσεων της αυτοματοποίησης σε κλάδους που θεωρούνταν κατεξοχήν ανθρωποκεντρικοί.",
+      "topics": [
+        "jobs",
+        "media",
+        "generative ai",
+        "automation",
+        "film industry"
+      ],
+      "technical": false,
+      "published_at": "2026-10-24T23:11:54+00:00",
+      "media": null
+    },
+    {
+      "id": "074b7d5e1602db74",
+      "source": "hackernews",
+      "url": "https://www.apollo.com/wealth/insights-news/insights/daily-spark/no-signs-of-ai-payoff-outside-the-tech-sector",
+      "title": "No signs of AI payoff outside the tech sector",
+      "greek_title": "Καμία ένδειξη απόδοσης της τεχνητής νοημοσύνης εκτός του τεχνολογικού κλάδου",
+      "greek_summary": "Το άρθρο αναφέρει ότι, παρά τις τεράστιες επενδύσεις στην τεχνητή νοημοσύνη, δεν υπάρχουν ακόμη σαφείς ενδείξεις ότι αποφέρει οικονομικά οφέλη ή αυξήσεις παραγωγικότητας σε κλάδους εκτός του τεχνολογικού τομέα. Η σημασία του έγκειται στο ότι εγείρει ερωτήματα σχετικά με τη βιωσιμότητα της τρέχουσας επενδυτικής φρενίτιδας και το πότε (ή αν) η τεχνητή νοημοσύνη θα εκπληρώσει τις υποσχέσεις της για ευρύτερο οικονομικό μετασχηματισμό.",
+      "topics": [
+        "AI adoption",
+        "productivity",
+        "tech sector"
+      ],
+      "technical": false,
+      "published_at": "2026-10-24T19:47:19+00:00",
+      "media": null
+    },
+    {
+      "id": "81c8fd74d5e2c7e1",
+      "source": "hackernews",
+      "url": "https://arxiv.org/abs/2610.29162",
+      "title": "Why is AI generated language so hard to understand?",
+      "greek_title": "Γιατί η γλώσσα που παράγεται από τεχνητή νοημοσύνη είναι τόσο δύσκολο να κατανοηθεί;",
+      "greek_summary": "Το άρθρο εξετάζει τους λόγους για τους οποίους το κείμενο που παράγεται από μοντέλα τεχνητής νοημοσύνης συχνά καταλήγει ασαφές, αφύσικο ή δυσνόητο, παρά τη γραμματική του ορθότητα. Αναλύει πώς η στατιστική φύση των μοντέλων και η έλλειψη πραγματικής κατανόησης του νοήματος οδηγούν σε προβλήματα συνοχής και σαφήνειας. Το θέμα έχει σημασία γιατί επηρεάζει την αξιοπιστία και τη χρηστικότητα των εφαρμογών ΤΝ στην καθημερινή επικοινωνία και ενημέρωση.",
+      "topics": [
+        "language models",
+        "text generation",
+        "natural language understanding"
+      ],
+      "technical": false,
+      "published_at": "2026-10-24T18:04:57+00:00",
+      "media": null
+    },
+    {
+      "id": "b82b80f1678212b4",
+      "source": "hackernews",
+      "url": "https://www.techspot.com/news/114171-nikon-photography-contest-winner-loses-title-after-scientists.html",
+      "title": "Nikon photography contest winner loses title after scientists spot signs of AI",
+      "greek_title": "Νικητής διαγωνισμού φωτογραφίας της Nikon χάνει τον τίτλο του αφού επιστήμονες εντόπισαν σημάδια τεχνητής νοημοσύνης",
+      "greek_summary": "Ένας νικητής διαγωνισμού φωτογραφίας της Nikon έχασε τον τίτλο του όταν επιστήμονες εντόπισαν ενδείξεις ότι η εικόνα δημιουργήθηκε με τεχνητή νοημοσύνη. Το περιστατικό αναδεικνύει τις προκλήσεις που θέτει η τεχνητή νοημοσύνη στην ακεραιότητα των διαγωνισμών φωτογραφίας και την ανάγκη για αυστηρότερους ελέγχους γνησιότητας.",
+      "topics": [
+        "AI-generated imagery",
+        "photography contest",
+        "image authenticity"
+      ],
+      "technical": false,
+      "published_at": "2026-10-25T09:51:17+00:00",
+      "media": null
+    },
+    {
+      "id": "53e99b53c10ff123",
+      "source": "hackernews",
+      "url": "https://torrentfreak.com/ai-assisted-paper-on-z-library-cites-a-torrentfreak-article-that-doesnt-exist/",
+      "title": "AI-Assisted Paper on Z-Library Cites a TorrentFreak Article That Doesn't Exist",
+      "greek_title": "Επιστημονική εργασία με τη βοήθεια ΤΝ επικαλείται ανύπαρκτο άρθρο του TorrentFreak για το Z-Library",
+      "greek_summary": "Μια ακαδημαϊκή εργασία που συντάχθηκε με τη βοήθεια τεχνητής νοημοσύνης περιέχει μια παραπομπή σε άρθρο του TorrentFreak σχετικά με το Z-Library, το οποίο όμως δεν υπάρχει. Το περιστατικό αναδεικνύει τον κίνδυνο των «ψευδαισθήσεων» των μοντέλων ΤΝ στη δημιουργία πλασματικών βιβλιογραφικών αναφορών, υπονομεύοντας την αξιοπιστία της επιστημονικής έρευνας.",
+      "topics": [
+        "AI hallucinations",
+        "academic integrity",
+        "Z-Library",
+        "TorrentFreak",
+        "citation errors"
+      ],
+      "technical": false,
+      "published_at": "2026-10-24T11:18:54+00:00",
+      "media": null
+    },
+    {
+      "id": "8a99d48c2aa46073",
+      "source": "hackernews",
+      "url": "https://twitter.com/boneGPT/status/2114035719853265264",
+      "title": "Imagine an AI future where being banned means you are now economically useless",
+      "greek_title": "Φανταστείτε ένα μέλλον με τεχνητή νοημοσύνη όπου ο αποκλεισμός σημαίνει ότι είστε πλέον οικονομικά άχρηστοι",
+      "greek_summary": "Το άρθρο διερευνά ένα δυστοπικό σενάριο όπου η πρόσβαση σε συστήματα τεχνητής νοημοσύνης γίνεται προϋπόθεση για οικονομική συμμετοχή, καθιστώντας τον αποκλεισμό από αυτά ισοδύναμο με οικονομικό θάνατο. Η σημασία του έγκειται στην ανάδειξη των κινδύνων συγκέντρωσης εξουσίας και ελέγχου από τους παρόχους τεχνητής νοημοσύνης, καθώς και των κοινωνικών επιπτώσεων από την εξάρτηση της απασχόλησης και της παραγωγικότητας από αυτά τα συστήματα.",
+      "topics": [
+        "AI ethics",
+        "economic exclusion",
+        "AI governance",
+        "future of work"
+      ],
+      "technical": false,
+      "published_at": "2026-10-25T12:47:20+00:00",
+      "media": null
+    },
+    {
+      "id": "a6feae291b1a855a",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/10/25/grok-releases-the-first-seven-minutes-of-its-ai-generated-odyssey/",
+      "title": "Grok releases the first seven minutes of its AI-generated ‘Odyssey’",
+      "greek_title": "Το Grok κυκλοφόρησε τα πρώτα επτά λεπτά της τεχνητής νοημοσύνης του «Οδύσσεια»",
+      "greek_summary": "Το βίντεο που δημιουργήθηκε από τεχνητή νοημοσύνη φαίνεται αποδεκτό οπτικά, αλλά υστερεί σε καλλιτεχνική έκφραση, έμπνευση και ανθρώπινο ενδιαφέρον. Η είδηση έχει σημασία καθώς καταδεικνύει τα τρέχοντα όρια της δημιουργικής ικανότητας των μοντέλων παραγωγής βίντεο, παρά την τεχνική τους επάρκεια.",
+      "topics": [
+        "Grok",
+        "AI-generated video",
+        "generative models"
+      ],
+      "technical": false,
+      "published_at": "2026-10-25T21:31:16+00:00",
+      "media": null
+    },
+    {
+      "id": "110fd09f65f25a52",
+      "source": "techcrunch",
+      "url": "https://techcrunch.com/2026/10/24/forced-to-pick-groks-ai-model-chooses-republicans-openais-picks-democrats/",
+      "title": "Forced to pick, Grok’s AI model chooses Republicans. OpenAI’s picks Democrats.",
+      "greek_title": "Μελέτη: Το Grok προτείνει Ρεπουμπλικάνους, το GPT του OpenAI Δημοκρατικούς",
+      "greek_summary": "Νέα μελέτη διαπιστώνει ότι το μοντέλο τεχνητής νοημοσύνης Grok συστήνει συντριπτικά Ρεπουμπλικάνους υποψηφίους, ενώ το GPT του OpenAI ευνοεί τους Δημοκρατικούς. Τα δύο μοντέλα διαφώνησαν σε πάνω από το 90% των σχεδόν 500 εκλογικών αναμετρήσεων που εξετάστηκαν. Το εύρημα έχει σημασία γιατί αναδεικνύει πώς οι πολιτικές προκαταλήψεις των μοντέλων ΤΝ μπορούν να επηρεάσουν τη διαμόρφωση της κοινής γνώμης.",
+      "topics": [
+        "AI bias",
+        "Grok",
+        "OpenAI",
+        "elections",
+        "politics"
+      ],
+      "technical": false,
+      "published_at": "2026-10-24T15:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "44ca99664ddef325",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/nvidia-open-sources-flora-to-make-robot-video-labeling-125x-cheaper-than-gpt-6-astra/",
+      "title": "Nvidia open-sources Flora to make robot video labeling 125x cheaper than GPT-6 Astra",
+      "greek_title": "Η Nvidia ανοίγει τον κώδικα του Flora: Επισήμανση βίντεο ρομπότ 125 φορές φθηνότερα από το GPT-6 Astra",
+      "greek_summary": "Η Nvidia παρουσίασε το Flora, μια νέα μηχανή δεδομένων ανοιχτού κώδικα που μειώνει το κόστος επισήμανσης μίας ώρας βίντεο ρομπότ από 88 δολάρια σε μόλις 72 σεντς, επιτυγχάνοντας παράλληλα ελαφρώς υψηλότερη ποιότητα. Το σύστημα βασίζεται σε τρία fine-tuned μοντέλα Qwen3.5 και εντοπίζει σφάλματα σε ενέργειες ρομπότ πολύ πιο αξιόπιστα από τους ανταγωνιστές, αν και υστερεί περιστασιακά στην περιγραφική ακρίβεια. Η κίνηση αυτή εντάσσεται στη στρατηγική της Nvidia να ελέγξει ολόκληρη την αλυσίδα αξίας της ρομποτικής.",
+      "topics": [
+        "Nvidia",
+        "robotics",
+        "video labeling",
+        "open source",
+        "Qwen3.5"
+      ],
+      "technical": true,
+      "published_at": "2026-10-25T10:08:49+00:00",
+      "media": null
+    },
+    {
+      "id": "dae83a1026efe287",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.32250",
+      "title": "Easy-3Dfy: Object-Level Geometric Composition for Single-Image 3D Scene Construction",
+      "greek_title": "Easy-3Dfy: Σύνθεση Γεωμετρίας σε Επίπεδο Αντικειμένου για Κατασκευή 3D Σκηνής από Μία Εικόνα",
+      "greek_summary": "Η εργασία προτείνει το Easy-3Dfy, μια συνθετική ροή εργασίας που διαχωρίζει τη δημιουργία αντικειμένων από την εκτίμηση διάταξης σκηνής, επιτρέποντας σε εξειδικευμένα μοντέλα να αξιοποιήσουν πλήρως τα πλεονεκτήματά τους. Ένας ευθυγραμμιστής βασισμένος σε RPF γεφυρώνει τις δυνατότητες αυτές, ανακτώντας τη διάταξη αντικειμένων για σύνθεση σκηνής. Η μέθοδος υπερτερεί σταθερά του SAM-3Dfy σε πολλαπλές γεωμετρικές μετρικές, δείχνοντας ότι η ρητή γεωμετρική σύνθεση συνδυάζει αποτελεσματικά υψηλής ποιότητας παραγωγή αντικειμένων με ισχυρή χωρική κατανόηση.",
+      "topics": [
+        "3D scene construction",
+        "geometric composition",
+        "object generation",
+        "foundation models"
+      ],
+      "technical": true,
+      "published_at": "2026-10-22T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "b1121fffb5263882",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.32253",
+      "title": "RSIHub: A Composable Framework for Agent-Evolution Methods",
+      "greek_title": "RSIHub: Ένα Συνθέσιμο Πλαίσιο για Μεθόδους Εξέλιξης Πρακτόρων",
+      "greek_summary": "Το άρθρο παρουσιάζει το RSIHub, ένα πλαίσιο ανοιχτού κώδικα που τυποποιεί την υποδομή για μεθόδους εξέλιξης πρακτόρων, επιτρέποντας στους ερευνητές να εστιάζουν στην πολιτική εξέλιξης αντί να ξαναχτίζουν τον πειραματικό μηχανισμό. Η σημασία του έγκειται στην παροχή ενός κοινού πρωτοκόλλου σύγκρισης και επαναχρησιμοποιήσιμων στοιχείων, καθώς τα πειράματα δείχνουν ότι τα κέρδη βελτιστοποίησης δεν μεταφέρονται πάντα σε νέες εργασίες και η κατάταξη των μεθόδων ποικίλλει ανάλογα με το περιβάλλον.",
+      "topics": [
+        "agent-evolution",
+        "framework",
+        "benchmark",
+        "LLM agents"
+      ],
+      "technical": true,
+      "published_at": "2026-10-22T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "90d760ff48146acf",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.32965",
+      "title": "RynnUnify: Towards Unified Embodied Brain",
+      "greek_title": "RynnUnify: Προς έναν Ενοποιημένο Ενσώματο Εγκέφαλο",
+      "greek_summary": "Το RynnUnify είναι ένα ενοποιημένο μοντέλο 16 δισεκατομμυρίων παραμέτρων που συνδυάζει την ενσώματη κατανόηση με τον μακροπρόθεσμο οπτικό σχεδιασμό μέσω συλλογισμού βίντεο-γλώσσας. Η σημασία του έγκειται στο ότι γεφυρώνει την αντίληψη του φυσικού κόσμου με την πρόβλεψη της εξέλιξής του, ενώ οι επεκτάσεις του επιτρέπουν τη χρήση του για συλλογισμό και ρομποτικό έλεγχο, σημειώνοντας βελτιώσεις έως και 9.75 μονάδες σε σχετικά benchmarks.",
+      "topics": [
+        "embodied AI",
+        "visual planning",
+        "robot control",
+        "multimodal model"
+      ],
+      "technical": true,
+      "published_at": "2026-10-22T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "cefd539690a34c84",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.32909",
+      "title": "HoloBoxing: A Simple Recipe for Humanoid Boxing with 7 Minutes of Single-GPU Training",
+      "greek_title": "HoloBoxing: Μια Απλή Συνταγή για Ανθρωποειδή Πυγμαχία με 7 Λεπτά Εκπαίδευσης σε Μία GPU",
+      "greek_summary": "Το HoloBoxing προτείνει μια μέθοδο εκμάθησης ανθρωποειδούς πυγμαχίας που αξιοποιεί έναν προεκπαιδευμένο ελεγκτή ολόκληρου σώματος, διαχωρίζοντας τις επαναχρησιμοποιήσιμες κινητικές δεξιότητες από τις αποφάσεις της εργασίας. Η σημασία του έγκειται στο ότι επιτρέπει την εκμάθηση μιας σύνθετης δυναμικής εργασίας με ελάχιστο επιπλέον υπολογιστικό κόστος, περίπου επτά λεπτά εκπαίδευσης σε μία GPU, αποφεύγοντας την ανάγκη επανεκμάθησης του ελέγχου ολόκληρου του σώματος.",
+      "topics": [
+        "humanoid robotics",
+        "reinforcement learning",
+        "motion control"
+      ],
+      "technical": true,
+      "published_at": "2026-10-22T20:00:00+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 116,
+    "items_included": 15,
+    "technical": 6,
+    "per_source": {
+      "hackernews": 8,
+      "techcrunch": 2,
+      "the-decoder": 1,
+      "papers": 4
+    },
+    "videos_transcribed": 0,
+    "videos_total": 0,
+    "dropped": 0
+  }
+}

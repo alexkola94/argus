@@ -1,4 +1,6 @@
 import unittest
+import json
+import re
 from html.parser import HTMLParser
 
 import render
@@ -9,6 +11,8 @@ class PageStructure(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.meta = {}
+        self.headings = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -16,6 +20,10 @@ class PageStructure(HTMLParser):
             self.ids.add(attrs["id"])
         if tag == "a":
             self.links.append(attrs.get("href"))
+        if tag == "meta" and attrs.get("name"):
+            self.meta[attrs['name']] = attrs.get('content')
+        if tag == "h1":
+            self.headings += 1
 
 
 class RenderTests(unittest.TestCase):
@@ -70,6 +78,32 @@ class RenderTests(unittest.TestCase):
             with self.subTest(page=content.split("<title>")[1].split("</title>")[0]):
                 self.check_page(content)
                 self.assertIn("1 θέματα", content)
+
+    def test_description_attribute_and_structured_data_are_safe(self):
+        content = render._head('Title', "O'Reilly <AI> & news")
+        parsed = PageStructure()
+        parsed.feed(content)
+        self.assertEqual(parsed.meta['description'], "O'Reilly <AI> & news")
+        data = json.loads(re.search(r"application/ld\+json'>(.*?)</script>", content).group(1))
+        self.assertEqual(data['name'], 'Argus')
+
+    def test_reader_controls_leave_the_story_in_static_html(self):
+        content = render.render_issue_html(self.issue, 1)
+        parsed = PageStructure()
+        parsed.feed(content)
+        self.assertEqual(parsed.headings, 1)
+        self.assertIn('story-search', parsed.ids)
+        self.assertIn('story-topic', parsed.ids)
+        self.assertIn('Ελληνική περίληψη', content)
+        self.assertIn('/about.html', parsed.links)
+
+    def test_sitemap_uses_publication_date_and_daily_title_is_historical(self):
+        self.issue['published_at'] = '2026-09-07T06:00:00Z'
+        sitemap = render.render_sitemap([self.issue], [])
+        self.assertIn('<lastmod>2026-09-07</lastmod>', sitemap)
+        self.assertNotIn('<lastmod>2026-09-06</lastmod>', sitemap)
+        self.assertEqual(render._lastmod('invalid-date'), '')
+        self.assertNotIn('Σημερινή', render.daily_title(self.daily))
 
 
 if __name__ == "__main__":

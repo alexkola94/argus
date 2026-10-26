@@ -7,6 +7,7 @@ Usage:
 """
 import html as _html
 import json
+import math
 import shutil
 import sys
 from datetime import datetime
@@ -74,9 +75,9 @@ def item_block(it, index=None):
         meta += f"<span class='dot'>·</span><span>βίντεο</span>"
     anchor = f" id='story-{index}'" if index is not None else ""
     return (
-        f"<article class='item'{anchor}><div class='meta'>{meta}</div>"
+        f"<article class='item' data-topics='{esc(json.dumps(it.get('topics') or [], ensure_ascii=False))}'{anchor}><div class='meta'>{meta}</div>"
         f"<h2><a href='{esc(link)}'>{esc(title)}</a></h2>"
-        f"<p class='summary'>{esc(it.get('greek_summary') or '')}</p></article>"
+        f"<p class='summary'>{esc(it.get('greek_summary') or '')}</p><a class='source-link' href='{esc(link)}'>Διαβάστε την πηγή <span aria-hidden='true'>↗</span></a></article>"
     )
 
 
@@ -87,13 +88,18 @@ def story_list(items):
         title = item.get("greek_title") or item.get("title") or ""
         links.append(f"<li><a href='#story-{index}'><span>{index:02}</span>{esc(title)}</a></li>")
         articles.append(item_block(item, index))
+    topics = sorted({str(topic) for item in items for topic in item.get("topics", [])})
+    options = "".join(f"<option value='{esc(topic)}'>{esc(topic)}</option>" for topic in topics)
+    controls = ("<form class='reader-tools' role='search' hidden><label>Αναζήτηση στο τεύχος<input type='search' id='story-search' placeholder='Τίτλος, πηγή ή λέξη…'></label>"
+                f"<label>Θέμα<select id='story-topic'><option value=''>Όλα τα θέματα</option>{options}</select></label>"
+                "<button type='reset'>Καθαρισμός</button><p id='story-count' role='status' aria-live='polite'></p></form>")
     index_html = f"<ol>{''.join(links)}</ol>"
     return (
         "<div class='wrap wide reading-layout' id='stories'>"
         f"<details class='mobile-index'><summary>Στο δελτίο · {len(items)} θέματα</summary>{index_html}</details>"
         f"<aside class='desk-index' aria-label='Περιεχόμενα έκδοσης'><h2>Στο δελτίο</h2>"
         f"<p>{len(items)} θέματα</p>{index_html}</aside>"
-        f"<div class='story-list'>{''.join(articles)}</div></div>"
+        f"<div class='story-content'>{controls}<div class='story-list'>{''.join(articles)}</div><p id='no-stories' hidden>Δεν βρέθηκαν θέματα. Δοκιμάστε άλλη λέξη ή κατηγορία.</p></div></div>"
     )
 
 
@@ -117,9 +123,9 @@ def _head(title, description="", path="/"):
         "<!DOCTYPE html><html lang='el'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"<title>{esc(title)}</title>"
-        f"<meta name='description' content='{desc}'>"
+        f"<meta name='description' content='{esc(desc)}'>"
         "<meta name='robots' content='index,follow'>"
-        f"<link rel='canonical' href='{canonical}'>"
+        f"<link rel='canonical' href='{esc(canonical)}'>"
         "<meta name='theme-color' content='#eef2ee'>"
         "<link rel='icon' href='/favicon.ico' sizes='any'>"
         "<link rel='icon' type='image/png' sizes='16x16' href='/favicon-16.png'>"
@@ -133,15 +139,15 @@ def _head(title, description="", path="/"):
         f"<meta property='og:type' content='website'>"
         f"<meta property='og:locale' content='el_GR'>"
         f"<meta property='og:title' content='{esc(title)}'>"
-        f"<meta property='og:description' content='{desc}'>"
+        f"<meta property='og:description' content='{esc(desc)}'>"
         f"<meta property='og:url' content='{canonical}'>"
         f"<meta name='twitter:card' content='summary'>"
         f"<meta name='twitter:title' content='{esc(title)}'>"
-        f"<meta name='twitter:description' content='{desc}'>"
+        f"<meta name='twitter:description' content='{esc(desc)}'>"
         f"<script type='application/ld+json'>{ld}</script>"
         "<link rel='stylesheet' href='/foundation.css'>"
         "<link rel='stylesheet' href='/style.css'>"
-        "</head><body>"
+        "<script src='/reader.js' defer></script></head><body>"
         "<a class='foundation-skip-link' href='#content'>Μετάβαση στο περιεχόμενο</a>"
     )
 
@@ -162,16 +168,25 @@ def _footer():
     return (
         "<footer><div class='wrap'><div class='foot'>"
         "<span class='brand'>ARGUS</span><span>Ειδήσεις τεχνητής νοημοσύνης στα ελληνικά</span>"
-        "<nav><a href='https://toolbout.com' target='_blank' rel='noopener'>Σύγκριση εργαλείων</a><a href='/feed.xml'>RSS</a><a href='/feed.json'>JSON</a></nav>"
+        "<nav><a href='/about.html'>Πώς λειτουργεί</a><a href='https://toolbout.com' target='_blank' rel='noopener'>Σύγκριση εργαλείων</a><a href='/feed.xml'>RSS</a><a href='/feed.json'>JSON</a></nav>"
         "</div></div></footer>"
     )
+
+
+def issue_facts(issue):
+    items = issue.get("items", [])
+    sources = len({item.get("source") for item in items if item.get("source")})
+    words = len((issue.get("editorial", "") + " " + " ".join(item.get("greek_summary", "") for item in items)).split())
+    minutes = max(1, math.ceil(words / 200))
+    return f"<p class='issue-facts'>{len(items)} θέματα <span>·</span> {sources} πηγές <span>·</span> ~{minutes} λεπτά ανάγνωσης</p>"
 
 
 def _hero(latest):
     return (
         "<div class='hero'>"
         f"<time>{esc(_fmt_date(latest.get('date_from')))} → {esc(_fmt_date(latest.get('date_to')))}</time>"
-        f"<h1>{esc(week_title(latest))}</h1>"
+        f"<h1>Η εβδομάδα στην τεχνητή νοημοσύνη</h1><p class='issue-edition'>{esc(week_title(latest))}</p>"
+        + issue_facts(latest) +
         f"<a class='jump-stories' href='#stories'>Στα {len(latest.get('items', []))} θέματα <span aria-hidden='true'>↓</span></a>"
         "</div>"
     )
@@ -188,14 +203,15 @@ def _editorial(latest):
 
 
 def daily_title(daily):
-    return f"Σημερινή σύνοψη #{daily['number']} — {_fmt_date(daily.get('day'))}"
+    return f"Ημερήσια σύνοψη #{daily['number']} — {_fmt_date(daily.get('day'))}"
 
 
 def daily_hero(daily):
     return (
         "<div class='hero'>"
-        f"<time>{esc(_fmt_date(daily.get('day')))} · σημερινή ενημέρωση</time>"
-        f"<h1>{esc(daily_title(daily))}</h1>"
+        f"<time>{esc(_fmt_date(daily.get('day')))} · ημερήσιο δελτίο</time>"
+        f"<h1>Το ημερήσιο δελτίο AI</h1><p class='issue-edition'>{esc(daily_title(daily))}</p>"
+        + issue_facts(daily) +
         f"<a class='jump-stories' href='#stories'>Στα {len(daily.get('items', []))} θέματα <span aria-hidden='true'>↓</span></a>"
         "</div>"
     )
@@ -335,20 +351,20 @@ def _lastmod(iso):
     try:
         return datetime.fromisoformat(s.replace("Z", "+00:00")).strftime("%Y-%m-%d")
     except Exception:
-        return s[:10] if len(s) >= 10 else ""
+        return ""
 
 
 def render_sitemap(issues, dailies):
     """Google sitemap over every public HTML page (home, archive, daily index,
     issue pages, daily pages) with lastmod from the underlying data."""
-    home_mod = _lastmod(dailies[0].get("day")) if dailies else _lastmod((issues[-1].get("date_to") or issues[-1].get("published_at")) if issues else None)
-    urls = [("/", home_mod, "daily", "1.0")]
+    home_mod = _lastmod(dailies[0].get("day")) if dailies else _lastmod((issues[-1].get("modified_at") or issues[-1].get("published_at")) if issues else None)
+    urls = [("/", home_mod, "daily", "1.0"), ("/about.html", "", "monthly", "0.3")]
     if issues:
-        urls.append(("/archive.html", _lastmod(issues[-1].get("date_to") or issues[-1].get("published_at")), "weekly", "0.7"))
+        urls.append(("/archive.html", _lastmod(issues[-1].get("modified_at") or issues[-1].get("published_at")), "weekly", "0.7"))
     if dailies:
         urls.append(("/daily.html", _lastmod(dailies[0].get("day")), "daily", "0.8"))
     for issue in issues:
-        urls.append((f"/issues/{issue['week']}.html", _lastmod(issue.get("date_to") or issue.get("published_at")), "weekly", "0.6"))
+        urls.append((f"/issues/{issue['week']}.html", _lastmod(issue.get("modified_at") or issue.get("published_at")), "weekly", "0.6"))
     for d in dailies:
         urls.append((f"/daily/{d['day']}.html", _lastmod(d.get("day")), "daily", "0.6"))
     rows = []
@@ -461,6 +477,16 @@ def render_jsonfeed(latest):
     }, ensure_ascii=False, indent=2)
 
 
+
+def render_about():
+    return (_head("Πώς λειτουργεί το Argus", "Πηγές, σύνοψη με τεχνητή νοημοσύνη και διαφάνεια στο Argus.", "/about.html") + _nav(has_dailies=False)
+        + "<main id='content' tabindex='-1'><div class='wrap about-copy'><h1>Πώς λειτουργεί το Argus</h1>"
+        + "<p>Το Argus συγκεντρώνει ειδήσεις για την τεχνητή νοημοσύνη και τις παρουσιάζει στα ελληνικά. Κάθε θέμα παραπέμπει στην αρχική πηγή του.</p>"
+        + "<h2>Συνόψεις με AI</h2><p>Οι ελληνικοί τίτλοι, οι συνόψεις και το σημείωμα της έκδοσης παράγονται με τεχνητή νοημοσύνη. Μπορεί να περιέχουν λάθη ή να παραλείπουν σημαντικό πλαίσιο. Για λεπτομέρειες και επαλήθευση, διαβάστε την αρχική πηγή.</p>"
+        + "<h2>Ημερομηνίες και πηγές</h2><p>Η ημερομηνία κάθε θέματος αφορά την αρχική δημοσίευση. Το τεύχος δηλώνει την περίοδο που καλύπτει. Οι παλαιότερες εκδόσεις διατηρούνται στο αρχείο.</p>"
+        + "<h2>Επιλέξτε πώς θα διαβάσετε</h2><p>Αναζητήστε λέξεις ή φιλτράρετε θέματα μέσα στο τεύχος. Χωρίς JavaScript, όλα τα θέματα παραμένουν αναγνώσιμα. Μπορείτε επίσης να ακολουθήσετε το <a href='/feed.xml'>RSS</a>.</p>"
+        + "<a href='/archive.html'>Περιηγηθείτε στο αρχείο →</a></div></main>" + _footer() + "</body></html>")
+
 def main():
     issues, dailies = [], []
 
@@ -506,7 +532,8 @@ def main():
         (SITE / "feed.xml").write_text(render_rss(latest), encoding="utf-8")
         (SITE / "feed.json").write_text(render_jsonfeed(latest), encoding="utf-8")
     (SITE / "style.css").write_text(STYLE, encoding="utf-8")
-    (SITE / "site.js").unlink(missing_ok=True)
+    shutil.copyfile(_REPO / "assets" / "reader.js", SITE / "reader.js")
+    (SITE / "about.html").write_text(render_about(), encoding="utf-8")
 
     # Google: sitemap + robots (crawlers find them at /sitemap.xml + /robots.txt)
     # and a friendly 404 (nginx serves it on missing pages with a real 404 code).
