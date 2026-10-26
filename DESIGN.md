@@ -14,6 +14,12 @@ colors:
   primary-hover: "oklch(0.42 0.132 29)"
   focus: "oklch(0.48 0.13 29)"
 typography:
+  masthead:
+    fontFamily: "Fira Sans Condensed, Segoe UI, sans-serif"
+    fontSize: "5rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-.035em"
   display-hero:
     fontFamily: "Fira Sans Condensed, Segoe UI, sans-serif"
     fontSize: "3.5rem"
@@ -59,7 +65,6 @@ components:
   masthead:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
-    height: "76px"
   nav-link:
     textColor: "{colors.text-muted}"
   source-label:
@@ -69,7 +74,7 @@ components:
     textColor: "{colors.text}"
     typography: "{typography.headline}"
   story-summary:
-    textColor: "{colors.text-muted}"
+    textColor: "{colors.text}"
     typography: "{typography.body}"
   footer:
     backgroundColor: "{colors.bg-sunken}"
@@ -83,11 +88,13 @@ components:
 **Creative North Star: "The Greek Newswire" («Πρακτορείο ειδήσεων»)**
 
 ARGUS reads like a well-set wire service printed on cool, green-tinted paper:
-  deep ink, hairline rules, a condensed headline face and one red signal mark
+deep ink, hairline rules, a condensed headline face and one red signal mark
 that points at sources, numbers and the way into the stories. It is a reading
 surface first — long Greek summaries at a comfortable measure — and the frame
 never competes with the news it carries. The weekly and daily editions share
-the same system.
+the same system. This records the 2026-10-24 local candidate, not live-release
+or live-search-performance proof. The final source is `assets/newswire.css`,
+`assets/reader.js` and `pipeline/render.py`.
 
 There is almost no motion: story-headline links fade their color over 150ms
 and in-page jumps scroll smoothly, and both collapse under
@@ -99,6 +106,7 @@ and in-page jumps scroll smoothly, and both collapse under
 - Stories are ruled entries in one column, not cards.
 - A numbered story index beside the column on desktop, a folded list on mobile.
 - Greek throughout, with self-hosted Greek font subsets.
+- Larger newspaper masthead, clear issue facts and progressively enhanced issue filters.
 
 ## Colors
 
@@ -106,8 +114,7 @@ One neutral green-gray ramp (hue 159) and one red signal (hue 29), all defined
 in OKLCH in `assets/newswire.css`.
 
 ### Primary
-- **Signal Red** (`oklch(0.51 0.155 29)`): the center of the watch-grid mark,
-  the wordmark underline, story source
+- **Signal Red** (`oklch(0.51 0.155 29)`): the center of the watch-grid mark and wordmark underline, story source
   labels, story-index numbers, section labels, the "to the stories" jump link,
   the mobile index toggle, and link hover. **Signal Red Deep**
   (`oklch(0.42 0.132 29)`) is plain-link hover; **Focus Red**
@@ -116,7 +123,7 @@ in OKLCH in `assets/newswire.css`.
 ### Neutral
 - **Paper** (`oklch(0.955 0.008 159)`): the page.
 - **Paper Sunken** (`oklch(0.91 0.015 159)`): the footer band.
-- **Sheet** (`oklch(0.987 0.004 159)`): the sticky masthead.
+- **Sheet** (`oklch(0.987 0.004 159)`): the masthead and reader controls.
 - **Hairline** (`oklch(0.82 0.018 159)`) and **Rule** (`oklch(0.66 0.03 159)`):
   story separators, and the stronger rules that open a section.
 - **Ink** (`oklch(0.22 0.025 159)`), **Muted Ink** (`oklch(0.42 0.027 159)`),
@@ -142,8 +149,10 @@ generous, even reading texture.
 ### Hierarchy
 - **Display Hero** (600, 3.5rem, line-height 1.03, balanced): the issue
   headline; 2.5rem at ≤640px.
-- **Headline** (600, 2rem, 1.12, max 34ch): each story, 1.7rem at ≤640px; the
-  wordmark uses 2rem at line-height 1.
+- **Masthead** (600, 5rem, line-height 1, tracking -.035em): wordmark;
+  3.5rem at ≤800px.
+- **Headline** (600, 2rem, 1.12): each story, 1.7rem at ≤640px; the
+  refined story headline measure is 31ch.
 - **Title** (600, 1.406rem, 1.2): the story-index heading and footer brand.
 - **Body** (400, 1.125rem, 1.55; summaries and editorial at 1.62): reading text,
   max 72ch.
@@ -153,15 +162,18 @@ generous, even reading texture.
   tabular.
 
 ### Named Rules
-**The Measure Rule.** Body copy never runs wider than 72ch and headlines never
-wider than 34ch; comfort beats filling the screen.
+**The Measure Rule.** Body copy never runs wider than 72ch; the refined issue
+headline uses 19ch (22ch on smaller screens), and story headlines 31ch.
+Comfort beats filling the screen.
 
 ## Layout
 
 A centered column up to 1200px with 32px side padding (16px at ≤640px). The
-76px masthead is sticky, on the Sheet color with a hairline below. The issue
-header (date, headline, jump link) and the editorial note sit in a 920px band;
-the editorial is a 170px label column beside its text.
+masthead is in normal flow, on Sheet with a 2px Ink rule below. Its inner
+row has a 128px minimum height (100px at ≤800px). The issue header pairs a
+large headline with a 260px column of date, edition, source/story counts,
+estimated reading time and jump link; at ≤800px it becomes one column.
+The editorial retains its 170px label column beside the text.
 
 The reading layout pairs a 220px sticky story index with a 760px story column
 (gap scales from 40px to 100px). At ≤800px the index folds into a `<details>`
@@ -172,8 +184,8 @@ sideways, and the editorial becomes one column.
 
 Flat, like paper. There are no shadows, glows or gradients anywhere: rules
 (1px Hairline between stories, Rule where a section begins) and whitespace do
-all the separating. The only layer is the sticky masthead, which is set apart
-by its Sheet color and bottom hairline.
+all the separating. The masthead is set apart by Sheet and an Ink rule; the
+story index remains sticky with a 24px offset.
 
 ### Named Rules
 **The Paper Rule.** If something needs separating, draw a rule or add space —
@@ -181,13 +193,13 @@ never a card, shadow or tinted box.
 
 ## Shapes
 
-Square corners throughout. The only rounding is 2px on the 36px ARGUS watch-grid
-mark in the masthead.
+Square editorial forms with 2px rounding on the watch-grid mark and reader controls.
+The masthead watch grid is 52px, becoming 36px at ≤600px.
 
 ## Components
 
 ### Navigation
-- **Masthead:** nine-point watch grid + ink ARGUS wordmark with a Signal Red underline on the left,
+- **Masthead:** watch-grid mark + Ink wordmark with a Signal Red underline on the left,
   nav links on the right; links are Muted Ink Label type and turn red on hover
   and focus.
 - **Jump link:** "Στα N θέματα ↓" under the issue headline, Signal Red, bold;
@@ -203,8 +215,17 @@ mark in the masthead.
 - A ruled entry: a meta line (source in bold red, topic in Muted Ink, dates in
   Faint Ink, dot separators in Rule color), the headline as a link with a 1px
   underline in Rule color — on hover the text and underline turn Signal Red
-  Deep — then the summary in Muted Ink.
+  Deep — then the summary in Ink.
 - The first story opens with a Rule line; the rest are separated by hairlines.
+
+### Reader Tools
+- Search and topic selection filter only the current issue; indexes follow the
+  filtered stories. Controls are 44px minimum height, with visible focus.
+- Count, explicit empty result and reset expose the actual filter state. Search
+  spans a full row on phones. Tools remain hidden until JavaScript initializes;
+  all stories remain readable in static HTML without it.
+- Original-source links are 44px targets. The process page explains AI-generated
+  summaries. Preserve article copy, source URLs and publication dates.
 
 ### Editorial Note
 - A red Label heading in the left column and a 1.62 line-height paragraph

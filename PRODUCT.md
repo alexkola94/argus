@@ -1,10 +1,11 @@
 # ARGUS — Product Context
 
 ## What it is
-ARGUS is a weekly AI news engine that automatically collects AI news, summarizes
-and translates it into Greek, and publishes a weekly issue as a static site with
-RSS + JSON feeds. It runs itself via systemd (Sunday 06:00 Athens) and notifies
-the owner on Discord.
+ARGUS is a Greek-language AI news digest with weekly and daily editions and a
+static public site with RSS + JSON feeds. Collection, AI summarization/translation
+and publication are separate pipeline stages. The weekly systemd timer is
+deliberately disabled; runs are manual through North Star. Do not enable it,
+invoke models or publish as part of visual refinement or source sync.
 
 ## Who it's for
 Greek-speaking readers interested in AI who want a curated, readable weekly digest
@@ -13,7 +14,7 @@ in their own language — not raw English firehose, not English-only API docs.
 ## The job of the surface
 A "Read" surface: the reader opens the site to understand what happened in AI this
 week. The site must be immediately and comfortably readable (long-form Greek
-summaries), scan-friendly (clear hierarchy, per-item cards, sources/topics), and
+summaries), scan-friendly (clear hierarchy, ruled story entries, sources/topics), and
 quick to consume on desktop and mobile. First viewport should signal what the
 issue is and invite reading.
 
@@ -35,6 +36,20 @@ issue is and invite reading.
 - Must respect `prefers-reduced-motion`.
 - Content (titles, summaries, editorial) is LLM-generated Greek — do not invent
   facts, do not replace copy meaning.
+- The process page discloses AI-generated summaries and links to original sources.
+- Search/topic tools filter the current issue with count, empty state and reset;
+  every story remains in static HTML without JavaScript.
+- Issue headers state edition/date, source/story counts and estimated reading time.
+- Escape description attributes; derive sitemap dates from valid publication data
+  and omit unknown/invalid dates. Historical daily titles must not say “today.”
+- Preserve canonical URLs, feeds, public archive, Google verification and content.
+- Search Console access currently covers BrewRadar/Toolbout, not Argus. Grant its
+  property before sitemap submission, URL inspection, indexing/CWV review and
+  complete 28-day comparisons. No ranking or rich-result outcome is promised.
+- The 2026-10-24 local candidate is not live-release proof. Canonical versioned
+  source is harness `projects/argus`; `/home/deploy/apps/greek-ai-news` is a distinct
+  runtime checkout. Compare current source/output and preserve runtime state
+  before release. See repository `docs/product-refinement-2026-10-24.md`.
 
 ## What it is NOT
 - Not a marketing landing page (Persuade). 

@@ -180,3 +180,49 @@ footer nav { flex-wrap: wrap; gap: var(--space-sm); }
   html { scroll-behavior: auto; }
   .item h2 a { transition: none; }
 }
+
+/* workspace-polish:argus:2026-10-24 */
+/* Keep the newswire's ruled reading layout; enlarge the navigation hit area. */
+nav a, .jump-stories {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+article[id], #stories, #main { scroll-margin-top: 9rem; }
+.item h2, .item p.summary { overflow-wrap: anywhere; }
+.mobile-index ol { overscroll-behavior: contain; }
+.logo { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 640px) {
+  header .identity { margin-bottom: var(--space-3xs); }
+  header nav { padding-bottom: 0; }
+}
+
+/* A stronger newspaper masthead; the existing Greek type and paper remain. */
+header { position: relative; height: auto; border-bottom: 2px solid var(--color-text); }
+header .wrap { min-height: 128px; align-items: center; }
+header .logo { font-size: 5rem; letter-spacing: -.035em; line-height: 1; }
+header .mark { width: 52px; height: 52px; }
+.hero { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px 40px; padding-bottom: 32px; }
+.hero h1 { grid-column: 1; grid-row: 1 / 4; max-width: 19ch; font-size: 3.5rem; margin: 0; }
+.hero time, .hero .issue-edition, .hero .issue-facts, .hero .jump-stories { grid-column: 2; margin: 0; align-self: start; }
+.hero time { grid-row: 1; }
+.issue-edition { font-weight: 600; }
+.issue-facts { color: var(--color-text-muted); font-size: .95rem; line-height: 1.65; }
+.issue-facts span { padding-inline: 4px; }
+.reader-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, .65fr) auto; gap: 12px; align-items: end; padding-block: 12px 20px; border-bottom: 1px solid var(--color-line-strong); }
+.reader-tools[hidden], article.item[hidden], li[hidden], #no-stories[hidden] { display: none; }
+.reader-tools label { display: grid; gap: 6px; color: var(--color-text-muted); font-size: .9rem; }
+.reader-tools input, .reader-tools select, .reader-tools button { min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--color-line-strong); background: var(--color-surface, #f8faf8); color: var(--color-text); font: inherit; font-size: 1rem; border-radius: 2px; }
+.reader-tools button { cursor: pointer; }
+#story-count { grid-column: 1 / -1; margin: 0; color: var(--color-text-muted); font-size: .9rem; }
+.source-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .95rem; color: var(--color-accent); text-underline-offset: 4px; }
+.story-list .item h2 { max-width: 31ch; }
+.story-list .item .summary { color: var(--color-text); }
+.story-list article[id]:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.desk-index { top: 24px; max-height: calc(100dvh - 48px); }
+.about-copy { max-width: 800px; }
+.about-copy p { max-width: 70ch; line-height: 1.7; }
+.about-copy h2 { margin-top: 36px; }
+@media (max-width: 800px) { .hero { display: block; } .hero h1 { max-width: 22ch; font-size: 2.5rem; margin-bottom: 20px; } .hero time, .hero .issue-edition, .hero .issue-facts { margin-bottom: 8px; } header .wrap { min-height: 100px; } header .logo { font-size: 3.5rem; } }
+@media (max-width: 600px) { .reader-tools { grid-template-columns: minmax(0, 1fr) auto; } .reader-tools label:first-child { grid-column: 1 / -1; } header .mark { width: 36px; height: 36px; } }
