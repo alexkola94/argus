@@ -6,6 +6,7 @@ Usage:
     python3 pipeline/render.py
 """
 import html as _html
+import hashlib
 import json
 import math
 import shutil
@@ -25,6 +26,9 @@ DAILY = DATA / "daily"
 SITE = _REPO / "site"
 
 STYLE = (_REPO / "assets" / "newswire.css").read_text(encoding="utf-8")
+
+STYLE_VERSION = hashlib.sha256(STYLE.encode()).hexdigest()[:12]
+READER_VERSION = hashlib.sha256((_REPO / "assets" / "reader.js").read_bytes()).hexdigest()[:12]
 
 # Canonical public base for sitemap.xml, robots.txt, canonical links and the
 # feeds. config.env on the VPS sets SITE_BASE_URL=https://ai.generalsvc.com.
@@ -146,8 +150,8 @@ def _head(title, description="", path="/"):
         f"<meta name='twitter:description' content='{esc(desc)}'>"
         f"<script type='application/ld+json'>{ld}</script>"
         "<link rel='stylesheet' href='/foundation.css'>"
-        "<link rel='stylesheet' href='/style.css'>"
-        "<script src='/reader.js' defer></script></head><body>"
+        f"<link rel='stylesheet' href='/style.css?v={STYLE_VERSION}'>"
+        f"<script src='/reader.js?v={READER_VERSION}' defer></script></head><body>"
         "<a class='foundation-skip-link' href='#content'>Μετάβαση στο περιεχόμενο</a>"
     )
 
