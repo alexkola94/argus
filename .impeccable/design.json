@@ -1,32 +1,210 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-24T12:35:40Z",
+  "generatedAt": "2026-10-23T23:42:52.806Z",
   "title": "Design System: ARGUS",
   "extensions": {
     "colorMeta": {
-      "primary": { "role": "primary", "displayName": "Signal Red", "canonical": "oklch(0.51 0.155 29)", "tonalRamp": ["oklch(15% 0.078 29)", "oklch(26% 0.116 29)", "oklch(37% 0.140 29)", "oklch(48% 0.155 29)", "oklch(60% 0.155 29)", "oklch(72% 0.140 29)", "oklch(84% 0.093 29)", "oklch(95% 0.047 29)"] },
-      "bg": { "role": "neutral", "displayName": "Paper", "canonical": "oklch(0.955 0.008 159)", "tonalRamp": ["oklch(15% 0.004 159)", "oklch(26% 0.006 159)", "oklch(37% 0.007 159)", "oklch(48% 0.008 159)", "oklch(60% 0.008 159)", "oklch(72% 0.007 159)", "oklch(84% 0.005 159)", "oklch(95% 0.002 159)"] },
-      "surface": { "role": "neutral", "displayName": "Sheet", "canonical": "oklch(0.987 0.004 159)", "tonalRamp": ["oklch(15% 0.002 159)", "oklch(26% 0.003 159)", "oklch(37% 0.004 159)", "oklch(48% 0.004 159)", "oklch(60% 0.004 159)", "oklch(72% 0.004 159)", "oklch(84% 0.003 159)", "oklch(95% 0.001 159)"] },
-      "text": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(0.22 0.025 159)", "tonalRamp": ["oklch(15% 0.013 159)", "oklch(26% 0.019 159)", "oklch(37% 0.023 159)", "oklch(48% 0.025 159)", "oklch(60% 0.025 159)", "oklch(72% 0.023 159)", "oklch(84% 0.015 159)", "oklch(95% 0.008 159)"] }
+      "primary": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "oklch(0.51 0.155 29)",
+        "tonalRamp": [
+          "oklch(15% 0.078 29)",
+          "oklch(26% 0.116 29)",
+          "oklch(37% 0.140 29)",
+          "oklch(48% 0.155 29)",
+          "oklch(60% 0.155 29)",
+          "oklch(72% 0.140 29)",
+          "oklch(84% 0.093 29)",
+          "oklch(95% 0.047 29)"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(0.955 0.008 159)",
+        "tonalRamp": [
+          "oklch(15% 0.004 159)",
+          "oklch(26% 0.006 159)",
+          "oklch(37% 0.007 159)",
+          "oklch(48% 0.008 159)",
+          "oklch(60% 0.008 159)",
+          "oklch(72% 0.007 159)",
+          "oklch(84% 0.005 159)",
+          "oklch(95% 0.002 159)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "oklch(0.987 0.004 159)",
+        "tonalRamp": [
+          "oklch(15% 0.002 159)",
+          "oklch(26% 0.003 159)",
+          "oklch(37% 0.004 159)",
+          "oklch(48% 0.004 159)",
+          "oklch(60% 0.004 159)",
+          "oklch(72% 0.004 159)",
+          "oklch(84% 0.003 159)",
+          "oklch(95% 0.001 159)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.22 0.025 159)",
+        "tonalRamp": [
+          "oklch(15% 0.013 159)",
+          "oklch(26% 0.019 159)",
+          "oklch(37% 0.023 159)",
+          "oklch(48% 0.025 159)",
+          "oklch(60% 0.025 159)",
+          "oklch(72% 0.023 159)",
+          "oklch(84% 0.015 159)",
+          "oklch(95% 0.008 159)"
+        ]
+      },
+      "bg-sunken": {
+        "role": "neutral",
+        "displayName": "Bg Sunken",
+        "tonalRamp": [
+          "oklch(0.150 0.0150 159.00)",
+          "oklch(0.264 0.0150 159.00)",
+          "oklch(0.379 0.0150 159.00)",
+          "oklch(0.493 0.0150 159.00)",
+          "oklch(0.607 0.0150 159.00)",
+          "oklch(0.721 0.0150 159.00)",
+          "oklch(0.836 0.0150 159.00)",
+          "oklch(0.950 0.0150 159.00)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(0.150 0.0180 159.00)",
+          "oklch(0.264 0.0180 159.00)",
+          "oklch(0.379 0.0180 159.00)",
+          "oklch(0.493 0.0180 159.00)",
+          "oklch(0.607 0.0180 159.00)",
+          "oklch(0.721 0.0180 159.00)",
+          "oklch(0.836 0.0180 159.00)",
+          "oklch(0.950 0.0180 159.00)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "tonalRamp": [
+          "oklch(0.150 0.0300 159.00)",
+          "oklch(0.264 0.0300 159.00)",
+          "oklch(0.379 0.0300 159.00)",
+          "oklch(0.493 0.0300 159.00)",
+          "oklch(0.607 0.0300 159.00)",
+          "oklch(0.721 0.0300 159.00)",
+          "oklch(0.836 0.0300 159.00)",
+          "oklch(0.950 0.0300 159.00)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Text Muted",
+        "tonalRamp": [
+          "oklch(0.150 0.0270 159.00)",
+          "oklch(0.264 0.0270 159.00)",
+          "oklch(0.379 0.0270 159.00)",
+          "oklch(0.493 0.0270 159.00)",
+          "oklch(0.607 0.0270 159.00)",
+          "oklch(0.721 0.0270 159.00)",
+          "oklch(0.836 0.0270 159.00)",
+          "oklch(0.950 0.0270 159.00)"
+        ]
+      },
+      "text-faint": {
+        "role": "neutral",
+        "displayName": "Text Faint",
+        "tonalRamp": [
+          "oklch(0.150 0.0250 159.00)",
+          "oklch(0.264 0.0250 159.00)",
+          "oklch(0.379 0.0250 159.00)",
+          "oklch(0.493 0.0250 159.00)",
+          "oklch(0.607 0.0250 159.00)",
+          "oklch(0.721 0.0250 159.00)",
+          "oklch(0.836 0.0250 159.00)",
+          "oklch(0.950 0.0250 159.00)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Primary Hover",
+        "tonalRamp": [
+          "oklch(0.150 0.1320 29.00)",
+          "oklch(0.264 0.1320 29.00)",
+          "oklch(0.379 0.1320 29.00)",
+          "oklch(0.493 0.1320 29.00)",
+          "oklch(0.607 0.1320 29.00)",
+          "oklch(0.721 0.1320 29.00)",
+          "oklch(0.836 0.1320 29.00)",
+          "oklch(0.950 0.1320 29.00)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(0.150 0.1300 29.00)",
+          "oklch(0.264 0.1300 29.00)",
+          "oklch(0.379 0.1300 29.00)",
+          "oklch(0.493 0.1300 29.00)",
+          "oklch(0.607 0.1300 29.00)",
+          "oklch(0.721 0.1300 29.00)",
+          "oklch(0.836 0.1300 29.00)",
+          "oklch(0.950 0.1300 29.00)"
+        ]
+      }
     },
     "shadows": [],
     "motion": [
-      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The only easing; used for the story-headline link color fade." },
-      { "name": "duration-fast", "value": "0.15s", "purpose": "Story-headline link color fade. In-page jumps use native smooth scrolling; both collapse under prefers-reduced-motion." }
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing; used for the story-headline link color fade."
+      },
+      {
+        "name": "duration-fast",
+        "value": "0.15s",
+        "purpose": "Story-headline link color fade. In-page jumps use native smooth scrolling; both collapse under prefers-reduced-motion."
+      }
     ],
     "breakpoints": [
-      { "name": "index-folds", "value": "800px" },
-      { "name": "masthead-stacks", "value": "640px" }
-    ]
+      {
+        "name": "index-folds",
+        "value": "800px"
+      },
+      {
+        "name": "phone-type-and-navigation",
+        "value": "640px"
+      },
+      {
+        "name": "reader-search-full-row",
+        "value": "600px"
+      }
+    ],
+    "typographyMeta": {
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "5rem wordmark, 3.5rem at 800px and below."
+      }
+    }
   },
   "components": [
     {
       "name": "Masthead",
       "kind": "nav",
       "refersTo": "masthead",
-      "description": "Sticky sheet with the eye mark, the ARGUS wordmark (red U) and muted nav links that turn red on hover.",
-      "html": "<header class='ds-mast'><span class='ds-logo'>ARG<i>U</i>S</span><nav><a href='#'>Πρωτοσέλιδο</a><a href='#'>Καθημερινά</a><a href='#'>Αρχείο</a><a href='#'>RSS</a></nav></header>",
-      "css": ".ds-mast { display: flex; justify-content: space-between; align-items: center; gap: 32px; min-height: 76px; padding: 0 32px; background: var(--color-surface, oklch(0.987 0.004 159)); border-bottom: 1px solid var(--color-line, oklch(0.82 0.018 159)); } .ds-logo { color: var(--color-text, oklch(0.22 0.025 159)); font: 600 2rem/1 var(--font-display, 'Fira Sans Condensed', sans-serif); } .ds-logo i { color: var(--color-accent, oklch(0.51 0.155 29)); font-style: normal; } .ds-mast nav { display: flex; gap: 24px; } .ds-mast nav a { color: var(--color-text-muted, oklch(0.42 0.027 159)); font: 600 0.9rem var(--font-body, 'Source Sans 3', sans-serif); text-decoration: none; } .ds-mast nav a:hover { color: var(--color-accent, oklch(0.51 0.155 29)); }"
+      "description": "Sticky sheet with the watch-grid mark, the ARGUS wordmark (red U) and muted nav links that turn red on hover.",
+      "html": "<header class='ds-mast'><span class='ds-logo'>ARGUS</span><nav><a href='#'>Πρωτοσέλιδο</a><a href='#'>Καθημερινά</a><a href='#'>Αρχείο</a><a href='#'>RSS</a></nav></header>",
+      "css": ".ds-mast { display: flex; justify-content: space-between; align-items: center; gap: 32px; min-height: 128px; padding: 0 32px; background: var(--color-surface, oklch(0.987 0.004 159)); border-bottom: 2px solid var(--color-text, oklch(0.22 0.025 159)); } .ds-logo { color: var(--color-text, oklch(0.22 0.025 159)); font: 600 5rem/1 var(--font-display, 'Fira Sans Condensed', sans-serif); } .ds-mast nav { display: flex; gap: 24px; } .ds-mast nav a { color: var(--color-text-muted, oklch(0.42 0.027 159)); font: 600 0.9rem var(--font-body, 'Source Sans 3', sans-serif); text-decoration: none; } .ds-mast nav a:hover { color: var(--color-accent, oklch(0.51 0.155 29)); } .ds-logo { letter-spacing:-.035em; } @media(max-width:800px){.ds-mast{min-height:100px}.ds-logo{font-size:3.5rem}} .ds-logo { padding-bottom:3px; border-bottom:3px solid var(--color-accent,oklch(.51 .155 29)); }"
     },
     {
       "name": "Story Item",
@@ -34,7 +212,7 @@
       "refersTo": "story-headline",
       "description": "The signature ruled entry: red source label, muted topic, faint meta, condensed headline link, muted summary at 72ch.",
       "html": "<article class='ds-item'><div class='ds-meta'><span class='ds-src'>Πηγή</span><span class='ds-dot'>·</span><span class='ds-tech'>Μοντέλα</span><span class='ds-dot'>·</span><time>24 Σεπ</time></div><h2><a href='#'>Τίτλος θέματος σε δύο γραμμές για τον αναγνώστη</a></h2><p>Σύντομη περίληψη του θέματος στα ελληνικά, σε άνετο μήκος γραμμής για διάβασμα.</p></article>",
-      "css": ".ds-item { padding: 32px 0 48px; border-top: 1px solid var(--color-line, oklch(0.82 0.018 159)); font-family: var(--font-body, 'Source Sans 3', sans-serif); } .ds-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; color: var(--color-text-faint, oklch(0.51 0.025 159)); font-size: 0.9rem; } .ds-src { color: var(--color-accent, oklch(0.51 0.155 29)); font-weight: 700; } .ds-tech { color: var(--color-text-muted, oklch(0.42 0.027 159)); font-weight: 600; } .ds-dot { color: var(--color-line-strong, oklch(0.66 0.03 159)); } .ds-item h2 { max-width: 34ch; margin: 0 0 16px; font: 600 2rem/1.12 var(--font-display, 'Fira Sans Condensed', sans-serif); } .ds-item h2 a { color: var(--color-text, oklch(0.22 0.025 159)); text-decoration-color: var(--color-line-strong, oklch(0.66 0.03 159)); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.15s cubic-bezier(0.16, 1, 0.3, 1); } .ds-item h2 a:hover { color: var(--color-accent-hover, oklch(0.42 0.132 29)); text-decoration-color: currentColor; } .ds-item p { max-width: 72ch; margin: 0; color: var(--color-text-muted, oklch(0.42 0.027 159)); font-size: 1.125rem; line-height: 1.62; }"
+      "css": ".ds-item { padding: 32px 0 48px; border-top: 1px solid var(--color-line, oklch(0.82 0.018 159)); font-family: var(--font-body, 'Source Sans 3', sans-serif); } .ds-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; color: var(--color-text-faint, oklch(0.51 0.025 159)); font-size: 0.9rem; } .ds-src { color: var(--color-accent, oklch(0.51 0.155 29)); font-weight: 700; } .ds-tech { color: var(--color-text-muted, oklch(0.42 0.027 159)); font-weight: 600; } .ds-dot { color: var(--color-line-strong, oklch(0.66 0.03 159)); } .ds-item h2 { max-width: 31ch; margin: 0 0 16px; font: 600 2rem/1.12 var(--font-display, 'Fira Sans Condensed', sans-serif); } .ds-item h2 a { color: var(--color-text, oklch(0.22 0.025 159)); text-decoration-color: var(--color-line-strong, oklch(0.66 0.03 159)); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.15s cubic-bezier(0.16, 1, 0.3, 1); } .ds-item h2 a:hover { color: var(--color-accent-hover, oklch(0.42 0.132 29)); text-decoration-color: currentColor; } .ds-item p { max-width: 72ch; margin: 0; color: var(--color-text, oklch(0.22 0.025 159)); font-size: 1.125rem; line-height: 1.62; }"
     },
     {
       "name": "Story Index",
@@ -59,22 +237,51 @@
       "description": "Red label column beside a relaxed paragraph; sits under the issue header.",
       "html": "<section class='ds-ed'><h2>Η εικόνα της εβδομάδας</h2><p>Ένα σύντομο εισαγωγικό σημείωμα που δένει τα θέματα της εβδομάδας.</p></section>",
       "css": ".ds-ed { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 48px; padding: 32px 0; font-family: var(--font-body, 'Source Sans 3', sans-serif); } .ds-ed h2 { margin: 0; color: var(--color-accent, oklch(0.51 0.155 29)); font-size: 0.9rem; font-weight: 700; } .ds-ed p { max-width: 72ch; margin: 0; color: var(--color-text, oklch(0.22 0.025 159)); font-size: 1.125rem; line-height: 1.62; }"
+    },
+    {
+      "name": "Issue Search",
+      "kind": "input",
+      "refersTo": "nav-link",
+      "description": "Progressive current-issue search; all articles remain in static HTML.",
+      "html": "<label class=\"ds-reader-label\">Αναζήτηση στο τεύχος<input class=\"ds-reader-input\" type=\"search\" placeholder=\"Τίτλος, πηγή ή λέξη…\"></label>",
+      "css": ".ds-reader-label{display:grid;gap:6px;color:var(--color-text-muted,oklch(.42 .027 159));font:.9rem var(--font-body,'Source Sans 3','Segoe UI',sans-serif)}.ds-reader-input{min-height:44px;padding:8px 10px;border:1px solid var(--color-line-strong,oklch(.66 .03 159));border-radius:2px;background:var(--color-surface,oklch(.987 .004 159));color:var(--color-text,oklch(.22 .025 159));font:1rem var(--font-body,'Source Sans 3','Segoe UI',sans-serif)}.ds-reader-input:focus-visible{outline:2px solid var(--color-focus,oklch(.48 .13 29));outline-offset:3px}"
+    },
+    {
+      "name": "Reader Reset",
+      "kind": "button",
+      "refersTo": "nav-link",
+      "description": "Resets search and topic controls together.",
+      "html": "<button class=\"ds-reader-reset\">Καθαρισμός</button>",
+      "css": ".ds-reader-reset{min-height:44px;padding:8px 10px;border:1px solid var(--color-line-strong,oklch(.66 .03 159));border-radius:2px;background:var(--color-surface,oklch(.987 .004 159));color:var(--color-text,oklch(.22 .025 159));font:1rem var(--font-body,'Source Sans 3','Segoe UI',sans-serif);cursor:pointer}.ds-reader-reset:focus-visible{outline:2px solid var(--color-focus,oklch(.48 .13 29));outline-offset:3px}"
     }
   ],
   "narrative": {
     "northStar": "The Greek Newswire",
-    "overview": "ARGUS reads like a well-set wire service printed on cool, green-tinted paper: deep ink, hairline rules, a condensed headline face and one red signal mark that points at sources, numbers and the way into the stories. It is a reading surface first — long Greek summaries at a comfortable measure — and the frame never competes with the news it carries. The weekly and daily editions share the same system. There is almost no motion: story-headline links fade their color over 150ms and in-page jumps scroll smoothly, and both collapse under prefers-reduced-motion. No animation runs on its own.",
+    "overview": "There is almost no motion: story-headline links fade their color over 150ms\nand in-page jumps scroll smoothly, and both collapse under\n`prefers-reduced-motion`. No animation runs on its own.",
     "keyCharacteristics": [
       "Cool paper, deep ink, one red signal; no dashboard or terminal styling.",
       "Condensed display headlines over a relaxed, 18px body.",
       "Stories are ruled entries in one column, not cards.",
       "A numbered story index beside the column on desktop, a folded list on mobile.",
-      "Greek throughout, with self-hosted Greek font subsets."
+      "Greek throughout, with self-hosted Greek font subsets.",
+      "Larger newspaper masthead, clear issue facts and progressively enhanced issue filters."
     ],
     "rules": [
-      { "name": "The One Signal Rule", "body": "Red marks where to look or go — source, number, label, jump — and nothing else. It is never a background fill, never body text.", "section": "colors" },
-      { "name": "The Measure Rule", "body": "Body copy never runs wider than 72ch and headlines never wider than 34ch; comfort beats filling the screen.", "section": "typography" },
-      { "name": "The Paper Rule", "body": "If something needs separating, draw a rule or add space — never a card, shadow or tinted box.", "section": "elevation" }
+      {
+        "name": "The One Signal Rule",
+        "body": "Red marks where to look or go — source, number, label, jump — and nothing else. It is never a background fill, never body text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "Body copy never runs wider than 72ch; the refined issue headline uses 19ch (22ch on smaller screens), and story headlines 31ch. Comfort beats filling the screen.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Rule",
+        "body": "If something needs separating, draw a rule or add space — never a card, shadow or tinted box.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do keep the news loudest: condensed headlines, summaries at 72ch.",
