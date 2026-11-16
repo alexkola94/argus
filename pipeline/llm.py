@@ -27,11 +27,14 @@ def _build_anthropic_body(cfg, messages, max_tokens, temperature):
     body = {
         "model": cfg["model"],
         "max_tokens": int(max_tokens or cfg["max_tokens"]),
-        "thinking": {"type": "disabled"},
         "messages": messages,
     }
-    if temperature is not None:
-        body["temperature"] = temperature
+    # Claude models reject both fields (checked 2026-11-16 on claude-sonnet-5-5);
+    # the DeepSeek/OpenAI-compatible routes still want them.
+    if not str(cfg["model"]).startswith("claude-"):
+        body["thinking"] = {"type": "disabled"}
+        if temperature is not None:
+            body["temperature"] = temperature
     return body
 
 
