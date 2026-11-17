@@ -1,0 +1,263 @@
+{
+  "number": 11,
+  "week": "2026-W45",
+  "date_from": "2026-11-01T22:00:00+00:00",
+  "date_to": "2026-11-08T22:00:00+00:00",
+  "published_at": "2026-11-09T04:06:14.708757+00:00",
+  "status": "published",
+  "editorial": "Η Microsoft περιορίζει σταδιακά τη μίσθωση υποδομών AI από την Oracle, ενώ το ξεπούλημα των σχετικών μετοχών και οι επιφυλάξεις των φαρμακευτικών για τις υποσχέσεις της Silicon Valley φέρνουν στο προσκήνιο το κόστος και την απόδοση των επενδύσεων. Την ίδια ώρα, η χρήση της AI στην έρευνα για την ίδια την τεχνολογία και η πλατφόρμα βίντεο που έφτιαξε ο Αντρέι Καρπάθι σε ένα Σαββατοκύριακο δείχνουν πώς συντομεύεται η διαδρομή από την ιδέα στην υλοποίηση. Νέα εργαλεία για βίντεο και επαναχρησιμοποιήσιμα δομικά στοιχεία για agents συνοδεύονται από δοκιμές που εξετάζουν αν τα συστήματα μπορούν να ολοκληρώνουν επαληθεύσιμες εργασίες. Ανάμεσα στις νέες κυκλοφορίες, η πνευματική κόπωση από την AI θυμίζει ότι η χρησιμότητα κάθε εργαλείου πρέπει να δικαιολογεί και τον χρόνο που αφιερώνουμε για να το παρακολουθούμε.",
+  "items": [
+    {
+      "id": "45fb196cb1bb2b06",
+      "source": "hackernews",
+      "url": "https://sergeykuhne.com/blog/fighting-ai-brain-fry",
+      "title": "How I Fight AI Brain Fry",
+      "greek_title": "Πώς αντιμετωπίζω την πνευματική κόπωση από την τεχνητή νοημοσύνη",
+      "greek_summary": "Με βάση τον τίτλο, το άρθρο παρουσιάζει μια προσωπική προσέγγιση στην αντιμετώπιση της πνευματικής κόπωσης που συνδέεται με τη χρήση τεχνητής νοημοσύνης. Το θέμα αφορά τη διατήρηση της συγκέντρωσης και της παραγωγικότητας, αλλά χωρίς το κείμενο δεν μπορούν να προσδιοριστούν οι συγκεκριμένες συμβουλές του συντάκτη.",
+      "topics": [
+        "ai",
+        "productivity",
+        "cognitive-overload"
+      ],
+      "technical": false,
+      "published_at": "2026-11-08T19:37:42+00:00",
+      "media": null
+    },
+    {
+      "id": "5072f0d6af005438",
+      "source": "hackernews",
+      "url": "https://www.planned-obsolescence.org/p/ai-is-dramatically-accelerating-ai",
+      "title": "AI is dramatically accelerating AI research",
+      "greek_title": "Η τεχνητή νοημοσύνη επιταχύνει θεαματικά την έρευνα για την ίδια την AI",
+      "greek_summary": "Το άρθρο υποστηρίζει ότι η τεχνητή νοημοσύνη επιταχύνει σημαντικά την έρευνα στον ίδιο της τον τομέα. Η εξέλιξη αυτή έχει σημασία επειδή μπορεί να δημιουργήσει έναν κύκλο ταχύτερης προόδου, όπου τα ισχυρότερα συστήματα AI συμβάλλουν στην ανάπτυξη ακόμη πιο προηγμένων συστημάτων.",
+      "topics": [
+        "ai-research",
+        "ai-progress"
+      ],
+      "technical": false,
+      "published_at": "2026-11-06T20:27:23+00:00",
+      "media": null
+    },
+    {
+      "id": "fdf35b5ad24cef6a",
+      "source": "hackernews",
+      "url": "https://www.reuters.com/business/microsoft-is-winding-down-oracle-deal-rent-ai-cloud-capacity-bloomberg-news-2026-11-06/",
+      "title": "Microsoft is winding down Oracle deal to rent AI cloud capacity",
+      "greek_title": "Η Microsoft περιορίζει σταδιακά τη συμφωνία μίσθωσης υποδομών cloud για AI από την Oracle",
+      "greek_summary": "Η Microsoft περιορίζει σταδιακά τη συμφωνία της με την Oracle για τη μίσθωση υπολογιστικής δυναμικότητας cloud για τεχνητή νοημοσύνη. Η εξέλιξη αφορά τη στρατηγική εξασφάλισης υποδομών AI της Microsoft και έχει σημασία για τη συνεργασία των δύο εταιρειών στην αγορά cloud, χωρίς ο διαθέσιμος τίτλος να διευκρινίζει τους λόγους ή το εύρος της αλλαγής.",
+      "topics": [
+        "microsoft",
+        "oracle",
+        "ai-infrastructure"
+      ],
+      "technical": false,
+      "published_at": "2026-11-06T18:04:06+00:00",
+      "media": null
+    },
+    {
+      "id": "63c3d56bc72bc9e8",
+      "source": "google",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+      "title": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
+      "greek_title": "Gemini Omni 1.2 Flash: Γρήγορη και οικονομική δημιουργία βίντεο μεγαλύτερης διάρκειας",
+      "greek_summary": "Η Google παρουσιάζει το Gemini Omni 1.2 Flash, με εγγενή υποστήριξη δημιουργίας και επεξεργασίας βίντεο διάρκειας 15 δευτερολέπτων και βελτιωμένη συνέπεια στο παραγόμενο περιεχόμενο. Η μείωση των τιμών κατά 30% κάνει τη δημιουργία μεγαλύτερων κλιπ πιο προσιτή.",
+      "topics": [
+        "google",
+        "gemini",
+        "video-generation"
+      ],
+      "technical": false,
+      "published_at": "2026-11-05T17:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "d8ba3532e1ffa712",
+      "source": "hackernews",
+      "url": "https://www.wsj.com/tech/ai/silicon-valley-promises-ai-will-cure-disease-drugmaker-ceos-arent-buying-it-5218511c",
+      "title": "Silicon Valley Promises AI Will Cure Disease. Drugmaker CEOs Aren't Buying It",
+      "greek_title": "Η Silicon Valley υπόσχεται ότι η AI θα θεραπεύσει ασθένειες, αλλά οι επικεφαλής των φαρμακευτικών δεν πείθονται",
+      "greek_summary": "Το άρθρο αντιπαραβάλλει τις υποσχέσεις της Silicon Valley για τη συμβολή της τεχνητής νοημοσύνης στη θεραπεία ασθενειών με τον σκεπτικισμό διευθυνόντων συμβούλων φαρμακευτικών εταιρειών. Η διάσταση αυτή αναδεικνύει την απόσταση ανάμεσα στις τεχνολογικές προσδοκίες και την απόδειξη ουσιαστικού οφέλους στην ανάπτυξη φαρμάκων.",
+      "topics": [
+        "ai",
+        "drug-discovery",
+        "pharma"
+      ],
+      "technical": false,
+      "published_at": "2026-11-08T18:43:07+00:00",
+      "media": null
+    },
+    {
+      "id": "3128af5441e36e10",
+      "source": "hackernews",
+      "url": "https://www.kadoa.com/companies/insights/ai-selloff-perspective",
+      "title": "The AI sell-off compared to well-known stock market crashes",
+      "greek_title": "Το ξεπούλημα των μετοχών τεχνητής νοημοσύνης σε σύγκριση με γνωστά χρηματιστηριακά κραχ",
+      "greek_summary": "Το άρθρο συγκρίνει την πτώση των μετοχών που συνδέονται με την τεχνητή νοημοσύνη με γνωστά χρηματιστηριακά κραχ. Η σύγκριση προσφέρει ιστορικό πλαίσιο για την αποτίμηση της αναταραχής στον κλάδο, χωρίς όμως ο διαθέσιμος τίτλος να αποκαλύπτει συγκεκριμένα στοιχεία ή συμπεράσματα.",
+      "topics": [
+        "ai",
+        "stock-market",
+        "investing"
+      ],
+      "technical": false,
+      "published_at": "2026-11-07T02:20:06+00:00",
+      "media": null
+    },
+    {
+      "id": "c79614e8a7949b1e",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/andrej-karpathy-built-a-curated-video-platform-in-a-weekend-using-claude-and-20-years-of-hacker-news/",
+      "title": "Andrej Karpathy built a curated video platform in a weekend using Claude and 20 years of Hacker News",
+      "greek_title": "Ο Αντρέι Καρπάθι έφτιαξε σε ένα Σαββατοκύριακο μια πλατφόρμα επιλεγμένων βίντεο με το Claude και 20 χρόνια Hacker News",
+      "greek_summary": "Ο συνιδρυτής της OpenAI, Αντρέι Καρπάθι, χρησιμοποίησε το Claude Opus 5.5 για να φιλτράρει 43 εκατομμύρια σχόλια του Hacker News και να συγκεντρώσει 6.454 επιλεγμένα βίντεο σε μια πλατφόρμα. Ο ίδιος υποστηρίζει ότι το αποτέλεσμα ξεπερνά τις προτάσεις του YouTube, αναδεικνύοντας πώς η τεχνητή νοημοσύνη μπορεί να αξιοποιήσει συλλογικές προτάσεις χρηστών για την ανακάλυψη αξιόλογου περιεχομένου.",
+      "topics": [
+        "claude",
+        "content curation",
+        "hacker news"
+      ],
+      "technical": false,
+      "published_at": "2026-11-08T14:23:00+00:00",
+      "media": null
+    },
+    {
+      "id": "a5222095df47cd50",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.09382",
+      "title": "Exploring Weight-Space Programming: Capabilities, Generalization, and Limitations",
+      "greek_title": "Προγραμματισμός στον χώρο των βαρών: δυνατότητες, γενίκευση και περιορισμοί",
+      "greek_summary": "Η μελέτη εξετάζει πώς πράκτορες συλλογιστικής μπορούν να επιθεωρούν και να τροποποιούν απευθείας τα βάρη νευρωνικών δικτύων, αντί να τα προσαρμόζουν μέσω μεθόδων βασισμένων σε κλίσεις. Σε πειράματα με μοντέλα Qwen3.5, η αλλαγή μόλις 1.023 παραμέτρων αύξησε την ακρίβεια στο MATH-500 κατά 29,45 ποσοστιαίες μονάδες, ενώ ορισμένες παρεμβάσεις βελτίωσαν και άλλες εργασίες χωρίς πρόσθετες τροποποιήσεις. Τα αποτελέσματα αναδεικνύουν τη δυνατότητα ιδιαίτερα εντοπισμένης προσαρμογής μοντέλων, αλλά και σημαντικές δυσκολίες στην εύρεση αξιόπιστων παρεμβάσεων και στη σταθερή μεταφορά των βελτιώσεων μεταξύ εργασιών.",
+      "topics": [
+        "weight-space programming",
+        "model adaptation",
+        "agents"
+      ],
+      "technical": true,
+      "published_at": "2026-11-05T19:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "ec797be30e1660c4",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.08376",
+      "title": "Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout",
+      "greek_title": "Muir: Γραμμική προσοχή με πύλες προσαρμοσμένες στην ευαισθησία και ανάγνωση προσαρμοσμένου φίλτρου",
+      "greek_summary": "Το Muir είναι μια νέα αρχιτεκτονική γραμμικής προσοχής που κατανέμει τις παραμέτρους των πυλών ανάλογα με την ευαισθησία των ενημερώσεων της κατάστασης και επανασταθμίζει την ανάγνωσή της, περιορίζοντας τις παρεμβολές και βελτιώνοντας την αριθμητική σταθερότητα της εκπαίδευσης. Σε μοντέλα 166 εκατ. έως 1,34 δισ. παραμέτρων, μειώνει την perplexity έναντι των GDN-2 και Transformer και βελτιώνει την ανάκληση πληροφοριών, διατηρώντας αντίστοιχη ταχύτητα με το GDN-2. Ξεχωρίζει για την επεξεργασία εξαιρετικά μεγάλων ακολουθιών: παρότι εκπαιδεύεται σε μήκος 4.000 tokens, επεκτείνεται σε ροές 10 εκατ. tokens χωρίς υποβάθμιση της perplexity, ενώ εκπαιδεύεται 2,7 φορές ταχύτερα από Transformer σε μήκος 32.000 tokens.",
+      "topics": [
+        "linear attention",
+        "model architectures",
+        "long context"
+      ],
+      "technical": true,
+      "published_at": "2026-11-05T12:53:49+00:00",
+      "media": null
+    },
+    {
+      "id": "6d0b2e187b198916",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.08237",
+      "title": "Terminal-style Mathematical Modeling Bench: The First Agentic and Verifiable Benchmark for Mathematical Modeling",
+      "greek_title": "TB-MathModel: Νέο benchmark για επαληθεύσιμη μαθηματική μοντελοποίηση από AI agents σε τερματικό",
+      "greek_summary": "Το TB-MathModel αξιολογεί AI agents σε 18 πραγματικά προβλήματα διαγωνισμών μαθηματικής μοντελοποίησης, μέσα σε περιβάλλον τερματικού, συγκρίνοντας τα αριθμητικά αποτελέσματά τους με πολλές βραβευμένες ανθρώπινες λύσεις. Συνδυάζει βαθμολόγηση που δεν τιμωρεί την υπέρβαση της λύσης αναφοράς με προγραμματιστικούς και τυπικούς ελέγχους εφικτότητας μέσω Lean 4, μηδενίζοντας τις μη εφικτές απαντήσεις. Έτσι προσφέρει ένα αναπαραγώγιμο, μηχανικά ελέγξιμο μέτρο για την ικανότητα των agents να ολοκληρώνουν σύνθετες εργασίες μοντελοποίησης, αντί να βασίζεται αποκλειστικά στην κρίση άλλων γλωσσικών μοντέλων.",
+      "topics": [
+        "benchmarks",
+        "agents",
+        "mathematical modeling"
+      ],
+      "technical": true,
+      "published_at": "2026-11-05T11:18:35+00:00",
+      "media": null
+    },
+    {
+      "id": "b9e4bb586fc32229",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.07613",
+      "title": "Towards Real-Time Full-Waveform LiDAR Transformers via Intensity-Guided Token Reduction and Physics-Aware Augmentation",
+      "greek_title": "Transformers για LiDAR πλήρους κυματομορφής σε πραγματικό χρόνο με μείωση tokens και επαύξηση δεδομένων βάσει φυσικής",
+      "greek_summary": "Η εργασία παρουσιάζει το FWL-ToPM, που μειώνει τα περιττά tokens αξιοποιώντας την ένταση των επιστροφών LiDAR, και το FWLAug, που επαυξάνει τα δεδομένα διατηρώντας τη φυσική δομή των κυματομορφών και τη γεωμετρία λήψης. Στο benchmark Ghost-FWL, το FWL-ToPM επιτυγχάνει υπεροκταπλάσια επιτάχυνση και βελτίωση σχεδόν 9 μονάδων F1 έναντι της προηγούμενης κορυφαίας μεθόδου, ενώ το FWLAug ενισχύει τη γενίκευση σε άγνωστες σκηνές. Τα αποτελέσματα φέρνουν την αντίληψη μέσω LiDAR πλήρους κυματομορφής πιο κοντά στην πρακτική χρήση σε αυτόνομη οδήγηση και ρομποτική, με δημόσια διαθέσιμο κώδικα και σύνολο δεδομένων άγνωστων σκηνών.",
+      "topics": [
+        "lidar",
+        "transformers",
+        "data augmentation"
+      ],
+      "technical": true,
+      "published_at": "2026-11-05T02:56:01+00:00",
+      "media": null
+    },
+    {
+      "id": "bf25be8f87794d7d",
+      "source": "openai",
+      "url": "https://openai.com/index/devrev-enterprise-self-service",
+      "title": "DevRev delivers autonomous self-service with GPT-6.1 Sol",
+      "greek_title": "Η DevRev προσφέρει αυτόνομη αυτοεξυπηρέτηση με το GPT-6.1 Sol",
+      "greek_summary": "Η DevRev χρησιμοποιεί το GPT-6.1 Sol στα προϊόντα Computer και Operator για την αυτοματοποίηση της εξυπηρέτησης σε επιχειρησιακό περιβάλλον. Η προσέγγιση επιδιώκει ισορροπία μεταξύ συλλογιστικής ικανότητας, ταχύτητας και κόστους, παραγόντων που επηρεάζουν την πρακτική αξιοποίηση αυτόνομων συστημάτων εξυπηρέτησης.",
+      "topics": [
+        "openai",
+        "agents",
+        "enterprise"
+      ],
+      "technical": false,
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "1eeaf5457cb1a01a",
+      "source": "hackernews",
+      "url": "https://hunch.net/?p=13764006",
+      "title": "The End of AI Frontiers",
+      "greek_title": "Το τέλος των συνόρων της τεχνητής νοημοσύνης",
+      "greek_summary": "Ο τίτλος παραπέμπει σε συζήτηση για τα όρια της τεχνητής νοημοσύνης και την εξέλιξή τους. Δεν παρέχεται κείμενο ή σύνδεσμος του άρθρου, οπότε δεν μπορούν να προσδιοριστούν με αξιοπιστία η βασική του θέση, η σημασία της ή το τεχνικό του βάθος.",
+      "topics": [
+        "ai"
+      ],
+      "technical": false,
+      "published_at": "2026-11-07T18:04:07+00:00",
+      "media": null
+    },
+    {
+      "id": "621ff925e8eedb58",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.07461",
+      "title": "The Last Mile to the Real World: Agent-Native Primitives as Reusable Building Blocks for Solving Real-World Tasks",
+      "greek_title": "HEELO: Επαναχρησιμοποιήσιμα δομικά στοιχεία για πράκτορες AI που ολοκληρώνουν εργασίες στον πραγματικό κόσμο",
+      "greek_summary": "Η μελέτη παρουσιάζει τα agent-native primitives: επαναχρησιμοποιήσιμες μονάδες που συνδυάζουν έναν πόρο με ένα ενσωματωμένο γλωσσικό μοντέλο, ώστε οι πράκτορες να μπορούν όχι μόνο να αποκτούν πρόσβαση σε εργαλεία και πληροφορίες, αλλά και να τα αξιοποιούν αποτελεσματικά. Το πλαίσιο HEELO συνθέτει αυτές τις μονάδες ανά εργασία, ελέγχει τα αποτελέσματα βάσει στοιχείων από το περιβάλλον και βελτιώνει τις μονάδες που ευθύνονται για αποτυχίες. Οι συγγραφείς αναφέρουν σημαντικές βελτιώσεις σε περισσότερα από 20 benchmarks και σε 46 πραγματικές εργασίες, υποδεικνύοντας ότι η επαναχρησιμοποίηση εξειδικευμένων ικανοτήτων μπορεί να αυξήσει την επιτυχία και να μειώσει χρόνο και κόστος.",
+      "topics": [
+        "agents",
+        "harness engineering",
+        "benchmarks"
+      ],
+      "technical": true,
+      "published_at": "2026-11-04T19:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "24d330b2cb55df3f",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.07624",
+      "title": "Beneath the Surface: What We Overlook When We Talk About Agent Evolution",
+      "greek_title": "Κάτω από την επιφάνεια: Τι παραβλέπουμε όταν μιλάμε για την εξέλιξη των AI agents",
+      "greek_summary": "Η μελέτη εξετάζει την αυτοβελτίωση των AI agents μέσω αλλαγών στο πλαίσιο λειτουργίας τους, χωρίς ενημέρωση των βαρών του μοντέλου, και δείχνει ότι οι υψηλότερες βαθμολογίες δεν συνεπάγονται απαραίτητα πιο αξιόπιστη, οικονομική ή μεταφέρσιμη απόδοση. Και οι 16 εξελιγμένοι agents απέκτησαν νέες δυνατότητες αλλά έχασαν προηγούμενες επιτυχίες, ενώ οι περισσότερες βελτιώσεις αξιοπιστίας αύξησαν το κόστος χρήσης. Τα ευρήματα αναδεικνύουν την ανάγκη αξιολόγησης που ελέγχει και τη διατήρηση προηγούμενων ικανοτήτων, και αξιοποιούνται στο EvoAudit, μια προσέγγιση που αναθεωρεί τη διαδικασία εξέλιξης και πετυχαίνει την καλύτερη επίδοση στη μελέτη.",
+      "topics": [
+        "agents",
+        "self-improvement",
+        "evaluation"
+      ],
+      "technical": true,
+      "published_at": "2026-11-04T19:00:00+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 97,
+    "items_included": 15,
+    "technical": 6,
+    "per_source": {
+      "hackernews": 6,
+      "google": 1,
+      "the-decoder": 1,
+      "papers": 6,
+      "openai": 1
+    },
+    "videos_transcribed": 0,
+    "videos_total": 0,
+    "dropped": 0
+  }
+}

@@ -168,33 +168,41 @@ Comfort beats filling the screen.
 
 ## Layout
 
-A centered column up to 1200px with 32px side padding (16px at ≤640px). The
-masthead is in normal flow, on Sheet with a 2px Ink rule below. Its inner
-row has a 128px minimum height (100px at ≤800px). The issue header pairs a
-large headline with a 260px column of date, edition, source/story counts,
-estimated reading time and jump link; at ≤800px it becomes one column.
-The editorial retains its 170px label column beside the text.
+Since 2026-11-10 the site follows the shared calm linear language
+(`projects/design-foundation/calm-linear.md`) on its own tokens.
 
-The reading layout pairs a 220px sticky story index with a 760px story column
-(gap scales from 40px to 100px). At ≤800px the index folds into a `<details>`
-list above the stories. At ≤640px the masthead stacks, the nav scrolls
-sideways, and the editorial becomes one column.
+A centered column up to 1184px with 32px side padding (16px at ≤640px). The
+masthead is a slim sticky bar (64px, 56px at ≤640px): page colour at 80% over a
+16px blur with a hairline below, the watch-grid mark at 32px and the ARGUS
+wordmark at 1.75rem with its red underline. The mark hides at ≤480px so the
+three nav links stay on one row.
+
+The issue opens centred in one column: date range, a large headline (fluid
+2.6–4.75rem), edition, source/story counts with reading time, and an Ink pill
+that jumps to the stories. The editor's note follows as the page's one raised
+sheet (760px, 32px radius, lift shadow) with its red label above the text.
+
+The reading layout pairs a 232px sticky story index with a 760px story column
+(gap scales from 40px to 88px), centred. At ≤800px the index folds into a
+rounded `<details>` panel above the stories. Archive, daily and issue lists use
+the same centred 900px column with plain section headings.
 
 ## Elevation & Depth
 
-Flat, like paper. There are no shadows, glows or gradients anywhere: rules
-(1px Hairline between stories, Rule where a section begins) and whitespace do
-all the separating. The masthead is set apart by Sheet and an Ink rule; the
-story index remains sticky with a 24px offset.
+Soft and sparing. Two Ink-tinted shadows exist: **lift** under the editor's
+note and **rest** under the weekly-tease sheet. The masthead is a translucent
+layer over the page. Stories stay flat, separated by hairlines and space.
 
 ### Named Rules
-**The Paper Rule.** If something needs separating, draw a rule or add space —
-never a card, shadow or tinted box.
+**The One Sheet Rule.** Only the editor's note is raised. Stories are never
+cards; if they need separating, use a hairline or space.
 
 ## Shapes
 
-Square editorial forms with 2px rounding on the watch-grid mark and reader controls.
-The masthead watch grid is 52px, becoming 36px at ≤600px.
+Rounded and consistent: **pill** (999px) for the jump action, the search field,
+topic select and reset button; **24px** for the reader-tools bar, the folded
+index and the empty state (32px on the editor's note); **8px** for the
+watch-grid mark and index rows.
 
 ## Components
 
@@ -239,12 +247,14 @@ The masthead watch grid is 52px, becoming 36px at ≤600px.
 ### Do:
 - **Do** keep the news loudest: condensed headlines, summaries at 72ch.
 - **Do** spend red only on sources, index numbers, labels, the jump link and hover.
-- **Do** separate stories with rules and whitespace.
+- **Do** separate stories with hairlines and whitespace.
 - **Do** keep daily and weekly editions on the same system.
 - **Do** self-host every font with its Greek subset and set `lang="el"`.
 
 ### Don't:
-- **Don't** add cards, shadows, gradients, glass, or terminal and dashboard styling.
+- **Don't** turn stories into cards, or add gradients, terminal or dashboard styling,
+  or shadows beyond the two named ones.
 - **Don't** use red as a fill or for body text.
 - **Don't** load fonts or scripts from a CDN.
-- **Don't** add motion beyond the headline-link fade and smooth jumps.
+- **Don't** add motion beyond the one opening sequence, control feedback and smooth
+  jumps; all of it stops under `prefers-reduced-motion`.

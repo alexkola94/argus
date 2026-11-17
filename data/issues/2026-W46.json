@@ -1,0 +1,266 @@
+{
+  "number": 12,
+  "week": "2026-W46",
+  "date_from": "2026-11-08T22:00:00+00:00",
+  "date_to": "2026-11-15T22:00:00+00:00",
+  "published_at": "2026-11-16T10:47:43.707464+00:00",
+  "status": "published",
+  "editorial": "Η εβδομάδα ξεκινά με την αναφορά ότι η Nvidia δημιούργησε τεχνητή έλλειψη",
+  "items": [
+    {
+      "id": "df7a37179ad8aadd",
+      "source": "hackernews",
+      "url": "https://jakub.jankiewicz.org/blog/ai-code-open-source/",
+      "title": "All AI-generated code should be Open Source",
+      "greek_title": "Όλος ο κώδικας που παράγεται από τεχνητή νοημοσύνη θα πρέπει να είναι ανοιχτού κώδικα",
+      "greek_summary": "Το κείμενο, αν κρίνουμε από τον τίτλο του, υποστηρίζει ότι ο κώδικας που παράγεται από μοντέλα τεχνητής νοημοσύνης πρέπει να δημοσιεύεται ως ανοιχτός κώδικας. Το σκεπτικό είναι πιθανότατα ότι τα μοντέλα εκπαιδεύονται σε δημόσιο ανοιχτό κώδικα, οπότε το προϊόν τους οφείλει να επιστρέφει στην κοινότητα. Το θέμα έχει σημασία γιατί αφορά την πνευματική ιδιοκτησία, τις άδειες χρήσης και τον τρόπο με τον οποίο θα αναπτύσσεται το λογισμικό στο μέλλον. Σημείωση: δεν δόθηκε το πλήρες κείμενο, οπότε η περίληψη βασίζεται μόνο στον τίτλο.",
+      "topics": [
+        "open source",
+        "code generation",
+        "licensing"
+      ],
+      "technical": false,
+      "published_at": "2026-11-15T14:46:58+00:00",
+      "media": null
+    },
+    {
+      "id": "c6caa4d4f0b0e545",
+      "source": "hackernews",
+      "url": "https://www.techpowerup.com/354814/nvidia-allegedly-engineered-scarcity-by-funding-ai-startups-to-buy-its-gpus",
+      "title": "Nvidia allegedly engineered scarcity by funding AI startups to buy its GPUs",
+      "greek_title": "Η Nvidia φέρεται να δημιούργησε τεχνητή έλλειψη χρηματοδοτώντας startups AI για να αγοράσουν τις GPU της",
+      "greek_summary": "Σύμφωνα με τον τίτλο, η Nvidia κατηγορείται ότι χρηματοδότησε startups τεχνητής νοημοσύνης ώστε να αγοράζουν τις κάρτες γραφικών της, δημιουργώντας έτσι τεχνητή έλλειψη και τροφοδοτώντας τη ζήτηση. Το κείμενο της πηγής δεν δόθηκε, οπότε η περίληψη βασίζεται μόνο στον τίτλο και οι ισχυρισμοί παραμένουν αδιάκριτοι και ανεπιβεβαίωτοι. Έχει σημασία γιατί εγείρει ερωτήματα για τον ανταγωνισμό, τη διαφάνεια της αγοράς και τον κυκλικό χαρακτήρα των επενδύσεων στην AI.",
+      "topics": [
+        "nvidia",
+        "gpu",
+        "startups"
+      ],
+      "technical": false,
+      "published_at": "2026-11-14T02:52:59+00:00",
+      "media": null
+    },
+    {
+      "id": "a9dc79e6aa5b9d32",
+      "source": "hackernews",
+      "url": "https://claude.com/resources/articles/projects-redesigned",
+      "title": "Anthropic upgrades Claude Code Projects to run parallel AI workers",
+      "greek_title": "Η Anthropic αναβαθμίζει τα Projects του Claude Code ώστε να τρέχουν παράλληλους AI workers",
+      "greek_summary": "Σύμφωνα με τον τίτλο, η Anthropic αναβαθμίζει τα Projects του Claude Code και επιτρέπει πλέον την παράλληλη εκτέλεση εργασιών από πολλούς AI workers (πράκτορες). Αν ισχύει, η αλλαγή έχει σημασία γιατί μια μεγάλη εργασία προγραμματισμού μπορεί να μοιραστεί σε πολλούς πράκτορες και να ολοκληρωθεί ταχύτερα, κάτι που δείχνει στροφή προς πιο αυτόνομα εργαλεία ανάπτυξης λογισμικού. Το κείμενο του άρθρου δεν δόθηκε, οπότε η περίληψη βασίζεται μόνο στον τίτλο και δεν περιλαμβάνει περισσότερες λεπτομέρειες.",
+      "topics": [
+        "anthropic",
+        "claude-code",
+        "agents"
+      ],
+      "technical": false,
+      "published_at": "2026-11-14T00:28:11+00:00",
+      "media": null
+    },
+    {
+      "id": "459a57b4750adf48",
+      "source": "google",
+      "url": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/",
+      "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
+      "greek_title": "Η Αναζήτηση Google αναβαθμίζεται με το Gemini 4 Hydrogen",
+      "greek_summary": "Η Google φέρνει το Gemini 4 Hydrogen στην Αναζήτηση παγκοσμίως, με στόχο πιο χρήσιμες, οπτικές και διαισθητικές απαντήσεις. Έχει σημασία γιατί αλλάζει τον τρόπο με τον οποίο εκατομμύρια χρήστες αλληλεπιδρούν με την πιο διαδεδομένη μηχανή αναζήτησης, ενισχύοντας τον ρόλο της γενετικής τεχνητής νοημοσύνης στην καθημερινή αναζήτηση πληροφοριών.",
+      "topics": [
+        "google",
+        "gemini",
+        "search"
+      ],
+      "technical": false,
+      "published_at": "2026-11-12T18:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "8e4104a923ec61a4",
+      "source": "google",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+      "title": "Gemini Decisions API: Fast, calibrated multimodal decisions",
+      "greek_title": "Gemini Decisions API: Γρήγορες, βαθμονομημένες πολυτροπικές αποφάσεις",
+      "greek_summary": "Η Google παρουσιάζει το Gemini Decisions API, που βασίζεται στο μοντέλο Gemini Decision και προσφέρει γρήγορες, βαθμονομημένες αποφάσεις από πολυτροπικά δεδομένα. Η βαθμονόμηση σημαίνει ότι η εμπιστοσύνη του μοντέλου αντανακλά την πραγματική πιθανότητα ορθότητας, κάτι κρίσιμο για αυτοματοποιημένες αποφάσεις σε πραγματικές εφαρμογές. Από τη σύντομη σύνοψη δεν προκύπτουν περισσότερες τεχνικές λεπτομέρειες.",
+      "topics": [
+        "google",
+        "models",
+        "api"
+      ],
+      "technical": false,
+      "published_at": "2026-11-11T18:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "708d7bad7f856e64",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/anthropics-claude-fable-5-2-doesnt-generate-images-it-paints-them/",
+      "title": "Anthropic's Claude Fable 5.2 doesn't generate images, it paints them",
+      "greek_title": "Το Claude Fable 5.2 της Anthropic δεν παράγει εικόνες, τις ζωγραφίζει",
+      "greek_summary": "Το Claude Fable 5.2 της Anthropic δεν δημιουργεί εικόνες υπολογίζοντας pixels όπως τα άλλα μοντέλα, αλλά γράφει κώδικα Python που τοποθετεί εκατοντάδες χιλιάδες προσομοιωμένες πινελιές σε έναν εικονικό καμβά, με υφή τριχών πινέλου και εφαρμογή χρώματος. Μια φωτορεαλιστική σκηνή γκαράζ χρειάστηκε περίπου 700.000 πινελιές, σύμφωνα με τον Jake Eaton της Anthropic. Η προσέγγιση έχει σημασία γιατί δείχνει έναν εντελώς διαφορετικό τρόπο οπτικής δημιουργίας από ένα γλωσσικό μοντέλο, μέσω κώδικα και όχι μέσω διάχυσης.",
+      "topics": [
+        "models",
+        "anthropic",
+        "image generation",
+        "code"
+      ],
+      "technical": true,
+      "published_at": "2026-11-15T15:42:03+00:00",
+      "media": null
+    },
+    {
+      "id": "ac5a661efbfd509d",
+      "source": "google",
+      "url": "https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices/",
+      "title": "Gemini Intelligence: New features, on more devices",
+      "greek_title": "Gemini Intelligence: Νέες λειτουργίες, σε περισσότερες συσκευές",
+      "greek_summary": "Η Google επεκτείνει το Gemini Intelligence σε περισσότερες συσκευές και φέρνει νέες δυνατότητες σε αυτές. Η επέκταση έχει σημασία γιατί φέρνει τις λειτουργίες του βοηθού τεχνητής νοημοσύνης σε περισσότερους χρήστες και σε διαφορετικά είδη συσκευών, ώστε να κάνουν περισσότερα στην καθημερινότητά τους.",
+      "topics": [
+        "gemini",
+        "google",
+        "devices"
+      ],
+      "technical": false,
+      "published_at": "2026-11-10T19:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "155d33cae7267931",
+      "source": "google",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-for-healthcare/",
+      "title": "Google Cloud launches Gemini for healthcare.",
+      "greek_title": "Η Google Cloud λανσάρει το Gemini για τον τομέα της υγείας",
+      "greek_summary": "Η Google Cloud παρουσίασε το Gemini για τον χώρο της υγείας, μια λύση που ενοποιεί τα κλινικά δεδομένα και αυτοματοποιεί ροές εργασίας. Στόχος είναι να μειωθεί το διοικητικό φορτίο και η εξουθένωση (burnout) των επαγγελματιών υγείας. Έχει σημασία γιατί δείχνει τη διείσδυση των γενεσιουργών μοντέλων τεχνητής νοημοσύνης στην ιατρική πράξη και στη διαχείριση νοσοκομειακών δεδομένων.",
+      "topics": [
+        "gemini",
+        "healthcare",
+        "google cloud"
+      ],
+      "technical": false,
+      "published_at": "2026-11-10T13:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "4d0c29e8f59af820",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=50494696",
+      "title": "Ask HN: What are the most useful, concrete AI skills to independently learn?",
+      "greek_title": "Ask HN: Ποιες είναι οι πιο χρήσιμες και συγκεκριμένες δεξιότητες AI για αυτοδίδακτη εκμάθηση;",
+      "greek_summary": "Το νήμα στο Hacker News ρωτά ποιες πρακτικές δεξιότητες τεχνητής νοημοσύνης αξίζει να μάθει κανείς μόνος του. Το κείμενο της ανάρτησης δεν δόθηκε, οπότε η περίληψη βασίζεται μόνο στον τίτλο. Ενδιαφέρει όσους θέλουν να προσανατολιστούν σε μια αγορά που αλλάζει γρήγορα, γιατί η κοινότητα συνήθως προτείνει συγκεκριμένα εργαλεία και πρακτικές.",
+      "topics": [
+        "skills",
+        "learning",
+        "hackernews"
+      ],
+      "technical": false,
+      "published_at": "2026-11-14T06:56:42+00:00",
+      "media": null
+    },
+    {
+      "id": "bc15f7248029aa22",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.17831",
+      "title": "V-JEPA-LM: Video-Language Models That Read Dynamics Beyond Static, Text-Aligned Representations",
+      "greek_title": "V-JEPA-LM: Μοντέλα βίντεο-γλώσσας που διαβάζουν τη δυναμική πέρα από στατικές αναπαραστάσεις ευθυγραμμισμένες με κείμενο",
+      "greek_summary": "Η εργασία δείχνει ότι οι κωδικοποιητές βίντεο τύπου V-JEPA κρατούν πληροφορία για τη δυναμική (ταχύτητα, κατεύθυνση, σειρά), αλλά τα συνηθισμένα μοντέλα βίντεο-γλώσσας δεν τη χρησιμοποιούν, επειδή οι λεζάντες και οι ερωτήσεις αναφέρουν λίγα μόνο χαρακτηριστικά. Οι συγγραφείς δημιουργούν αντιπαραδειγματική εποπτεία με μετασχηματισμούς pixel, που δίνουν ισορροπημένες απαντήσεις και διαφέρουν μόνο στην αλλαγή. Εκπαιδεύουν σε ένα στάδιο με 4,53M δείγματα και τα μοντέλα V-JEPA-LM (1B–8B) ξεπερνούν τα ανοιχτά μοντέλα σε έντεκα benchmarks, με το μοντέλο 4B να φτάνει 72,1 έναντι 61,1 του καλύτερου ανοιχτού 4B. Έχει σημασία γιατί δείχνει ότι η εποπτεία, και όχι μόνο ο κωδικοποιητής, καθορίζει τι διαβάζει το μοντέλο, και επιτρέπει ισχυρότερη κατανόηση βίντεο με πολύ λιγότερα δεδομένα και οπτικά tokens.",
+      "topics": [
+        "video-language models",
+        "V-JEPA",
+        "counterfactual supervision"
+      ],
+      "technical": true,
+      "published_at": "2026-11-12T19:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "f3f48383e04dbb8d",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.18429",
+      "title": "Do Underwater Image Quality Metrics Agree with Human Perception? A Benchmark with Human Choices, Simple Edits and Generative Drift",
+      "greek_title": "Συμφωνούν οι μετρικές ποιότητας υποβρύχιων εικόνων με την ανθρώπινη αντίληψη; Ένα benchmark με ανθρώπινες επιλογές, απλές επεξεργασίες και γενετική απόκλιση",
+      "greek_summary": "Η μελέτη αξιολογεί 73 μετρικές ποιότητας εικόνας χωρίς αναφορά (υποβρύχιες, μαθημένες, vision-language και γενικού σκοπού) απέναντι σε ανθρώπινες προτιμήσεις και δείχνει ότι καμία δεν ταυτίζεται σταθερά με τις κρίσεις των ανθρώπων. Η καλύτερη χειρότερη περίπτωση κάπα είναι μόλις 0,23 (Q-Align), ενώ δύο άνθρωποι συμφωνούν με διάμεση κάπα 0,41, και η δημοφιλής UCIQE συχνά προτιμά επεξεργασίες που οι άνθρωποι απορρίπτουν. Έχει σημασία γιατί αμφισβητεί την αξιοπιστία των μετρικών που χρησιμοποιούνται ευρέως για την αξιολόγηση της υποβρύχιας βελτίωσης εικόνας, και παρέχει το ανοιχτό benchmark TrustUIQA για πιο αξιόπιστες συγκρίσεις.",
+      "topics": [
+        "image quality assessment",
+        "underwater image enhancement",
+        "benchmark"
+      ],
+      "technical": true,
+      "published_at": "2026-11-12T19:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "ef27ea1143179f3c",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.18482",
+      "title": "MMFlash: Faster Speculative Decoding for Vision-Language Models",
+      "greek_title": "MMFlash: Ταχύτερη εικασιακή αποκωδικοποίηση για μοντέλα όρασης-γλώσσας",
+      "greek_summary": "Η εργασία μελετά την εικασιακή αποκωδικοποίηση σε πολυτροπικά μοντέλα και δείχνει ότι τα tokens που εξαρτώνται περισσότερο από την εικόνα γίνονται αποδεκτά πολύ σπανιότερα (22% έναντι 46%). Το προτεινόμενο MMFlash δίνει μεγαλύτερο βάρος σε αυτά τα tokens και χρησιμοποιεί αραιή προσοχή για μεγάλα βίντεο, πετυχαίνοντας επιτάχυνση έως 3,58 φορές χωρίς απώλεια ποιότητας και ξεπερνώντας τα EAGLE-3 και DFlash. Έχει σημασία γιατί μειώνει το κόστος και τον χρόνο απόκρισης των μεγάλων πολυτροπικών μοντέλων.",
+      "topics": [
+        "speculative decoding",
+        "vision-language models",
+        "inference acceleration"
+      ],
+      "technical": true,
+      "published_at": "2026-11-12T19:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "758d12d47041d506",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.18130",
+      "title": "JFinBench: A Continuously Refreshable Japanese Financial Benchmark from the Latest Certification Exams",
+      "greek_title": "JFinBench: Ένα συνεχώς ανανεώσιμο ιαπωνικό χρηματοοικονομικό benchmark από τις πιο πρόσφατες εξετάσεις πιστοποίησης",
+      "greek_summary": "Το άρθρο παρουσιάζει το JFinBench, ένα benchmark με 321 ερωτήσεις από τις εκδόσεις 2026 έξι ιαπωνικών εξετάσεων πιστοποίησης (λογιστική, φορολογία, οικονομικός σχεδιασμός, τραπεζικά). Δημιουργήθηκε με ένα agentic pipeline όπου ένας coding agent γράφει κώδικα μετατροπής και ένας άνθρωπος επαληθεύει κάθε παράδειγμα, ώστε το σύνολο να ανανεώνεται τακτικά και να περιορίζεται η μόλυνση δεδομένων. Στην αξιολόγηση 12 LLM, τα κορυφαία μοντέλα ξεπερνούν το 93%, τα open-weight μοντέλα υστερούν κατά περίπου 12 μονάδες, και η πρόσβαση σε εργαλεία (τερματικό, web) βελτιώνει όλα τα μοντέλα χωρίς να εξαλείφει το χάσμα. Έχει σημασία γιατί καλύπτει χρηματοοικονομικά συστήματα συγκεκριμένων χωρών και δείχνει ότι η γνώση μέσα στο ίδιο το μοντέλο παραμένει πολύτιμη ακόμη και με εργαλεία.",
+      "topics": [
+        "benchmark",
+        "finance",
+        "agents"
+      ],
+      "technical": true,
+      "published_at": "2026-11-12T19:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "a479640393b667dd",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.18529",
+      "title": "eDIAR: Training-Free Open-Speaker Streaming Diarization for Long Meetings and Large Archives via e-means",
+      "greek_title": "eDIAR: Διαρίθμηση ομιλητών σε ροή χωρίς εκπαίδευση και με ανοιχτό αριθμό ομιλητών για μεγάλες συσκέψεις και αρχεία, μέσω e-means",
+      "greek_summary": "Το άρθρο παρουσιάζει το eDIAR, μια μέθοδο που άρει χωρίς επανεκπαίδευση το όριο των σταθερών «θέσεων» ομιλητών σε νευρωνικά μοντέλα διαρίθμησης όπως το Streaming Sortformer. Μόλις γεμίσουν όλες οι θέσεις, τα embeddings ομιλητών ομαδοποιούνται με τον αλγόριθμο e-means μέσα σε μία θέση, με επανα-ομαδοποίηση σε περιορισμένο παράθυρο. Έτσι το σύστημα παραμένει ακριβές όταν οι ομιλητές είναι περισσότεροι από τις θέσεις και σε συσκέψεις διάρκειας μίας ώρας, με σταθερό κόστος ανά ενημέρωση. Ο e-means φτάνει την ποιότητα ομαδοποίησης του k-means του Lloyd πολλές φορές ταχύτερα και κλιμακώνεται σε πάνω από ένα εκατομμύριο embeddings, κάτι χρήσιμο και για την προετοιμασία μεγάλων συλλογών συνομιλιών.",
+      "topics": [
+        "speaker diarization",
+        "streaming",
+        "clustering"
+      ],
+      "technical": true,
+      "published_at": "2026-11-12T19:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "59c578bf213c6d53",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2611.18549",
+      "title": "JVT: Just Video Transformer makes pixel-space video diffusion simple",
+      "greek_title": "JVT: Ο «Just Video Transformer» απλοποιεί τη διάχυση βίντεο στον χώρο των pixel",
+      "greek_summary": "Το άρθρο παρουσιάζει το JVT, έναν απλό Transformer τύπου DiT με μεγάλα patches, που εφαρμόζει διάχυση βίντεο απευθείας στα pixel, χωρίς προεκπαιδευμένο autoencoder, διαδοχικά στάδια ή skip connections τύπου U-Net. Μελετά συστηματικά τα video patch embeddings, τα register tokens και την προσαρμοστική κανονικοποίηση επιπέδων, και πετυχαίνει ποιότητα συγκρίσιμη με μοντέλα latent diffusion. Έχει σημασία γιατί ο χώρος των pixel επιτρέπει την από κοινού παραγωγή πολλών ευθυγραμμισμένων modalities, όπως RGB και disparity, βελτιώνοντας την τήρηση της κάμερας και δίνοντας άμεσα τη γεωμετρία της σκηνής.",
+      "topics": [
+        "video diffusion",
+        "transformers",
+        "generative models"
+      ],
+      "technical": true,
+      "published_at": "2026-11-12T19:00:00+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 123,
+    "items_included": 15,
+    "technical": 7,
+    "per_source": {
+      "hackernews": 4,
+      "google": 4,
+      "the-decoder": 1,
+      "papers": 6
+    },
+    "videos_transcribed": 0,
+    "videos_total": 0,
+    "dropped": 0
+  }
+}

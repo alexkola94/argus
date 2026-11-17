@@ -41,7 +41,11 @@ if [ -n "$AVAIL_MB" ] && [ "$AVAIL_MB" -lt 1200 ]; then
   log "abort: only ${AVAIL_MB}MB available (<1200MB)"; notify "Aποτυχία: λίγη RAM (${AVAIL_MB}MB)."; exit 1
 fi
 
-WEEK=$(cd pipeline && python3 -c "from collect import current_week; print(current_week())")
+if [ "${1:-}" = "--week" ] && [ -n "${2:-}" ]; then
+  WEEK="$2"
+else
+  WEEK=$(cd pipeline && python3 -c "from collect import current_week; print(current_week())")
+fi
 log "week=$WEEK start"
 lr_write started "$(date -u +%FT%TZ)" week "$WEEK" result running || true
 
@@ -92,21 +96,26 @@ fi
 stage=render
 python3 pipeline/render.py
 
-# archive: commit data/ to the local history (best-effort)
-{ git -c safe.directory=$REPO add data/
-  git -c safe.directory=$REPO commit -q -m "weekly: $WEEK" || true; } 2>/dev/null || true
-# sync to the harness repo (the source of truth since the weelkly_ai_news repo
-# was deleted by Alex on 2026-09-04): mirror data/ + pipeline/ into
-# projects/argus/ and push. Best-effort, never fails the run.
-HARNESS=/home/deploy/apps/agent_harness_product_driven
-if [ -d "$HARNESS/.git" ]; then
-  cp -a "$REPO/data/." "$HARNESS/projects/argus/data/" 2>/dev/null || true
-  cp -a "$REPO/pipeline/." "$HARNESS/projects/argus/pipeline/" 2>/dev/null || true
-  chown -R deploy:deploy "$HARNESS/projects/argus" 2>/dev/null || true
-  runuser -u deploy -- git -C "$HARNESS" add projects/argus >/dev/null 2>&1 || true
-  runuser -u deploy -- git -C "$HARNESS" -c user.name=greek-ai-news -c user.email=greek-ai-news@thepaire.org commit -q -m "argus: weekly $WEEK" >/dev/null 2>&1 || true
-  runuser -u deploy -- git -C "$HARNESS" push origin main >/dev/null 2>&1 || true
-  log "harness sync done"
+# Git mutations and Harness sync are opt-in; skip takes precedence.
+if [ "${ARGUS_ENABLE_GIT_SYNC:-0}" = "1" ] && [ "${ARGUS_SKIP_GIT_SYNC:-0}" != "1" ]; then
+  # archive: commit data/ to the local history (best-effort)
+  { git -c safe.directory=$REPO add data/
+    git -c safe.directory=$REPO commit -q -m "weekly: $WEEK" || true; } 2>/dev/null || true
+  # sync to the harness repo (the source of truth since the weelkly_ai_news repo
+  # was deleted by Alex on 2026-09-04): mirror data/ + pipeline/ into
+  # projects/argus/ and push. Best-effort, never fails the run.
+  HARNESS=/home/deploy/apps/agent_harness_product_driven
+  if [ -d "$HARNESS/.git" ]; then
+    cp -a "$REPO/data/." "$HARNESS/projects/argus/data/" 2>/dev/null || true
+    cp -a "$REPO/pipeline/." "$HARNESS/projects/argus/pipeline/" 2>/dev/null || true
+    chown -R deploy:deploy "$HARNESS/projects/argus" 2>/dev/null || true
+    runuser -u deploy -- git -C "$HARNESS" add projects/argus >/dev/null 2>&1 || true
+    runuser -u deploy -- git -C "$HARNESS" -c user.name=greek-ai-news -c user.email=greek-ai-news@thepaire.org commit -q -m "argus: weekly $WEEK" >/dev/null 2>&1 || true
+    runuser -u deploy -- git -C "$HARNESS" push origin main >/dev/null 2>&1 || true
+    log "harness sync done"
+  fi
+else
+  log "git sync skipped (set ARGUS_ENABLE_GIT_SYNC=1 to enable; ARGUS_SKIP_GIT_SYNC=1 overrides)"
 fi
 
 ISSUE_NUM=$(python3 -c "import json;print(json.load(open('data/issues/$WEEK.json'))['number'])" 2>/dev/null || echo "?")

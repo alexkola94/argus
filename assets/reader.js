@@ -1,11 +1,16 @@
 (() => {
+  document.querySelectorAll('nav a[href]').forEach(link => {
+    const target = new URL(link.href, location.href);
+    if (target.origin === location.origin && target.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+  });
   const form = document.querySelector('.reader-tools');
   if (!form) return;
   const search = form.querySelector('#story-search');
   const topic = form.querySelector('#story-topic');
   const articles = [...document.querySelectorAll('.story-list article')];
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('el');
-  const records = articles.map(article => ({ article, text: normalize(article.textContent), topics: JSON.parse(article.dataset.topics || '[]') }));
+  const storyText = article => ['.meta', 'h2', '.summary'].map(selector => article.querySelector(selector)?.textContent || '').join(' ');
+  const records = articles.map(article => ({ article, text: normalize(storyText(article)), topics: JSON.parse(article.dataset.topics || '[]') }));
   function filter() {
     const query = normalize(search.value.trim());
     let count = 0;
@@ -16,11 +21,29 @@
       if (visible) count++;
     }
     form.querySelector('#story-count').textContent = `${count} από ${articles.length} θέματα`;
+    const indexCount = query || topic.value ? `${count} από ${articles.length} θέματα` : `${articles.length} θέματα`;
+    const indexLabel = document.querySelector('.mobile-index summary');
+    if (indexLabel) indexLabel.textContent = `Στο δελτίο · ${indexCount}`;
+    const desktopCount = document.querySelector('.desk-index > p');
+    if (desktopCount) desktopCount.textContent = indexCount;
     document.querySelector('#no-stories').hidden = count > 0;
   }
+  document.querySelector('.reset-story-filters')?.addEventListener('click', () => { form.reset(); search.focus(); });
   form.hidden = false;
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', filter);
   form.addEventListener('reset', () => { search.value = ''; topic.value = ''; filter(); });
+  // Carry keyboard focus with the native fragment jump into the selected story.
+  document.querySelectorAll('.desk-index a, .mobile-index a, .jump-stories, .foundation-skip-link').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target || !(target.closest('.story-list') || ['stories', 'content'].includes(target.id))) return;
+      const index = link.closest('.mobile-index');
+      if (index) index.open = false;
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    });
+  });
   filter();
 })();

@@ -6,6 +6,7 @@ Usage:
     python3 pipeline/render.py
 """
 import html as _html
+import hashlib
 import json
 import math
 import shutil
@@ -25,6 +26,9 @@ DAILY = DATA / "daily"
 SITE = _REPO / "site"
 
 STYLE = (_REPO / "assets" / "newswire.css").read_text(encoding="utf-8")
+
+STYLE_VERSION = hashlib.sha256(STYLE.encode()).hexdigest()[:12]
+READER_VERSION = hashlib.sha256((_REPO / "assets" / "reader.js").read_bytes()).hexdigest()[:12]
 
 # Canonical public base for sitemap.xml, robots.txt, canonical links and the
 # feeds. config.env on the VPS sets SITE_BASE_URL=https://ai.generalsvc.com.
@@ -82,6 +86,9 @@ def item_block(it, index=None):
 
 
 def story_list(items):
+    if not items:
+        return ("<div class='wrap wide reading-layout' id='stories'><div class='story-content'>"
+                "<p class='empty-edition'>Δεν υπάρχουν θέματα σε αυτή την έκδοση.</p></div></div>")
     links = []
     articles = []
     for index, item in enumerate(items, 1):
@@ -90,8 +97,8 @@ def story_list(items):
         articles.append(item_block(item, index))
     topics = sorted({str(topic) for item in items for topic in item.get("topics", [])})
     options = "".join(f"<option value='{esc(topic)}'>{esc(topic)}</option>" for topic in topics)
-    controls = ("<form class='reader-tools' role='search' hidden><label>Αναζήτηση στο τεύχος<input type='search' id='story-search' placeholder='Τίτλος, πηγή ή λέξη…'></label>"
-                f"<label>Θέμα<select id='story-topic'><option value=''>Όλα τα θέματα</option>{options}</select></label>"
+    controls = ("<form class='reader-tools' role='search' hidden><label>Αναζήτηση στο τεύχος<input type='search' id='story-search' aria-controls='story-list' enterkeyhint='search' autocomplete='off' placeholder='Τίτλος, πηγή ή λέξη…'></label>"
+                f"<label>Θέμα<select id='story-topic' aria-controls='story-list'><option value=''>Όλα τα θέματα</option>{options}</select></label>"
                 "<button type='reset'>Καθαρισμός</button><p id='story-count' role='status' aria-live='polite'></p></form>")
     index_html = f"<ol>{''.join(links)}</ol>"
     return (
@@ -99,7 +106,7 @@ def story_list(items):
         f"<details class='mobile-index'><summary>Στο δελτίο · {len(items)} θέματα</summary>{index_html}</details>"
         f"<aside class='desk-index' aria-label='Περιεχόμενα έκδοσης'><h2>Στο δελτίο</h2>"
         f"<p>{len(items)} θέματα</p>{index_html}</aside>"
-        f"<div class='story-content'>{controls}<div class='story-list'>{''.join(articles)}</div><p id='no-stories' hidden>Δεν βρέθηκαν θέματα. Δοκιμάστε άλλη λέξη ή κατηγορία.</p></div></div>"
+        f"<div class='story-content'>{controls}<div class='story-list' id='story-list'>{''.join(articles)}</div><p id='no-stories' hidden>Δεν βρέθηκαν θέματα. Δοκιμάστε άλλη λέξη ή κατηγορία. <button type='button' class='reset-story-filters'>Καθαρισμός φίλτρων</button></p></div></div>"
     )
 
 
@@ -146,8 +153,8 @@ def _head(title, description="", path="/"):
         f"<meta name='twitter:description' content='{esc(desc)}'>"
         f"<script type='application/ld+json'>{ld}</script>"
         "<link rel='stylesheet' href='/foundation.css'>"
-        "<link rel='stylesheet' href='/style.css'>"
-        "<script src='/reader.js' defer></script></head><body>"
+        f"<link rel='stylesheet' href='/style.css?v={STYLE_VERSION}'>"
+        f"<script src='/reader.js?v={READER_VERSION}' defer></script></head><body>"
         "<a class='foundation-skip-link' href='#content'>Μετάβαση στο περιεχόμενο</a>"
     )
 
@@ -184,7 +191,7 @@ def issue_facts(issue):
 def _hero(latest):
     return (
         "<div class='hero'>"
-        f"<time>{esc(_fmt_date(latest.get('date_from')))} → {esc(_fmt_date(latest.get('date_to')))}</time>"
+        f"<time datetime='{esc(latest.get('date_from') or '')}'>{esc(_fmt_date(latest.get('date_from')))} → {esc(_fmt_date(latest.get('date_to')))}</time>"
         f"<h1>Η εβδομάδα στην τεχνητή νοημοσύνη</h1><p class='issue-edition'>{esc(week_title(latest))}</p>"
         + issue_facts(latest) +
         f"<a class='jump-stories' href='#stories'>Στα {len(latest.get('items', []))} θέματα <span aria-hidden='true'>↓</span></a>"
@@ -288,7 +295,7 @@ def render_daily_page(daily):
 
 def render_daily_index(dailies):
     out = [_head("Καθημερινές | Argus", "Όλες οι ημερήσιες συνόψεις του Argus — ειδήσεις τεχνητής νοημοσύνης στα ελληνικά.", "/daily.html"), _nav()]
-    out.append("<main id='content' tabindex='-1'><div class='wrap'>")
+    out.append("<main id='content' tabindex='-1' class='edition-index'><div class='wrap'>")
     out.append("<div class='hero'><time>Καθημερινά δελτία</time><h1>Καθημερινές</h1></div>")
     for d in dailies:
         out.append(
@@ -305,11 +312,11 @@ def render_daily_index(dailies):
 
 def render_archive(issues, dailies):
     out = [_head("Αρχείο | Argus", "Το αρχείο όλων των τευχών του Argus — ειδήσεις τεχνητής νοημοσύνης στα ελληνικά.", "/archive.html"), _nav(len(issues) if issues else None, has_dailies=bool(dailies))]
-    out.append("<main id='content' tabindex='-1'><div class='wrap'>")
+    out.append("<main id='content' tabindex='-1' class='edition-index'><div class='wrap'>")
     out.append("<div class='hero'><time>Όλα τα τεύχη</time><h1>Αρχείο</h1></div>")
     if dailies:
         out.append("<section class='editorial'><h2>Καθημερινά</h2></section>")
-        for d in dailies:
+        for d in reversed(dailies):
             out.append(
                 f"<article class='item'><div class='meta'><span class='src'>ΚΑΘΗΜΕΡΙΝΑ #{d['number']}</span>"
                 f"<span class='dot'>·</span><span>{esc(_fmt_date(d['day']))}</span>"
@@ -317,7 +324,7 @@ def render_archive(issues, dailies):
                 f"<h2><a href='/daily/{esc(d['day'])}.html'>{esc(daily_title(d))}</a></h2></article>"
             )
     out.append("<section class='editorial'><h2>Εβδομαδιαία τεύχη</h2></section>")
-    for issue in issues:
+    for issue in reversed(issues):
         out.append(
             f"<article class='item'><div class='meta'><span class='src'>ΤΕΥΧΟΣ {issue['number']}</span>"
             f"<span class='dot'>·</span><span>{esc(issue['week'])}</span>"

@@ -1,6 +1,6 @@
 services:
   greek-ai-news:
-    image: nginx:alpine
+    image: security-nginx:20261025
     container_name: greek-ai-news
     restart: unless-stopped
     volumes:

@@ -1,0 +1,266 @@
+{
+  "number": 10,
+  "week": "2026-W44",
+  "date_from": "2026-10-25T22:00:00+00:00",
+  "date_to": "2026-11-01T22:00:00+00:00",
+  "published_at": "2026-11-02T04:05:25.955467+00:00",
+  "status": "published",
+  "editorial": "Τα σμήνη AI agents στο Minecraft δεν κατάφεραν να οργανώσουν έναν πολιτισμό και κατέληξαν στη γραφειοκρατία, ένα εύγλωττο παράδειγμα της απόστασης ανάμεσα στη συνεργασία πολλών πρακτόρων και στην επίτευξη ενός κοινού στόχου. Παράλληλα, αρκετές έρευνες εστιάζουν στο πώς οι ρομποτικοί πράκτορες μαθαίνουν να σχεδιάζουν ενέργειες, να αξιοποιούν μνήμη και να μεταφέρουν όσα έμαθαν από βίντεο σε πραγματικές εργασίες. Ξεχωρίζουν επίσης οι ειδήσεις για τα όρια που θέτει η Anthropic στην κλωνοποίηση παιχνιδιών και για το παραθυράκι υδατογράφησης σε παλαιότερα μοντέλα της. Μαζί με την αλλαγή χρέωσης της Proton και την επέκταση του εντοπισμού σφαλμάτων της Greptile, τα θέματα δείχνουν ότι η ανάπτυξη της AI αφορά τόσο τις δυνατότητες των μοντέλων όσο και τον έλεγχο, το κόστος και την αξιοπιστία τους.",
+  "items": [
+    {
+      "id": "8f7e0709d34eb152",
+      "source": "hackernews",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-agent-swarms-unleashed-in-minecraft-to-build-a-thriving-civilization-50-agent-teams-fail-after-falling-into-paralyzing-bureaucracy",
+      "title": "AI agent swarms in Minecraft fail to build civilization, drown in bureaucracy",
+      "greek_title": "Σμήνη AI agents στο Minecraft αποτυγχάνουν να χτίσουν πολιτισμό και βυθίζονται στη γραφειοκρατία",
+      "greek_summary": "Πείραμα με ομάδες αυτόνομων AI agents στο Minecraft έδειξε ότι δυσκολεύτηκαν να οργανωθούν και να δημιουργήσουν έναν λειτουργικό πολιτισμό, καθώς αναλώθηκαν σε γραφειοκρατικές διαδικασίες. Το αποτέλεσμα αναδεικνύει τις προκλήσεις του συντονισμού πολλών agents και τα όρια της αυτόνομης συνεργασίας τους.",
+      "topics": [
+        "AI agents",
+        "multi-agent systems",
+        "Minecraft"
+      ],
+      "technical": true,
+      "published_at": "2026-11-01T13:47:24+00:00",
+      "media": null
+    },
+    {
+      "id": "fe548f5497379fbf",
+      "source": "hackernews",
+      "url": "https://nolanlawson.com/2026/10/28/the-ai-cost-of-javascript-frameworks/",
+      "title": "The AI cost of JavaScript frameworks",
+      "greek_title": "Το κόστος των JavaScript frameworks για την τεχνητή νοημοσύνη",
+      "greek_summary": "Δεν παρέχεται κείμενο ή σύνοψη του άρθρου, οπότε δεν είναι δυνατό να προσδιοριστεί τι υποστηρίζει ή γιατί έχει σημασία. Ο τίτλος υποδηλώνει ότι εξετάζει το κόστος χρήσης JavaScript frameworks σε εφαρμογές τεχνητής νοημοσύνης.",
+      "topics": [
+        "JavaScript",
+        "frameworks",
+        "AI"
+      ],
+      "technical": false,
+      "published_at": "2026-11-01T06:06:19+00:00",
+      "media": null
+    },
+    {
+      "id": "2fe1a46c58aa5273",
+      "source": "hackernews",
+      "url": "https://blog.raed.dev/posts/proton-loser-thinking/",
+      "title": "It wasn't AI that flipped Proton's charge",
+      "greek_title": "Δεν ήταν η τεχνητή νοημοσύνη που οδήγησε την Proton να αλλάξει τη χρέωσή της",
+      "greek_summary": "Το άρθρο αμφισβητεί την εξήγηση ότι η AI ευθύνεται για την αλλαγή στις χρεώσεις της Proton. Έχει σημασία επειδή εξετάζει τι πραγματικά οδήγησε την εταιρεία στην απόφαση, αντί να αποδίδει αυτομάτως τις αυξήσεις κόστους στην τεχνητή νοημοσύνη.",
+      "topics": [
+        "Proton",
+        "τιμολόγηση",
+        "AI"
+      ],
+      "technical": false,
+      "published_at": "2026-11-01T18:53:55+00:00",
+      "media": null
+    },
+    {
+      "id": "94697ec49ac5116b",
+      "source": "hackernews",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ai-model-is-now-blocking-attempts-at-video-game-recreation-and-cloning-users-also-claim-non-malicious-generic-reverse-engineering-tasks-are-blocked",
+      "title": "Anthropic's Claude AI blocks video game cloning and reverse-engineering",
+      "greek_title": "Το Claude της Anthropic μπλοκάρει την κλωνοποίηση και την αντίστροφη μηχανική βιντεοπαιχνιδιών",
+      "greek_summary": "Σύμφωνα με την αναφορά, το Claude της Anthropic αρνείται να βοηθήσει σε εργασίες που σχετίζονται με την κλωνοποίηση βιντεοπαιχνιδιών ή την αντίστροφη μηχανική τους. Το θέμα αναδεικνύει πώς οι πολιτικές ασφαλείας των μοντέλων μπορούν να περιορίσουν χρήσεις που ενδέχεται να παραβιάζουν δικαιώματα πνευματικής ιδιοκτησίας.",
+      "topics": [
+        "Anthropic",
+        "Claude",
+        "πνευματική ιδιοκτησία"
+      ],
+      "technical": false,
+      "published_at": "2026-10-31T13:25:00+00:00",
+      "media": null
+    },
+    {
+      "id": "6a41f69c8ae7dde5",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.42141",
+      "title": "RoboArchitect: Automating the Design of Robotic Agents with Persistent Memory",
+      "greek_title": "RoboArchitect: Αυτοματοποιημένος σχεδιασμός ρομποτικών πρακτόρων με μόνιμη μνήμη",
+      "greek_summary": "Η εργασία παρουσιάζει το RoboArchitect, ένα σύστημα που βελτιώνει τον κώδικα-πλαίσιο ενός παγωμένου ρομποτικού μοντέλου, παρατηρώντας τις εκτελέσεις του, εντοπίζοντας αποτυχίες και δοκιμάζοντας διορθώσεις χωρίς να αλλάζει τα βάρη του μοντέλου. Η μέθοδος αυξάνει σημαντικά την επιτυχία σε άγνωστες σκηνές και εργασίες, ενώ μπορεί να αναπτύσσει στρατηγικές ελέγχου και να διατηρεί χρήσιμη εμπειρία στη μνήμη· αυτό αναδεικνύει τον σχεδιασμό του agent harness ως σημαντικό και αυτοματοποιήσιμο τρόπο βελτίωσης της ρομποτικής.",
+      "topics": [
+        "robotics",
+        "agents",
+        "persistent memory"
+      ],
+      "technical": true,
+      "published_at": "2026-10-29T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "4856767ee933b55f",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.42096",
+      "title": "CausalWAM: Learning the Causes of Actions in World Action Models",
+      "greek_title": "CausalWAM: Μάθηση των αιτιών των ενεργειών σε μοντέλα δράσης του κόσμου",
+      "greek_summary": "Η εργασία παρουσιάζει το CWAM, μια μέθοδο που διαχωρίζει τους λανθάνοντες παράγοντες που προκαλούν ενέργειες από εκείνους που χρειάζονται μόνο για την πρόβλεψη ολόκληρης της σκηνής. Με θεωρητική εγγύηση για την ανάκτηση των σχετικών με τη δράση παραγόντων και με πειράματα σε συνθετικά δεδομένα και πραγματικά ρομπότ, δείχνει ότι η αιτιώδης αυτή διάκριση μπορεί να βελτιώσει την αποδοτικότητα και την επιτυχία σε κλειστό βρόχο.",
+      "topics": [
+        "μοντέλα δράσης",
+        "αιτιώδης μάθηση",
+        "ρομποτική"
+      ],
+      "technical": true,
+      "published_at": "2026-10-29T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "b6f2a6fc6b2e5f64",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.16927",
+      "title": "WeFair: Fidelity-Aware Alignment from Human Feedback for Personalized Query Rewriting in Short-Video Search",
+      "greek_title": "WeFair: Ευθυγράμμιση με επίγνωση της πιστότητας για εξατομικευμένη αναδιατύπωση ερωτημάτων στην αναζήτηση σύντομων βίντεο",
+      "greek_summary": "Το WeFair είναι ένα σύστημα αναδιατύπωσης ερωτημάτων που χρησιμοποιεί ανθρώπινες επιδείξεις, προτιμήσεις και επαληθεύσεις για να αναγνωρίζει καλύτερα την εξατομικευμένη πρόθεση, περιορίζοντας την απόκλιση προς περιεχόμενο που απλώς ενισχύει την παρακολούθηση. Σε δοκιμές πέτυχε υψηλότερη ακρίβεια και διατήρηση πρόθεσης, ενώ σε πραγματική χρήση αύξησε τις αποτελεσματικές προβολές βίντεο και μείωσε τις επαναδιατυπώσεις· η σημασία του έγκειται στην εφαρμογή του σε αναζήτηση μεγάλης κλίμακας με αυστηρούς περιορισμούς καθυστέρησης.",
+      "topics": [
+        "εξατομίκευση",
+        "αναδιατύπωση ερωτημάτων",
+        "ευθυγράμμιση με ανθρώπινη ανατροφοδότηση"
+      ],
+      "technical": true,
+      "published_at": "2026-10-29T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "d66aef25dede87b8",
+      "source": "the-decoder",
+      "url": "https://the-decoder.com/anthropics-watermark-rollout-leaves-a-loophole-on-two-older-claude-models/",
+      "title": "Anthropic's watermark rollout leaves a loophole on two older Claude models",
+      "greek_title": "Υδατογράφημα της Anthropic: παραθυράκι σε δύο παλαιότερα μοντέλα Claude",
+      "greek_summary": "Η Anthropic επεκτείνει το υδατογράφημα κειμένου σε τέσσερα ακόμη μοντέλα Claude, ενόψει της προθεσμίας του Δεκεμβρίου που θέτει ο νόμος της ΕΕ για την ΤΝ. Ωστόσο, στα παλαιότερα Opus 4.6 και Sonnet 4.6 οι προγραμματιστές μπορούν να παρακάμψουν το υδατογράφημα αλλάζοντας μία παράμετρο δειγματοληψίας, με την εταιρεία να απαντά μόνο με προειδοποίηση συμμόρφωσης· αυτό εγείρει ερωτήματα για την αποτελεσματικότητα του μέτρου.",
+      "topics": [
+        "Anthropic",
+        "Claude",
+        "υδατογράφηση"
+      ],
+      "technical": false,
+      "published_at": "2026-10-31T19:20:55+00:00",
+      "media": null
+    },
+    {
+      "id": "a7904f9e100d0cfb",
+      "source": "wired",
+      "url": "https://www.wired.com/story/uncanny-valley-podcast-how-a-contractors-claude-agent-got-into-the-pentagon/",
+      "title": "How a Contractor’s Claude Agent Got Into the Pentagon",
+      "greek_title": "Πώς ο πράκτορας Claude ενός εργολάβου έφτασε στο Πεντάγωνο",
+      "greek_summary": "Το επεισόδιο του podcast Uncanny Valley συζητά πώς ένας εργολάβος χρησιμοποίησε έναν πράκτορα Claude στο Πεντάγωνο, μαζί με την προετοιμασία της Anthropic για IPO και εθελοντές που οργανώνονται για να αντιμετωπίσουν την ICE στις ενδιάμεσες εκλογές. Το θέμα έχει σημασία επειδή αγγίζει τη χρήση της τεχνητής νοημοσύνης σε κυβερνητικά περιβάλλοντα και ευρύτερες πολιτικές εξελίξεις.",
+      "topics": [
+        "Anthropic",
+        "Claude agent",
+        "Πεντάγωνο"
+      ],
+      "technical": false,
+      "published_at": "2026-10-30T21:19:26+00:00",
+      "media": null
+    },
+    {
+      "id": "97605e4207d463d1",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.40799",
+      "title": "CaPtain: A Pipeline for Post-Training Code-as-Policy Robot Agents",
+      "greek_title": "CaPtain: Μια διαδικασία εκπαίδευσης ρομποτικών πρακτόρων που γράφουν κώδικα ως πολιτική",
+      "greek_summary": "Η εργασία παρουσιάζει το CaPtain, μια ανοιχτή διαδικασία που εκπαιδεύει μικρά μοντέλα όρασης και γλώσσας να ελέγχουν ρομπότ γράφοντας κώδικα, με εποπτευόμενη μάθηση και ενισχυτική μάθηση πολλών γύρων. Ένας νέος «φυσικός κριτής» αποδίδει εύσημα στις ενέργειες του πράκτορα βάσει της επίδρασής τους στην πιθανότητα επιτυχίας· τα αποτελέσματα δείχνουν σημαντικές βελτιώσεις σε προσομοιώσεις και μεταφορά σε πραγματικό ρομπότ, χωρίς προνομιακές πληροφορίες κατά τη χρήση.",
+      "topics": [
+        "ρομποτική",
+        "ενισχυτική μάθηση",
+        "ανοιχτά μοντέλα"
+      ],
+      "technical": true,
+      "published_at": "2026-10-28T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "b923aca5a357d492",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.40339",
+      "title": "Wizard: Manipulate Any World in Real Time via Agentic Control",
+      "greek_title": "Wizard: Έλεγχος οποιουδήποτε κόσμου σε πραγματικό χρόνο μέσω πρακτόρων",
+      "greek_summary": "Η εργασία παρουσιάζει το Wizard, ένα μοντέλο κόσμου που επιτρέπει τον ακριβή έλεγχο κινήσεων χαρακτήρων σε πραγματικό χρόνο και τη μεταφορά του σε νέες σκηνές, χαρακτήρες και ενέργειες. Συνδυάζει δομημένες αναπαραστάσεις σκελετού και γεωμετρίας με ένα σύστημα πρακτόρων που διαχειρίζεται την κατάσταση του παιχνιδιού, ανοίγοντας τον δρόμο για πιο προσαρμόσιμα και συνεπή περιβάλλοντα παιχνιδιού.",
+      "topics": [
+        "world models",
+        "agents",
+        "video generation"
+      ],
+      "technical": true,
+      "published_at": "2026-10-28T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "60aa245493dd6bad",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.39497",
+      "title": "Does Scaling Toward AGI Depend on What System-1 Lets System-2 Execute?",
+      "greek_title": "Εξαρτάται η κλιμάκωση προς την AGI από το τι επιτρέπει στο Σύστημα 2 το Σύστημα 1;",
+      "greek_summary": "Το άρθρο εξετάζει ένα σχήμα συνεργασίας όπου το ελαφρύ Σύστημα 1 αξιολογεί τις υποψήφιες ενέργειες και επιτρέπει στο δαπανηρό Σύστημα 2 να εκτελεί μόνο όσες αξίζουν το κόστος. Υποστηρίζει ότι έτσι μπορεί να μειωθεί ο υπολογιστικός φόρτος, ενώ προτείνει την πυκνότητα των αλληλεπιδράσεων που έχουν αξία ως νέο μέτρο αποδοτικότητας της κλιμάκωσης· η εξοικονόμηση, ωστόσο, επηρεάζεται από σφάλματα πρόβλεψης και αλλαγές στην κατανομή των δεδομένων.",
+      "topics": [
+        "AGI",
+        "κλιμάκωση υπολογισμού",
+        "αυτόνομοι πράκτορες"
+      ],
+      "technical": true,
+      "published_at": "2026-10-28T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "fa05f3824343aeab",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.40748",
+      "title": "WorldBridge: Bridging Video and Action for Task Generalization in World Action Models",
+      "greek_title": "WorldBridge: Γεφυρώνοντας βίντεο και δράση για γενίκευση εργασιών σε μοντέλα δράσης του κόσμου",
+      "greek_summary": "Η μελέτη εξετάζει πώς η πρόβλεψη βίντεο και η σύνδεσή της με εκτελέσιμες ενέργειες βοηθούν τα ρομπότ να εκτελούν νέες εργασίες. Παρουσιάζει το WorldBridge, ένα μοντέλο με ξεχωριστούς ειδικούς για βίντεο και δράση, και δείχνει ότι η ευρύτερη κάλυψη βίντεο μαζί με λίγες επιδείξεις δράσης βελτιώνει σημαντικά τη γενίκευση σε πολλαπλά benchmarks. Η προσέγγιση έχει σημασία επειδή υποδεικνύει πώς τα ρομπότ μπορούν να αξιοποιούν οπτική εμπειρία για νέες εργασίες, ακόμη και με περιορισμένη εποπτεία ενεργειών.",
+      "topics": [
+        "robotics",
+        "world models",
+        "task generalization"
+      ],
+      "technical": true,
+      "published_at": "2026-10-28T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "9f546bf7f00d519c",
+      "source": "papers",
+      "url": "https://huggingface.co/papers/2610.40373",
+      "title": "HiFOR: Hierarchical Foresight with Action-Guided World Grounding for Vision-Language-Action Model",
+      "greek_title": "HiFOR: Ιεραρχική πρόβλεψη και καθοδήγηση ενεργειών για μοντέλα όρασης-γλώσσας-δράσης",
+      "greek_summary": "Η εργασία παρουσιάζει το HiFOR, ένα πλαίσιο για ρομποτικούς χειρισμούς που προβλέπει από κοινού τη βραχυπρόθεσμη εξέλιξη της κατάστασης, ενδιάμεσα ορόσημα και τελικούς στόχους. Ανακτά επιλεκτικά τις πιο σχετικές μελλοντικές πληροφορίες για κάθε ενέργεια, βελτιώνοντας την καθοδήγηση της δράσης· τα πειράματα σε προσομοιώσεις και πραγματικά ρομπότ δείχνουν την αποτελεσματικότητά του.",
+      "topics": [
+        "robotics",
+        "VLA",
+        "world models"
+      ],
+      "technical": true,
+      "published_at": "2026-10-28T20:00:00+00:00",
+      "media": null
+    },
+    {
+      "id": "250e5d8f302445e7",
+      "source": "openai",
+      "url": "https://openai.com/index/greptile-code-review-codex-astra",
+      "title": "Greptile takes bug detection beyond code review with GPT-6 Astra",
+      "greek_title": "Η Greptile επεκτείνει τον εντοπισμό σφαλμάτων πέρα από την αναθεώρηση κώδικα με το GPT-6 Astra",
+      "greek_summary": "Το άρθρο περιγράφει πώς η Greptile αξιοποιεί το GPT-6 Astra για να δοκιμάζει ροές εργασιών χρηστών, το Daybreak για να ενισχύει την ασφάλεια και το Codex για να περιορίζει την επανεργασία. Παρουσιάζει τη χρήση εργαλείων OpenAI στη διαδικασία ανάπτυξης λογισμικού, πέρα από τον έλεγχο κώδικα.",
+      "topics": [
+        "openai",
+        "agent",
+        "software development"
+      ],
+      "technical": false,
+      "published_at": "2026-10-26T22:00:00+00:00",
+      "media": null
+    }
+  ],
+  "stats": {
+    "items_total": 122,
+    "items_included": 15,
+    "technical": 9,
+    "per_source": {
+      "hackernews": 4,
+      "papers": 8,
+      "the-decoder": 1,
+      "wired": 1,
+      "openai": 1
+    },
+    "videos_transcribed": 0,
+    "videos_total": 0,
+    "dropped": 0
+  }
+}

@@ -52,7 +52,7 @@ issue is and invite reading.
   before release. See repository `docs/product-refinement-2026-10-24.md`.
 
 ## What it is NOT
-- Not a marketing landing page (Persuade). 
+- Not a marketing landing page (Persuade).
 - Not a dashboard/editor (Operate).
 - Not a portfolio/showcase (Experience).
 - Do not add accounts, tiers, pricing, CTAs, or conversion surfaces.
