@@ -419,7 +419,7 @@ def render_rss(latest):
             f"<description>{esc(it.get('greek_summary') or '')}</description>"
             "</item>"
         )
-    base = config.get_env("SITE_BASE_URL", "http://46.225.237.118").rstrip("/")
+    base = config.get_env("SITE_BASE_URL", "http://2.29.159.122").rstrip("/")
     return (
         "<?xml version='1.0' encoding='UTF-8'?>"
         "<rss version='2.0'><channel>"
@@ -450,7 +450,7 @@ def render_rss_daily(daily):
             f"<description>{esc(it.get('greek_summary') or '')}</description>"
             "</item>"
         )
-    base = config.get_env("SITE_BASE_URL", "http://46.225.237.118").rstrip("/")
+    base = config.get_env("SITE_BASE_URL", "http://2.29.159.122").rstrip("/")
     return (
         "<?xml version='1.0' encoding='UTF-8'?>"
         "<rss version='2.0'><channel>"
@@ -463,7 +463,7 @@ def render_rss_daily(daily):
 
 
 def render_jsonfeed(latest):
-    base = config.get_env("SITE_BASE_URL", "http://46.225.237.118").rstrip("/")
+    base = config.get_env("SITE_BASE_URL", "http://2.29.159.122").rstrip("/")
     items = []
     for it in latest.get("items", []):
         items.append({
