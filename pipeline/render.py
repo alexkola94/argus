@@ -154,7 +154,7 @@ def _head(title, description="", path="/"):
         f"<script type='application/ld+json'>{ld}</script>"
         "<link rel='stylesheet' href='/foundation.css'>"
         f"<link rel='stylesheet' href='/style.css?v={STYLE_VERSION}'>"
-        f"<script src='/reader.js?v={READER_VERSION}' defer></script></head><body>"
+        f"<script src='/reader.js?v={READER_VERSION}' defer></script><script src='/m.js' defer></script></head><body>"
         "<a class='foundation-skip-link' href='#content'>Μετάβαση στο περιεχόμενο</a>"
     )
 
