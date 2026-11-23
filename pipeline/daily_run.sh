@@ -40,8 +40,12 @@ python3 pipeline/build_daily.py --day "$DAY" --limit 12 --out "$CANDIDATE"
 stage=review
 # A private folder per run: root must not write to a predictable /tmp name.
 REVIEW_DIR=$(mktemp -d /tmp/argus-daily-review.XXXXXX)
-python3 pipeline/review_text.py "$CANDIDATE" > "$REVIEW_DIR/review.txt"
-srv-opp-review "$REVIEW_DIR/review.txt" --kind article --site argus > "$REVIEW_DIR/review.out" 2>&1 && rc=0 || rc=$?
+python3 pipeline/review_text.py "$CANDIDATE" "$REVIEW_DIR"
+rc=0
+# With no parts the glob stays literal, so the review fails on a missing file and nothing publishes.
+for part in "$REVIEW_DIR"/part-*.txt; do
+  srv-opp-review "$part" --kind article --site argus >> "$REVIEW_DIR/review.out" 2>&1 || { rc=$?; break; }
+done
 if [ "$rc" != "0" ]; then
   trap - ERR
   rm -f "$CANDIDATE"

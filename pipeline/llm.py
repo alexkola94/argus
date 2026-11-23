@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""LLM client: every Argus call goes through the shared local meter to Claude Haiku 5.5.
+"""LLM client: every Argus call goes through the shared local meter to Claude Sonnet 5.5.
 
-Uses the installed claude_meter module (tier "classify" = claude-haiku-5-5). One
+Uses the installed claude_meter module (tier "draft" = claude-sonnet-5-5). One
 attempt only: a retry after a lost reply could charge twice, so any meter failure
 raises and stops the run before anything is published.
 
@@ -26,7 +26,7 @@ def chat(messages: List[Dict[str, str]], max_tokens=None, temperature=None):
         sys.path.insert(0, METER_DIR)
     import claude_meter
     user = "\n\n".join(m["content"] for m in messages if m.get("role") == "user")
-    return claude_meter.generate("argus", SYSTEM, user, "classify").strip()
+    return claude_meter.generate("argus", SYSTEM, user, "draft").strip()
 
 
 def main():

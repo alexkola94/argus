@@ -74,16 +74,17 @@ def main():
         sys.exit(f"[summarize] missing items file: {path}")
     items = json.loads(path.read_text())
 
-    todo = [it for it in items if args.force or not it.get("processed")]
+    # A story with no source text can only be guessed from its title, so it never reaches the model.
+    for it in items:
+        if (args.force or not it.get("processed")) and not (it.get("text") or "").strip():
+            it["processed"] = True
+            it["status"] = "dropped"
+    todo = [it for it in items if (args.force or not it.get("processed")) and (it.get("text") or "").strip()]
     print(f"[summarize] {len(items)} total, {len(todo)} to process (max {args.limit})", file=sys.stderr)
     todo = todo[: args.limit]
 
     try:
         for i, item in enumerate(todo, 1):
-            if not item.get("text") and not item.get("title"):
-                item["processed"] = True
-                item["status"] = "dropped"
-                continue
             result = summarize_item(item)
             item["processed"] = True
             if result is None:
