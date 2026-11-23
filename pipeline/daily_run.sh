@@ -38,15 +38,18 @@ python3 pipeline/build_daily.py --day "$DAY" --limit 12 --out "$CANDIDATE"
 
 # --- PM review gate: only exit 0 may publish (owner rule). ---
 stage=review
-python3 pipeline/review_text.py "$CANDIDATE" > /tmp/argus-daily-review.txt
-srv-opp-review /tmp/argus-daily-review.txt --kind article --site argus > /tmp/argus-daily-review.out 2>&1 && rc=0 || rc=$?
+# A private folder per run: root must not write to a predictable /tmp name.
+REVIEW_DIR=$(mktemp -d /tmp/argus-daily-review.XXXXXX)
+python3 pipeline/review_text.py "$CANDIDATE" > "$REVIEW_DIR/review.txt"
+srv-opp-review "$REVIEW_DIR/review.txt" --kind article --site argus > "$REVIEW_DIR/review.out" 2>&1 && rc=0 || rc=$?
 if [ "$rc" != "0" ]; then
   trap - ERR
   rm -f "$CANDIDATE"
   log "review: rc=$rc, not published"
-  notify "Ο έλεγχος σταμάτησε τη σύνοψη $DAY (κωδικός $rc). Δεν δημοσιεύτηκε. Δες /tmp/argus-daily-review.out"
+  notify "Ο έλεγχος σταμάτησε τη σύνοψη $DAY (κωδικός $rc). Δεν δημοσιεύτηκε. Δες $REVIEW_DIR/review.out"
   exit 1
 fi
+rm -rf "$REVIEW_DIR"
 log "review: ship"
 [ ! -f "$CANDIDATE" ] || mv "$CANDIDATE" "data/daily/$DAY.json"
 stage=render

@@ -66,16 +66,19 @@ python3 pipeline/build_issue.py --week "$WEEK" --limit 15 --out "$CANDIDATE"
 
 # --- PM review gate: one critic, argus lens. Only exit 0 may publish (owner rule). ---
 stage=review
-python3 pipeline/review_text.py "$CANDIDATE" > /tmp/argus-review.txt
-srv-opp-review /tmp/argus-review.txt --kind article --site argus > /tmp/argus-review.out 2>&1 && rc=0 || rc=$?
+# A private folder per run: root must not write to a predictable /tmp name.
+REVIEW_DIR=$(mktemp -d /tmp/argus-review.XXXXXX)
+python3 pipeline/review_text.py "$CANDIDATE" > "$REVIEW_DIR/review.txt"
+srv-opp-review "$REVIEW_DIR/review.txt" --kind article --site argus > "$REVIEW_DIR/review.out" 2>&1 && rc=0 || rc=$?
 if [ "$rc" != "0" ]; then
   trap - ERR
   rm -f "$CANDIDATE"
   log "review: rc=$rc, not published"
   lr_write result blocked stage review finished "$(date -u +%FT%TZ)" || true
-  notify "Ο έλεγχος σταμάτησε το τεύχος $WEEK (κωδικός $rc). Δεν δημοσιεύτηκε. Δες /tmp/argus-review.out"
+  notify "Ο έλεγχος σταμάτησε το τεύχος $WEEK (κωδικός $rc). Δεν δημοσιεύτηκε. Δες $REVIEW_DIR/review.out"
   exit 1
 fi
+rm -rf "$REVIEW_DIR"
 log "review: ship"
 [ ! -f "$CANDIDATE" ] || mv "$CANDIDATE" "data/issues/$WEEK.json"
 stage=render
