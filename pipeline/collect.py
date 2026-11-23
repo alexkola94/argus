@@ -108,10 +108,10 @@ def parse_date(text):
     """RFC822 (RSS pubDate) or ISO."""
     if not text:
         return None
-    dt = parsedate_to_datetime(text)
-    if dt is not None:
-        return dt
-    return parse_iso(text)
+    try:
+        return parsedate_to_datetime(text)
+    except (TypeError, ValueError):
+        return parse_iso(text)
 
 
 def week_window(week):

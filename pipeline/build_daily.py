@@ -56,6 +56,7 @@ def main():
     ap.add_argument("--day", default=None, help="<YYYY-MM-DD> (default: today)")
     ap.add_argument("--limit", type=int, default=12)
     ap.add_argument("--items-dir", default="data/items/daily")
+    ap.add_argument("--out", default=None, help="write here until the review gate passes")
     args = ap.parse_args()
 
     start, end, day = day_window()
@@ -106,7 +107,7 @@ def main():
     }
 
     DAILY_DIR.mkdir(parents=True, exist_ok=True)
-    issue_path = DAILY_DIR / f"{day}.json"
+    issue_path = Path(args.out) if args.out else DAILY_DIR / f"{day}.json"
     issue_path.write_text(json.dumps(issue, ensure_ascii=False, indent=2) + "\n")
     print(
         f"[build_daily] wrote daily brief #{issue['number']} ({day}) with {len(picked)} items -> {issue_path}",

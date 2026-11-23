@@ -96,6 +96,7 @@ def main():
     ap.add_argument("--issues-dir", default="data/issues")
     ap.add_argument("--date-from", default=None)
     ap.add_argument("--date-to", default=None)
+    ap.add_argument("--out", default=None, help="write here until the review gate passes")
     args = ap.parse_args()
 
     items_path = Path(args.items_dir) / f"{args.week}.json"
@@ -146,7 +147,7 @@ def main():
     }
 
     Path(args.issues_dir).mkdir(parents=True, exist_ok=True)
-    issue_path = Path(args.issues_dir) / f"{args.week}.json"
+    issue_path = Path(args.out) if args.out else Path(args.issues_dir) / f"{args.week}.json"
     issue_path.write_text(json.dumps(issue, ensure_ascii=False, indent=2) + "\n")
     print(f"[build_issue] wrote issue #{issue['number']} ({args.week}) with {len(picked)} items -> {issue_path}", file=sys.stderr)
 

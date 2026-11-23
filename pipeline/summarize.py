@@ -35,14 +35,6 @@ def _extract_json(text):
             return json.loads(cand)
         except (json.JSONDecodeError, TypeError):
             continue
-    # Truncated JSON (model hit max_tokens): salvage the fields we care about.
-    title = re.search(r'"greek_title"\s*:\s*"([^"]*)"', text)
-    summary = re.search(r'"greek_summary"\s*:\s*"([^"]*)"', text)
-    if title or summary:
-        return {
-            "greek_title": title.group(1) if title else None,
-            "greek_summary": summary.group(1) if summary else "",
-        }
     return None
 
 
@@ -50,14 +42,15 @@ def summarize_item(item, temperature=0.3):
     prompt = prompts.summarize_item(item)
     text = llm.chat(prompts.user_message(prompt), max_tokens=800, temperature=temperature)
     parsed = _extract_json(text)
-    if not parsed:
-        # Fallback: never leak the model's JSON scaffolding into the description.
-        flat = re.sub(r"```(?:json)?", "", text).strip()
-        return {"greek_title": item["title"], "greek_summary": flat[:500], "topics": [], "technical": bool(item.get("technical"))}
+    summary = parsed.get("greek_summary") if isinstance(parsed, dict) else None
+    if not isinstance(summary, str) or not summary.strip():
+        return None  # broken reply: the caller drops the story, raw model text is never published
+    title = parsed.get("greek_title")
+    topics = parsed.get("topics")
     return {
-        "greek_title": str(parsed.get("greek_title", item["title"]))[:300],
-        "greek_summary": str(parsed.get("greek_summary", ""))[:1000],
-        "topics": [str(t)[:50] for t in parsed.get("topics", [])][:5],
+        "greek_title": (title if isinstance(title, str) and title.strip() else item["title"])[:300],
+        "greek_summary": summary[:1000],
+        "topics": [str(t)[:50] for t in topics][:5] if isinstance(topics, list) else [],
         "technical": bool(parsed.get("technical", False)) or bool(item.get("technical")),
     }
 
@@ -85,20 +78,26 @@ def main():
     print(f"[summarize] {len(items)} total, {len(todo)} to process (max {args.limit})", file=sys.stderr)
     todo = todo[: args.limit]
 
-    for i, item in enumerate(todo, 1):
-        if not item.get("text") and not item.get("title"):
+    try:
+        for i, item in enumerate(todo, 1):
+            if not item.get("text") and not item.get("title"):
+                item["processed"] = True
+                item["status"] = "dropped"
+                continue
+            result = summarize_item(item)
             item["processed"] = True
-            item["status"] = "dropped"
-            continue
-        result = summarize_item(item)
-        item.update(result)
-        item["processed"] = True
-        item["status"] = "summarized"
-        print(f"[summarize] {i}/{len(todo)} [{item['source']}] {item['greek_title'][:50]}", file=sys.stderr)
-        if i % _BATCH == 0:
-            path.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n")
-
-    path.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n")
+            if result is None:
+                item["status"] = "dropped"
+                print(f"[summarize] {i}/{len(todo)} [{item['source']}] dropped: broken model JSON", file=sys.stderr)
+            else:
+                item.update(result)
+                item["status"] = "summarized"
+                print(f"[summarize] {i}/{len(todo)} [{item['source']}] {item['greek_title'][:50]}", file=sys.stderr)
+            if i % _BATCH == 0:
+                path.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n")
+    finally:
+        # Keep paid results when the meter stops the run, so a rerun does not charge for them again.
+        path.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n")
     print(f"[summarize] done; wrote {path}", file=sys.stderr)
 
 

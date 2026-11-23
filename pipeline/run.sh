@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# greek-ai-news weekly runner. Invoked by systemd (root): reads the root-only LLM
-# key from /etc/openclaw-agent.env via config.py, runs collect -> video ->
-# summarize -> build_issue -> render, commits data/, and notifies Alex on Discord.
+# greek-ai-news weekly runner. Invoked by systemd (root): runs collect -> video ->
+# summarize (AI via the shared meter) -> build_issue -> review -> render, commits
+# data/, and notifies Alex on Discord.
 set -euo pipefail
 
 REPO=/home/deploy/apps/greek-ai-news
@@ -60,39 +60,24 @@ python3 pipeline/transcribe.py --week "$WEEK" --limit 2 || true   # best-effort
 stage=summarize
 python3 pipeline/summarize.py --week "$WEEK" --limit 20
 stage=build_issue
-python3 pipeline/build_issue.py --week "$WEEK" --limit 15
+# render.py publishes everything in data/, so the issue stays outside it until review returns 0.
+CANDIDATE="$REPO/.candidate-$WEEK.json"
+python3 pipeline/build_issue.py --week "$WEEK" --limit 15 --out "$CANDIDATE"
 
-# --- PM review gate (2026-09-04): one critic, argus lens. Blocks only on KILL. ---
+# --- PM review gate: one critic, argus lens. Only exit 0 may publish (owner rule). ---
 stage=review
-python3 - "$WEEK" <<'PY' > /tmp/argus-review.txt
-import json, sys
-w = sys.argv[1]
-d = json.load(open('data/issues/%s.json' % w))
-def clip(s, n):
-    s = (s or '').strip()
-    if len(s) <= n:
-        return s
-    cut = s[:n]
-    i = cut.rfind(' ')
-    return (cut[:i] if i > 0 else cut) + '\u2026'
-txt = clip(d.get('editorial', '') or '', 3000)
-for it in d.get('items', [])[:12]:
-    src = it.get('source') or ''
-    url = it.get('url') or ''
-    txt += '\n- [%s] %s: %s\n   URL: %s' % (src, it.get('greek_title') or it.get('title') or '', clip(it.get('greek_summary') or '', 300), url)
-print(clip(txt, 3000))
-PY
+python3 pipeline/review_text.py "$CANDIDATE" > /tmp/argus-review.txt
 srv-opp-review /tmp/argus-review.txt --kind article --site argus > /tmp/argus-review.out 2>&1 && rc=0 || rc=$?
-if [ "$rc" = "3" ]; then
+if [ "$rc" != "0" ]; then
   trap - ERR
-  log "review: KILL — abort publish"
-  notify "Review gate KILL το τεύχος $WEEK — δεν δημοσιεύτηκε. Δες /tmp/argus-review.out"
+  rm -f "$CANDIDATE"
+  log "review: rc=$rc, not published"
+  lr_write result blocked stage review finished "$(date -u +%FT%TZ)" || true
+  notify "Ο έλεγχος σταμάτησε το τεύχος $WEEK (κωδικός $rc). Δεν δημοσιεύτηκε. Δες /tmp/argus-review.out"
   exit 1
-elif [ "$rc" != "0" ]; then
-  log "review: rc=$rc (publishing anyway)"
-else
-  log "review: ship"
 fi
+log "review: ship"
+[ ! -f "$CANDIDATE" ] || mv "$CANDIDATE" "data/issues/$WEEK.json"
 stage=render
 python3 pipeline/render.py
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# greek-ai-news daily brief runner. Invoked by systemd (root): reads the root-only
-# LLM key via config.py, runs collect -> summarize -> build_daily -> render, commits
+# greek-ai-news daily brief runner. Invoked by systemd (root): runs collect ->
+# summarize (AI via the shared meter) -> build_daily -> review -> render, commits
 # data/, and notifies Alex on Discord. Lighter than the weekly run (no video/transcribe).
 set -euo pipefail
 
@@ -32,7 +32,23 @@ python3 pipeline/collect.py --day --limit 40
 stage=summarize
 python3 pipeline/summarize.py --file "data/items/daily/$DAY.json" --limit 30
 stage=build_daily
-python3 pipeline/build_daily.py --day "$DAY" --limit 12
+# render.py publishes everything in data/, so the brief stays outside it until review returns 0.
+CANDIDATE="$REPO/.candidate-daily-$DAY.json"
+python3 pipeline/build_daily.py --day "$DAY" --limit 12 --out "$CANDIDATE"
+
+# --- PM review gate: only exit 0 may publish (owner rule). ---
+stage=review
+python3 pipeline/review_text.py "$CANDIDATE" > /tmp/argus-daily-review.txt
+srv-opp-review /tmp/argus-daily-review.txt --kind article --site argus > /tmp/argus-daily-review.out 2>&1 && rc=0 || rc=$?
+if [ "$rc" != "0" ]; then
+  trap - ERR
+  rm -f "$CANDIDATE"
+  log "review: rc=$rc, not published"
+  notify "Ο έλεγχος σταμάτησε τη σύνοψη $DAY (κωδικός $rc). Δεν δημοσιεύτηκε. Δες /tmp/argus-daily-review.out"
+  exit 1
+fi
+log "review: ship"
+[ ! -f "$CANDIDATE" ] || mv "$CANDIDATE" "data/daily/$DAY.json"
 stage=render
 python3 pipeline/render.py
 

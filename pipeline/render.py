@@ -11,7 +11,7 @@ import json
 import math
 import shutil
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -63,7 +63,7 @@ def _fmt_date(iso):
         d = _dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(_ATHENS)
         return f"{d.day} {MONTHS_EL[d.month-1]} {d.year}"
     except Exception:
-        return iso or ""
+        return ""
 
 
 def item_block(it, index=None):
@@ -72,7 +72,9 @@ def item_block(it, index=None):
     meta = f"<span class='src'>{esc(it.get('source',''))}</span>"
     if it.get("technical"):
         meta += "<span class='tech'>τεχνικό</span>"
-    meta += f"<span class='dot'>·</span><span>{esc(_fmt_date(it.get('published_at')))}</span>"
+    shown_date = _fmt_date(it.get('published_at'))
+    if shown_date:
+        meta += f"<span class='dot'>·</span><span>{esc(shown_date)}</span>"
     for t in (it.get("topics") or [])[:3]:
         meta += f"<span class='dot'>·</span><span>{esc(t)}</span>"
     if (it.get("media") or {}).get("video_id"):
@@ -400,12 +402,17 @@ def render_robots():
     )
 
 
+def _rfc822_tag(tag, iso):
+    """An RSS date element, or nothing: a bad date is omitted, never replaced by today."""
+    try:
+        d = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    d = d.replace(tzinfo=timezone.utc) if d.tzinfo is None else d.astimezone(timezone.utc)
+    return f"<{tag}>{d.strftime('%a, %d %b %Y %H:%M:%S +0000')}</{tag}>"
+
+
 def render_rss(latest):
-    def pub_date(s):
-        try:
-            return datetime.fromisoformat(s).strftime("%a, %d %b %Y %H:%M:%S +0000")
-        except Exception:
-            return datetime.utcnow().strftime("%a, %d %b %Y %H:%M:%S +0000")
     items_xml = ""
     for it in latest.get("items", []):
         guid = it.get("url") or it.get("id")
@@ -415,7 +422,7 @@ def render_rss(latest):
             f"<title>{esc(title)}</title>"
             f"<link>{esc(it.get('url', ''))}</link>"
             f"<guid>{esc(guid)}</guid>"
-            f"<pubDate>{pub_date(it.get('published_at'))}</pubDate>"
+            f"{_rfc822_tag('pubDate', it.get('published_at'))}"
             f"<description>{esc(it.get('greek_summary') or '')}</description>"
             "</item>"
         )
@@ -426,17 +433,12 @@ def render_rss(latest):
         "<title>Argus</title>"
         f"<link>{base}/</link>"
         "<description>Εβδομαδιαία νέα τεχνητής νοημοσύνης στα ελληνικά</description>"
-        f"<lastBuildDate>{pub_date(latest.get('published_at'))}</lastBuildDate>"
+        f"{_rfc822_tag('lastBuildDate', latest.get('published_at'))}"
         f"{items_xml}</channel></rss>"
     )
 
 
 def render_rss_daily(daily):
-    def pub_date(s):
-        try:
-            return datetime.fromisoformat(s).strftime("%a, %d %b %Y %H:%M:%S +0000")
-        except Exception:
-            return datetime.utcnow().strftime("%a, %d %b %Y %H:%M:%S +0000")
     items_xml = ""
     for it in daily.get("items", []):
         guid = it.get("url") or it.get("id")
@@ -446,7 +448,7 @@ def render_rss_daily(daily):
             f"<title>{esc(title)}</title>"
             f"<link>{esc(it.get('url', ''))}</link>"
             f"<guid>{esc(guid)}</guid>"
-            f"<pubDate>{pub_date(it.get('published_at'))}</pubDate>"
+            f"{_rfc822_tag('pubDate', it.get('published_at'))}"
             f"<description>{esc(it.get('greek_summary') or '')}</description>"
             "</item>"
         )
@@ -457,7 +459,7 @@ def render_rss_daily(daily):
         "<title>Argus — Καθημερινά</title>"
         f"<link>{base}/daily.html</link>"
         "<description>Ημερήσια νέα τεχνητής νοημοσύνης στα ελληνικά</description>"
-        f"<lastBuildDate>{pub_date(daily.get('published_at'))}</lastBuildDate>"
+        f"{_rfc822_tag('lastBuildDate', daily.get('published_at'))}"
         f"{items_xml}</channel></rss>"
     )
 
@@ -466,14 +468,16 @@ def render_jsonfeed(latest):
     base = config.get_env("SITE_BASE_URL", "http://2.29.159.122").rstrip("/")
     items = []
     for it in latest.get("items", []):
-        items.append({
+        entry = {
             "id": it.get("id") or it.get("url"),
             "url": it.get("url"),
             "title": it.get("greek_title") or it.get("title"),
             "summary": it.get("greek_summary"),
-            "date_published": it.get("published_at"),
             "tags": it.get("topics", []),
-        })
+        }
+        if _rfc822_tag("d", it.get("published_at")):
+            entry["date_published"] = it["published_at"]
+        items.append(entry)
     return json.dumps({
         "version": "https://jsonfeed.org/version/1.1",
         "title": "Argus",
