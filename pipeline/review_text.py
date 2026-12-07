@@ -19,9 +19,25 @@ def size(text):
     return len(re.sub(r'\s+', ' ', text))  # srv-opp-review collapses whitespace before its limit
 
 
+def short(text, width):
+    text = ' '.join(text.split())
+    return text if width is None or len(text) <= width else text[:width - 1].rstrip() + '…'
+
+
 def blocks(issue):
     editorial = (issue.get('editorial') or '').strip()
-    out = [editorial] if editorial else []
+    out = []
+    if editorial:
+        # The intro names stories that sit in other parts; the index lets the reviewer trace each one to its URL.
+        intro = '\n\nThe stories of this issue (source, title, URL), each reviewed in full in its own part:\n'
+        whole = editorial
+        for width in (None, 70, 40):
+            index = '\n'.join('- [%s] %s: %s' % (it.get('source') or '', short(it.get('greek_title') or it.get('title') or '', width),
+                                                  it.get('url') or '') for it in issue.get('items', []))
+            whole = editorial + (intro + index if index else '')
+            if size(whole) <= LIMIT:
+                break
+        out.append(whole if size(whole) <= LIMIT else editorial)
     for it in issue.get('items', []):
         out.append('- [%s] %s: %s\n   URL: %s' % (
             it.get('source') or '',

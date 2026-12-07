@@ -129,7 +129,7 @@ def main():
 
     # One LLM call for the Greek editorial.
     editorial = llm.chat(
-        prompts.user_message(prompts.editorial([it.get("greek_title") or it.get("title", "") for it in picked])),
+        prompts.user_message(prompts.editorial(picked)),
         max_tokens=400,
         temperature=0.4,
     )

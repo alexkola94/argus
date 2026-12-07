@@ -68,18 +68,44 @@ python3 pipeline/build_issue.py --week "$WEEK" --limit 15 --out "$CANDIDATE"
 stage=review
 # A private folder per run: root must not write to a predictable /tmp name.
 REVIEW_DIR=$(mktemp -d /tmp/argus-review.XXXXXX)
-python3 pipeline/review_text.py "$CANDIDATE" "$REVIEW_DIR"
-rc=0
-# With no parts the glob stays literal, so the review fails on a missing file and nothing publishes.
-for part in "$REVIEW_DIR"/part-*.txt; do
-  srv-opp-review "$part" --kind article --site argus >> "$REVIEW_DIR/review.out" 2>&1 || { rc=$?; break; }
-done
+# review_all <round>: every part is reviewed, so one repair pass sees every finding. rc is the worst verdict:
+# 3 kill, 1 error, 2 fix, 0 ship. With no parts the glob stays literal, so the review fails and nothing publishes.
+review_all() {
+  local part code
+  rc=0
+  rm -f "$REVIEW_DIR"/part-*.txt
+  python3 pipeline/review_text.py "$CANDIDATE" "$REVIEW_DIR" || { rc=1; return 0; }
+  for part in "$REVIEW_DIR"/part-*.txt; do
+    code=0
+    srv-opp-review "$part" --kind article --site argus >> "$REVIEW_DIR/review-$1.out" 2>&1 || code=$?
+    case "$code" in
+      3) rc=3 ;;
+      1) [ "$rc" = 3 ] || rc=1 ;;
+      0) ;;
+      *) [ "$rc" = 0 ] && rc=2 ;;
+    esac
+  done
+  return 0   # a false test above must not become the status of the call (set -e)
+}
+review_all 1
+# A "fix" verdict gets one repair pass (delete, attribute or soften what the findings name; no new facts), then the
+# whole issue is reviewed again. Kill and error never get a repair.
+if [ "$rc" = "2" ]; then
+  log "review: rc=2, one repair pass"
+  if python3 pipeline/repair_issue.py "$CANDIDATE" "$REVIEW_DIR/review-1.out"; then
+    review_all 2
+  else
+    log "review: the repair pass changed nothing"
+  fi
+fi
 if [ "$rc" != "0" ]; then
   trap - ERR
   rm -f "$CANDIDATE"
   log "review: rc=$rc, not published"
   lr_write result blocked stage review finished "$(date -u +%FT%TZ)" || true
-  notify "Ο έλεγχος σταμάτησε το τεύχος $WEEK (κωδικός $rc). Δεν δημοσιεύτηκε. Δες $REVIEW_DIR/review.out"
+  # The first blocking finding tells the owner why, in Μέτρον; the full notes stay in the review folder.
+  why=$(grep -h -m1 '|blocking]' "$REVIEW_DIR"/review-*.out 2>/dev/null | tail -n1 | sed -E 's/^ *\[[0-9]\|blocking\] *//' | cut -c1-240)
+  notify "⚠ Argus: ο έλεγχος σταμάτησε το τεύχος $WEEK (κωδικός $rc), δεν δημοσιεύτηκε. ${why:+Αιτία: $why} (σημειώσεις: $REVIEW_DIR)"
   exit 1
 fi
 rm -rf "$REVIEW_DIR"

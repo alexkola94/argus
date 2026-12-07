@@ -19,14 +19,15 @@ SYSTEM = (
 )
 
 
-def chat(messages: List[Dict[str, str]], max_tokens=None, temperature=None):
+def chat(messages: List[Dict[str, str]], max_tokens=None, temperature=None, room=None):
     """Return the assistant text or raise. max_tokens and temperature are ignored:
-    the tier's limit leaves room for adaptive thinking and Claude rejects temperature here."""
+    the tier's limit leaves room for adaptive thinking and Claude rejects temperature here.
+    room raises that limit for a long answer (the repair pass returns a whole JSON of rewritten stories)."""
     if METER_DIR not in sys.path:
         sys.path.insert(0, METER_DIR)
     import claude_meter
     user = "\n\n".join(m["content"] for m in messages if m.get("role") == "user")
-    return claude_meter.generate("argus", SYSTEM, user, "draft").strip()
+    return claude_meter.generate("argus", SYSTEM, user, "draft", max_tokens=room).strip()
 
 
 def main():

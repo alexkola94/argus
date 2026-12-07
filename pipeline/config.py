@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Shared config loader. Precedence: real env (systemd EnvironmentFile) >
-config.env in repo > /etc/openclaw-agent.env fallback (root-only)."""
+/etc/srv-secrets/argus.env > /etc/openclaw-agent.env fallback (root-only)."""
 import os
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parent.parent
-_CONFIG_ENV = _REPO / "config.env"
+_CONFIG_ENV = Path("/etc/srv-secrets/argus.env")  # root-only; was <repo>/config.env (a link to it until 2026-11-30)
 _ROOT_ENV = Path("/etc/openclaw-agent.env")
 
 
