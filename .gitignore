@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 pipeline/last-run.json
 pipeline/run.log
+.env
+*.env
