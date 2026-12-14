@@ -12,7 +12,7 @@ verify_command: sudo -n srv-argus-status
 Purpose: a Greek-language AI news digest and public site, `https://ai.generalsvc.com/`.
 
 - **Source:** this repository (`alexkola94/argus`) since 2026-12-11. History up to then came over from
-  `projects/argus` in the operator repository `alexkola94/agent_harness_product_driven`; it kept 29 commits.
+  `projects/argus` in the operator repository `alexkola94/agentic_workspace` (formerly `agent_harness_product_driven`); it kept 29 commits.
 - **Runtime:** `/home/deploy/apps/greek-ai-news` on the VPS, branch `codex/recovered-vps-20261030`, no remote.
   It is a separate checkout. On 2026-11-18 its tracked files matched this source except `assets/404.html` (source
   adds favicon links) and `.gitignore` (source also ignores run state). Compare the two before any release.
