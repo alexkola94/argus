@@ -16,8 +16,8 @@ Purpose: a Greek-language AI news digest and public site, `https://ai.generalsvc
 - **Runtime:** `/home/deploy/apps/greek-ai-news` on the VPS, branch `codex/recovered-vps-20261030`, no remote.
   It is a separate checkout. On 2026-11-18 its tracked files matched this source except `assets/404.html` (source
   adds favicon links) and `.gitignore` (source also ignores run state). Compare the two before any release.
-- **Serving:** Caddy serves `site/` itself since 2026-12-01 (`/srv/static/argus`, real 404 page); the nginx
-  container is gone, so `docker-compose.yml` and `conf.d/` are reference only.
+- **Serving:** Caddy serves `site/` itself since 2026-12-01 (`/srv/static/argus`, real 404 page); the old nginx
+  container and its config were retired.
 - **Schedule:** the weekly systemd timer is enabled and stays so (owner, 2026-12-05): Monday 06:00 Athens. Live
   `run.sh` skips git sync by default. Never change the timer as part of a source change.
 - **Publish gate:** `srv-opp-review` (operator repository) must return 0 before `render.py` runs (I1).
