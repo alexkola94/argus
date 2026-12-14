@@ -39,6 +39,6 @@ Run all three before you finish a change, and report them by exit code.
 - `site/`, `pipeline/run.log` and `pipeline/last-run.json` are generated or runtime state and stay out of git.
 - No server write, deploy, timer change or restart without the owner's explicit yes. The live checkout on the
   VPS is `/home/deploy/apps/greek-ai-news` (no remote); a release is a reviewed copy into it, made from the
-  operator repository `alexkola94/agent_harness_product_driven`, which also owns Caddy, `srv-opp-review` and
+  operator repository `alexkola94/agentic_workspace`, which also owns Caddy, `srv-opp-review` and
   `srv-argus-status`.
 - This repository is public. Never commit keys, `.env`/`config.env` files, logs or private notes.
