@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pipeline unit tests
+        run: python3 -m unittest discover -s pipeline -p "test_*.py"
+      - name: Invariant tests
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 -m unittest discover -s invariants/tests -p "test_*.py"
+      - name: Verify invariants.lock hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          lock = json.loads(pathlib.Path('invariants.lock').read_text())
+          for rel, expected in lock.get('files', {}).items():
+              actual = hashlib.sha256(pathlib.Path(rel).read_bytes()).hexdigest()
+              assert actual == expected, f'{rel}: hash mismatch'
+          print(f"Verified {len(lock.get('files', {}))} locked files.")
+          PY
