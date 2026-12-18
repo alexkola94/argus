@@ -71,12 +71,16 @@ def editorial(items):
     return prompt
 
 
-def repair(issue, findings):
-    """Prompt: one repair pass after the review gate asked for fixes. Returns JSON with the changed texts only."""
-    stories = "\n".join(
+def _stories(issue):
+    return "\n".join(
         f"{n}. [{it.get('source') or ''}] {it.get('greek_title') or ''}: {(it.get('greek_summary') or '').strip()}"
         for n, it in enumerate(issue.get("items", []))
     )
+
+
+def repair(issue, findings):
+    """Prompt: one repair pass after the review gate asked for fixes. Returns JSON with the changed texts only."""
+    stories = _stories(issue)
     notes = "\n".join(f"- {f}" for f in findings)
     return (
         "Ένας έλεγχος πριν τη δημοσίευση σταμάτησε αυτό το τεύχος ελληνικών ειδήσεων για την τεχνητή νοημοσύνη.\n\n"
@@ -92,6 +96,24 @@ def repair(issue, findings):
         '{"editorial": "η νέα εισαγωγή", "items": [{"n": 0, "greek_title": "...", "greek_summary": "..."}], "drop": []}\n'
         "Στο items βάλε μόνο τα θέματα που άλλαξες. Αν ένα θέμα δεν λέει τίποτα συγκεκριμένο και δεν διορθώνεται χωρίς "
         "νέα γεγονότα, βάλε τον αριθμό του στο drop (το πολύ 3) και μην το αναφέρεις στην εισαγωγή."
+    )
+
+
+def cut(issue, findings):
+    """Prompt: after the repair pass the gate still blocks; name the stories the blocking findings are about."""
+    notes = "\n".join(f"- {f}" for f in findings)
+    return (
+        "Ένας έλεγχος πριν τη δημοσίευση σταμάτησε αυτό το τεύχος ελληνικών ειδήσεων για την τεχνητή νοημοσύνη, "
+        "και μία διόρθωση δεν το έλυσε.\n\n"
+        f"Εισαγωγή:\n{(issue.get('editorial') or '').strip()}\n\n"
+        f"Θέματα (αριθμός. [πηγή] τίτλος: περίληψη):\n{_stories(issue)}\n\n"
+        f"Τα σχόλια που σταματούν το τεύχος:\n{notes}\n\n"
+        "Βρες ποιο θέμα αφορά κάθε σχόλιο. Δεν αλλάζεις το κείμενο κανενός θέματος. Ένα σχόλιο για την εισαγωγή ή "
+        "για όλο το τεύχος δεν βγάζει κανένα θέμα.\n"
+        "Απάντησε μόνο με JSON, χωρίς άλλο κείμενο:\n"
+        '{"drop": [0], "editorial": "η εισαγωγή χωρίς το θέμα που βγαίνει"}\n'
+        "Στο drop βάλε μόνο τους αριθμούς των θεμάτων που αφορά ένα σχόλιο. Αν η εισαγωγή αναφέρει θέμα που βγαίνει, "
+        "δώσε την εισαγωγή χωρίς αυτή την αναφορά και χωρίς καμία άλλη αλλαγή· αλλιώς μη δώσεις editorial."
     )
 
 
