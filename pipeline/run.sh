@@ -74,10 +74,11 @@ review_all() {
   local part code
   rc=0
   rm -f "$REVIEW_DIR"/part-*.txt
+  last="$REVIEW_DIR/review-$1.out"
   python3 pipeline/review_text.py "$CANDIDATE" "$REVIEW_DIR" || { rc=1; return 0; }
   for part in "$REVIEW_DIR"/part-*.txt; do
     code=0
-    srv-opp-review "$part" --kind article --site argus >> "$REVIEW_DIR/review-$1.out" 2>&1 || code=$?
+    srv-opp-review "$part" --kind article --site argus >> "$last" 2>&1 || code=$?
     case "$code" in
       3) rc=3 ;;
       1) [ "$rc" = 3 ] || rc=1 ;;
@@ -89,13 +90,23 @@ review_all() {
 }
 review_all 1
 # A "fix" verdict gets one repair pass (delete, attribute or soften what the findings name; no new facts), then the
-# whole issue is reviewed again. Kill and error never get a repair.
+# whole issue is reviewed again. Still "fix": one pass that only cuts the stories with a blocking finding (and their
+# mention in the intro), then a final review. Cuts stay within 3 stories and 8 left (repair_issue.py).
+# Kill and error never get a repair or a cut.
 if [ "$rc" = "2" ]; then
   log "review: rc=2, one repair pass"
-  if python3 pipeline/repair_issue.py "$CANDIDATE" "$REVIEW_DIR/review-1.out"; then
+  if python3 pipeline/repair_issue.py "$CANDIDATE" "$last"; then
     review_all 2
   else
     log "review: the repair pass changed nothing"
+  fi
+  if [ "$rc" = "2" ]; then
+    log "review: rc=2, one cut pass"
+    if python3 pipeline/repair_issue.py --drop-only "$CANDIDATE" "$last"; then
+      review_all 3
+    else
+      log "review: the cut pass cut nothing"
+    fi
   fi
 fi
 if [ "$rc" != "0" ]; then
@@ -109,7 +120,19 @@ if [ "$rc" != "0" ]; then
   exit 1
 fi
 rm -rf "$REVIEW_DIR"
-log "review: ship"
+# The cut titles ride in the candidate for this line only; the published issue never carries them.
+cut=$(python3 - "$CANDIDATE" <<'PY'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p, encoding='utf-8'))
+if 'dropped' in d:
+    cut = d.pop('dropped')
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+    print('; '.join(cut))
+PY
+)
+log "review: ship${cut:+, cut: $cut}"
 [ ! -f "$CANDIDATE" ] || mv "$CANDIDATE" "data/issues/$WEEK.json"
 stage=render
 python3 pipeline/render.py
@@ -139,7 +162,7 @@ fi
 ISSUE_NUM=$(python3 -c "import json;print(json.load(open('data/issues/$WEEK.json'))['number'])" 2>/dev/null || echo "?")
 log "done: issue #$ISSUE_NUM, $WEEK"
 lr_write finished "$(date -u +%FT%TZ)" result ok issue "$ISSUE_NUM" || true
-notify "Νέο τεύχος #$ISSUE_NUM ready στο https://ai.generalsvc.com/"
+notify "Νέο τεύχος #$ISSUE_NUM ready στο https://ai.generalsvc.com/${cut:+ Κόπηκαν: $cut}"
 
 trap - ERR
 exit 0
