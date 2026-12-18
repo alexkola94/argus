@@ -161,6 +161,16 @@ class Apply(unittest.TestCase):
             self.assertEqual(chat.call_count, 1)
             self.assertIn('Gemini 4 Live (google)', json.loads(cand.read_text(encoding='utf-8'))['editorial'])
 
+    def test_the_repair_prompt_drops_only_stories_with_a_blocking_finding(self):
+        # 2026-W51: a story with only a minor finding was cut, and no cut was left for the blocked one.
+        prompt = repair_issue.prompts.repair(issue(), repair_issue.findings(REVIEW_OUT))
+        self.assertIn('- [2|blocking] "Η εργασία', prompt)
+        self.assertIn('- [1|minor] The Gemini item', prompt)
+        self.assertIn('Το [n|blocking] σταματά το τεύχος, το [n|minor]', prompt)
+        self.assertIn('Στο drop μπαίνει μόνο θέμα που το αφορά σχόλιο blocking', prompt)
+        self.assertIn('μόνο σχόλια minor μένει πάντα στο τεύχος', prompt)
+        self.assertNotIn('ή βγάλε το θέμα με drop', prompt)
+
     def test_main_drop_only_sends_only_blocking_findings(self):
         with tempfile.TemporaryDirectory() as tmp:
             cand, out = Path(tmp, 'c.json'), Path(tmp, 'review.out')

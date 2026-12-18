@@ -17,6 +17,14 @@ import prompts
 
 _MAX_ITEMS_PER_RUN = 15
 _BATCH = 5
+_SUMMARY_LIMIT = 1000
+# A sentence ends at . ! ? ; or … (plus closing quotes or brackets) when a capital or a digit starts the next one.
+# "·" joins two clauses, so it is not an end.
+_SENTENCE_END = re.compile(r"""[.!?;\u037e…]+[»”’"')\]]*(?=\s+[«“‘"'(\[]*[A-ZΑ-ΩΆΈ-Ώ\d]|\s+$)""")
+# "π.χ.", "U.S.", "J." and the common short forms: the dot is part of the word.
+_ABBREVIATION = re.compile(
+    r"(?:[^\W\d_]{1,3}\.)+[^\W\d_]{1,3}|[^\W\d_]|δηλ|κλπ|κτλ|βλ|αρ|σελ|περ|εκατ|δισ|τρισ|vs|dr|mr|mrs|ms|prof|inc|corp|ltd|co|no",
+    re.I)
 
 
 def _extract_json(text):
@@ -38,6 +46,24 @@ def _extract_json(text):
     return None
 
 
+def _shorten(summary):
+    """Keep the whole sentences that fit in the limit; with none, the whole words and "…"."""
+    if len(summary) <= _SUMMARY_LIMIT:
+        return summary
+    end = 0
+    for m in _SENTENCE_END.finditer(summary):
+        if m.end() > _SUMMARY_LIMIT:
+            break
+        word = re.search(r"""[^\s«“‘"'(\[]*$""", summary[:m.start()]).group()
+        if not (m.group().startswith(".") and _ABBREVIATION.fullmatch(word)):
+            end = m.end()
+    if end:
+        return summary[:end]
+    room = _SUMMARY_LIMIT - 1
+    words = re.match(r".{1,%d}(?=\s)" % room, summary, re.S)
+    return (words.group() if words else summary[:room]).rstrip(" \n\t,·:–-(«") + "…"
+
+
 def summarize_item(item, temperature=0.3):
     prompt = prompts.summarize_item(item)
     text = llm.chat(prompts.user_message(prompt), max_tokens=800, temperature=temperature)
@@ -49,7 +75,7 @@ def summarize_item(item, temperature=0.3):
     topics = parsed.get("topics")
     return {
         "greek_title": (title if isinstance(title, str) and title.strip() else item["title"])[:300],
-        "greek_summary": summary[:1000],
+        "greek_summary": _shorten(summary),
         "topics": [str(t)[:50] for t in topics][:5] if isinstance(topics, list) else [],
         "technical": bool(parsed.get("technical", False)) or bool(item.get("technical")),
     }

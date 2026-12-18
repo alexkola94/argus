@@ -2,7 +2,7 @@
 """One repair pass after the review gate (srv-opp-review) asked for fixes (exit 2).
 
 Reads the candidate issue and the gate's findings, asks the model once to delete, attribute or soften what the
-findings name (or drop stories with nothing concrete), and writes the candidate back. The model may not add facts: a
+findings name (or drop a story a blocking finding is about), and writes the candidate back. The model may not add facts: a
 changed text that brings a number, a link or a Latin-script name that was not in the material before is refused, and
 that story keeps its old text.
 
@@ -29,7 +29,7 @@ import prompts
 
 # thinking plus a JSON of up to 15 rewritten stories; the draft tier stops at 8000 (2026-12-07 try)
 REPLY_ROOM = 20000
-# a story with nothing concrete may leave the issue (the gate asks for it), never more than this many
+# a story with a blocking finding may leave the issue; all passes share this budget
 MAX_DROP = 3
 # the owner's floor for a weekly issue: a cut that leaves fewer stories is refused
 MIN_KEEP = 8
