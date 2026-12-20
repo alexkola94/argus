@@ -61,6 +61,54 @@ class RenderTests(unittest.TestCase):
         )
         self.assertNotIn("href='https://toolbout.com'", page)
 
+    def test_house_link_closes_each_edition_once(self):
+        pages = [
+            ("home", render.render_index([self.daily], self.issue, 1)),
+            ("home", render.render_index([], self.issue, 1)),
+            ("daily", render.render_daily_page(self.daily)),
+            ("weekly", render.render_issue_html(self.issue, 1)),
+        ]
+        for campaign, content in pages:
+            with self.subTest(page=content.split("<title>")[1].split("</title>")[0]):
+                block = (
+                    "<aside class='house-link' aria-labelledby='house-link-label'>"
+                    "<p class='house-label' id='house-link-label'>Από την ίδια ομάδα</p>"
+                    "<p>Διαλέγετε εργαλείο AI; Το toolbout συγκρίνει εργαλεία ένα προς ένα, "
+                    "με πηγές και ημερομηνία σε κάθε σύγκριση.</p>"
+                    "<a href='https://toolbout.com/?utm_source=argus&amp;utm_medium=referral"
+                    f"&amp;utm_campaign={campaign}' target='_blank' rel='noopener'>"
+                    "Δείτε τις συγκρίσεις (στα αγγλικά)</a></aside>"
+                )
+                self.assertEqual(content.count(block), 1)
+                self.assertEqual(content.count("class='house-link'"), 1)
+                self.assertEqual(len(re.findall(r"utm_campaign=(?:home|daily|weekly)", content)), 1)
+                self.assertLess(content.rindex("<article"), content.index(block))
+                self.assertLess(content.rindex("</article>"), content.index(block))
+                self.assertLess(content.index(block), content.index("<footer"))
+                story_list = content.split("id='story-list'")[1].split("id='no-stories'")[0]
+                self.assertNotIn("toolbout", story_list)
+
+    def test_house_link_follows_the_weekly_tease_on_the_home_page(self):
+        content = render.render_index([self.daily], self.issue, 1)
+        self.assertLess(content.index("class='editorial weekly-tease'"), content.index("class='house-link'"))
+
+    def test_house_link_stays_off_index_and_process_pages(self):
+        pages = [
+            render.render_daily_index([self.daily]),
+            render.render_archive([self.issue], [self.daily]),
+            render.render_about(),
+        ]
+        for content in pages:
+            with self.subTest(page=content.split("<title>")[1].split("</title>")[0]):
+                self.assertNotIn("house-link", content)
+                self.assertIsNone(re.search(r"utm_campaign=(?:home|daily|weekly)", content))
+
+    def test_feeds_do_not_mention_the_house_link(self):
+        for feed in [render.render_rss(self.issue),
+                     render.render_rss_daily(self.daily),
+                     render.render_jsonfeed(self.issue)]:
+            self.assertNotIn("toolbout", feed.lower())
+
     def test_weekly_and_daily_story_routes(self):
         pages = [
             render.render_index([], self.issue, 1),

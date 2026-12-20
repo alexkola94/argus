@@ -239,6 +239,12 @@ watch-grid mark and index rows.
 - A red Label heading in the left column and a 1.62 line-height paragraph
   beside it; the weekly teaser adds a Rule line above.
 
+### House Link
+- Closes an edition (home, daily, weekly), after the last story and the weekly
+  teaser and outside the story list: a hairline, a red Label naming the owner's
+  sibling site as such, one Body sentence in Muted Ink and one red underlined
+  link that states the language. Flat: no sheet, fill, shadow, pill or motion.
+
 ### Footer
 - A Paper Sunken band with the brand in the display face and muted links.
 
