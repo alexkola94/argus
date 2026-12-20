@@ -53,6 +53,14 @@ class RenderTests(unittest.TestCase):
         self.assertIn("/style.css", content)
         self.assertNotIn("/site.js", content)
 
+    def test_footer_toolbout_link_is_source_tagged(self):
+        page = render.render_issue_html(self.issue, 1)
+        self.assertIn(
+            "href='https://toolbout.com/?utm_source=argus&amp;utm_medium=referral&amp;utm_campaign=footer'",
+            page,
+        )
+        self.assertNotIn("href='https://toolbout.com'", page)
+
     def test_weekly_and_daily_story_routes(self):
         pages = [
             render.render_index([], self.issue, 1),

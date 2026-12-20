@@ -177,7 +177,7 @@ def _footer():
     return (
         "<footer><div class='wrap'><div class='foot'>"
         "<span class='brand'>ARGUS</span><span>Ειδήσεις τεχνητής νοημοσύνης στα ελληνικά</span>"
-        "<nav><a href='/about.html'>Πώς λειτουργεί</a><a href='https://toolbout.com' target='_blank' rel='noopener'>Σύγκριση εργαλείων</a><a href='/feed.xml'>RSS</a><a href='/feed.json'>JSON</a></nav>"
+        "<nav><a href='/about.html'>Πώς λειτουργεί</a><a href='https://toolbout.com/?utm_source=argus&amp;utm_medium=referral&amp;utm_campaign=footer' target='_blank' rel='noopener'>Σύγκριση εργαλείων</a><a href='/feed.xml'>RSS</a><a href='/feed.json'>JSON</a></nav>"
         "</div></div></footer>"
     )
 
