@@ -327,6 +327,12 @@ main:focus { outline: none; }
 .weekly-tease { margin-top: var(--space-md); }
 .weekly-tease:has(> p) { padding: var(--space-md) var(--space-lg); border-radius: var(--radius-lg); box-shadow: var(--shadow-rest); }
 .weekly-tease a { color: var(--color-accent); font-weight: 600; }
+/* House link: a labelled text block that closes an edition. Flat like the
+   stories: a hairline and space, never a sheet, a fill or a shadow. */
+.house-link { max-width: 900px; margin: var(--space-xl) auto 0; padding-top: var(--space-lg); border-top: 1px solid var(--color-line); }
+.house-link p { max-width: var(--measure); margin: 0; color: var(--color-text-muted); }
+.house-link .house-label { margin-bottom: var(--space-xs); color: var(--color-accent); font-size: var(--type-sm); font-weight: 700; }
+.house-link a { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-2xs); color: var(--color-accent); font-size: .95rem; font-weight: 600; }
 
 .reading-layout { display: grid; grid-template-columns: 232px minmax(0, 760px); justify-content: center; gap: clamp(40px, 6vw, 88px); align-items: start; margin-top: clamp(56px, 8vw, 104px); }
 .desk-index { position: sticky; top: calc(var(--header-h) + var(--space-md)); max-height: calc(100dvh - var(--header-h) - 48px); overflow: auto; }

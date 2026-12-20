@@ -173,11 +173,33 @@ def _nav(num_issues=None, has_dailies=True):
     )
 
 
+# The owner's sibling site. Linked from the footer and from one labelled block
+# at the end of an edition; the campaign value names the placement.
+TOOLBOUT_URL = "https://toolbout.com/"
+
+
+def toolbout_url(campaign):
+    return f"{TOOLBOUT_URL}?utm_source=argus&utm_medium=referral&utm_campaign={campaign}"
+
+
+def house_link(campaign):
+    """The house link that closes an edition. It stays outside the story list
+    and the feeds: the label says whose site it is, the link says its language."""
+    return (
+        "<aside class='house-link' aria-labelledby='house-link-label'>"
+        "<p class='house-label' id='house-link-label'>Από την ίδια ομάδα</p>"
+        "<p>Διαλέγετε εργαλείο AI; Το toolbout συγκρίνει εργαλεία ένα προς ένα, "
+        "με πηγές και ημερομηνία σε κάθε σύγκριση.</p>"
+        f"<a href='{esc(toolbout_url(campaign))}' target='_blank' rel='noopener'>Δείτε τις συγκρίσεις (στα αγγλικά)</a>"
+        "</aside>"
+    )
+
+
 def _footer():
     return (
         "<footer><div class='wrap'><div class='foot'>"
         "<span class='brand'>ARGUS</span><span>Ειδήσεις τεχνητής νοημοσύνης στα ελληνικά</span>"
-        "<nav><a href='/about.html'>Πώς λειτουργεί</a><a href='https://toolbout.com/?utm_source=argus&amp;utm_medium=referral&amp;utm_campaign=footer' target='_blank' rel='noopener'>Σύγκριση εργαλείων</a><a href='/feed.xml'>RSS</a><a href='/feed.json'>JSON</a></nav>"
+        f"<nav><a href='/about.html'>Πώς λειτουργεί</a><a href='{esc(toolbout_url('footer'))}' target='_blank' rel='noopener'>Σύγκριση εργαλείων</a><a href='/feed.xml'>RSS</a><a href='/feed.json'>JSON</a></nav>"
         "</div></div></footer>"
     )
 
@@ -263,7 +285,9 @@ def render_index(dailies, latest, num_issues):
         out.append(_editorial(latest))
         out.append("</div>")
         out.append(story_list(latest.get("items", [])))
-        out.append("</main>")
+        out.append("<div class='wrap'>")
+        out.append(house_link("home"))
+        out.append("</div></main>")
         out.append(_footer())
         out.append("</body></html>")
         return "\n".join(out)
@@ -276,6 +300,7 @@ def render_index(dailies, latest, num_issues):
     out.append(story_list(latest_d.get("items", [])))
     out.append("<div class='wrap'>")
     out.append(weekly_tease(latest))
+    out.append(house_link("home"))
     out.append("</div></main>")
     out.append(_footer())
     out.append("</body></html>")
@@ -289,7 +314,9 @@ def render_daily_page(daily):
     out.append(daily_editorial(daily))
     out.append("</div>")
     out.append(story_list(daily.get("items", [])))
-    out.append("</main>")
+    out.append("<div class='wrap'>")
+    out.append(house_link("daily"))
+    out.append("</div></main>")
     out.append(_footer())
     out.append("</body></html>")
     return "\n".join(out)
@@ -346,7 +373,9 @@ def render_issue_html(issue, index, has_dailies=True):
     out.append(_editorial(issue))
     out.append("</div>")
     out.append(story_list(issue.get("items", [])))
-    out.append("</main>")
+    out.append("<div class='wrap'>")
+    out.append(house_link("weekly"))
+    out.append("</div></main>")
     out.append(_footer())
     out.append("</body></html>")
     return "\n".join(out)

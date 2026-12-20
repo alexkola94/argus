@@ -55,4 +55,9 @@ issue is and invite reading.
 - Not a marketing landing page (Persuade).
 - Not a dashboard/editor (Operate).
 - Not a portfolio/showcase (Experience).
-- Do not add accounts, tiers, pricing, CTAs, or conversion surfaces.
+- Do not add accounts, tiers, pricing, CTAs, or conversion surfaces. The one
+  exception is an honest house link to the owner's sibling site (Toolbout): the
+  footer link, and one labelled text block at the end of an edition (home,
+  daily, weekly). It says whose site it is and that it is in English. Never a
+  card, button, banner, image, popup, sticky element or script, never inside
+  the story list, and never urgency or claims the linked site does not make.
