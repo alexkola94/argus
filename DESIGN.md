@@ -102,9 +102,9 @@ and in-page jumps scroll smoothly, and both collapse under
 
 One gesture answers the reader's hand (owner request, 2026-12-21): pulling down
 at the top of a page, by touch or by wheel, slides the stories down while the
-masthead logo follows at half speed and dims from the top; a full pull reloads
-the page. The logo is the watch-grid mark, or the wordmark at ≤480px where the
-mark is hidden. Under `prefers-reduced-motion` nothing moves and only the
+masthead identity (mark and wordmark together) grows a little and dims from the
+top; a full pull reloads the page. The identity stays inside the sticky
+masthead. Under `prefers-reduced-motion` nothing moves and only the
 dimming remains. The module is vendored unchanged as
 `assets/pull-logo-refresh.css` and `assets/pull-logo-refresh.global.js`;
 `assets/reader.js` starts it.

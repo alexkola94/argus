@@ -181,8 +181,8 @@ class RenderTests(unittest.TestCase):
                 self.assertIsNotNone(module)
                 self.assertLess(module.start(), content.index("<script src='/reader.js"))
                 self.assertIn("<header data-plr-refreshing='Ανανέωση σελίδας'>", content)
-                self.assertIn("<img class='mark' src='/argus-mark.svg' alt='' aria-hidden='true' data-plr-logo>", content)
-                self.assertIn("<a class='logo' href='/' data-plr-logo>ARGUS</a>", content)
+                self.assertEqual(content.count("data-plr-logo"), 1)
+                self.assertIn("<div class='identity' data-plr-logo>", content)
 
     def test_feeds_do_not_carry_pull_to_refresh(self):
         for feed in [render.render_rss(self.issue),

@@ -3,11 +3,14 @@
     const target = new URL(link.href, location.href);
     if (target.origin === location.origin && target.pathname === location.pathname) link.setAttribute('aria-current', 'page');
   });
-  // Pull down at the top of the page to reload it; the masthead logo drains as the pull grows.
-  // The mark is hidden on narrow screens, where the wordmark takes its place. An active
-  // search or topic filter would be lost by a reload, so the gesture is off while one is set.
+  // Pull down at the top of the page to reload it; the masthead identity (mark and wordmark)
+  // drains as the pull grows. It travels only a little, so it stays inside the sticky header
+  // instead of crossing its border. An active search or topic filter would be lost by a
+  // reload, so the gesture is off while one is set.
   window.PullLogoRefresh?.init({
-    logo: () => [...document.querySelectorAll('[data-plr-logo]')].find(el => el.getClientRects().length) || null,
+    logo: '[data-plr-logo]',
+    logoTravel: 0.1,
+    logoScale: 0.1,
     fallbackLogo: { src: '/argus-mark.svg' },
     stretch: 'main',
     ignore: '.mobile-index ol',

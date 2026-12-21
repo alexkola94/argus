@@ -174,12 +174,12 @@ def _nav(num_issues=None, has_dailies=True):
     archive = f"<a href='/archive.html'>Αρχείο ({num_issues})</a>" if num_issues is not None else "<a href='/archive.html'>Αρχείο</a>"
     daily = "<a href='/daily.html'>Καθημερινά</a>" if has_dailies else ""
     return (
-        # data-plr-logo: what the pull-to-refresh gesture animates (the mark, or
-        # the wordmark where the mark is hidden). The header carries the status
-        # text a screen reader hears while the page reloads.
-        "<header data-plr-refreshing='Ανανέωση σελίδας'><div class='wrap'><div class='identity'>"
-        "<img class='mark' src='/argus-mark.svg' alt='' aria-hidden='true' data-plr-logo>"
-        "<a class='logo' href='/' data-plr-logo>ARGUS</a></div>"
+        # data-plr-logo: what the pull-to-refresh gesture animates, the mark and
+        # the wordmark as one unit. The header carries the status text a screen
+        # reader hears while the page reloads.
+        "<header data-plr-refreshing='Ανανέωση σελίδας'><div class='wrap'><div class='identity' data-plr-logo>"
+        "<img class='mark' src='/argus-mark.svg' alt='' aria-hidden='true'>"
+        "<a class='logo' href='/'>ARGUS</a></div>"
         f"<nav aria-label='Κύρια πλοήγηση'><a href='/'>Πρωτοσέλιδο</a>{daily}{archive}"
         "<a href='/feed.xml'>RSS</a></nav></div></header>"
     )
