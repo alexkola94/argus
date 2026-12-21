@@ -3,6 +3,17 @@
     const target = new URL(link.href, location.href);
     if (target.origin === location.origin && target.pathname === location.pathname) link.setAttribute('aria-current', 'page');
   });
+  // Pull down at the top of the page to reload it; the masthead logo drains as the pull grows.
+  // The mark is hidden on narrow screens, where the wordmark takes its place. An active
+  // search or topic filter would be lost by a reload, so the gesture is off while one is set.
+  window.PullLogoRefresh?.init({
+    logo: () => [...document.querySelectorAll('[data-plr-logo]')].find(el => el.getClientRects().length) || null,
+    fallbackLogo: { src: '/argus-mark.svg' },
+    stretch: 'main',
+    ignore: '.mobile-index ol',
+    disabled: () => Boolean(document.querySelector('#story-search')?.value.trim() || document.querySelector('#story-topic')?.value),
+    labels: { refreshing: document.querySelector('header')?.dataset.plrRefreshing },
+  });
   const form = document.querySelector('.reader-tools');
   if (!form) return;
   const search = form.querySelector('#story-search');

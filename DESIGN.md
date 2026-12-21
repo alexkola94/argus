@@ -100,6 +100,15 @@ There is almost no motion: story-headline links fade their color over 150ms
 and in-page jumps scroll smoothly, and both collapse under
 `prefers-reduced-motion`. No animation runs on its own.
 
+One gesture answers the reader's hand (owner request, 2026-12-21): pulling down
+at the top of a page, by touch or by wheel, slides the stories down while the
+masthead logo follows at half speed and dims from the top; a full pull reloads
+the page. The logo is the watch-grid mark, or the wordmark at ≤480px where the
+mark is hidden. Under `prefers-reduced-motion` nothing moves and only the
+dimming remains. The module is vendored unchanged as
+`assets/pull-logo-refresh.css` and `assets/pull-logo-refresh.global.js`;
+`assets/reader.js` starts it.
+
 **Key Characteristics:**
 - Cool paper, deep ink, one red signal; no dashboard or terminal styling.
 - Condensed display headlines over a relaxed, 18px body.

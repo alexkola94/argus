@@ -1,7 +1,10 @@
 import unittest
 import json
 import re
+import tempfile
 from html.parser import HTMLParser
+from pathlib import Path
+from unittest import mock
 
 import render
 
@@ -160,6 +163,45 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn('<lastmod>2026-09-06</lastmod>', sitemap)
         self.assertEqual(render._lastmod('invalid-date'), '')
         self.assertNotIn('Σημερινή', render.daily_title(self.daily))
+
+    def test_every_page_loads_pull_to_refresh_before_the_reader_script(self):
+        pages = [
+            render.render_index([self.daily], self.issue, 1),
+            render.render_issue_html(self.issue, 1),
+            render.render_daily_page(self.daily),
+            render.render_daily_index([self.daily]),
+            render.render_archive([self.issue], [self.daily]),
+            render.render_about(),
+            (render._REPO / "assets" / "404.html").read_text(encoding="utf-8"),
+        ]
+        for content in pages:
+            with self.subTest(page=content.split("<title>")[1].split("</title>")[0]):
+                self.assertEqual(len(re.findall(r"<link rel='stylesheet' href='/pull-logo-refresh\.css(?:\?v=[0-9a-f]{12})?'>", content)), 1)
+                module = re.search(r"<script src='/pull-logo-refresh\.global\.js(?:\?v=[0-9a-f]{12})?' defer></script>", content)
+                self.assertIsNotNone(module)
+                self.assertLess(module.start(), content.index("<script src='/reader.js"))
+                self.assertIn("<header data-plr-refreshing='Ανανέωση σελίδας'>", content)
+                self.assertIn("<img class='mark' src='/argus-mark.svg' alt='' aria-hidden='true' data-plr-logo>", content)
+                self.assertIn("<a class='logo' href='/' data-plr-logo>ARGUS</a>", content)
+
+    def test_feeds_do_not_carry_pull_to_refresh(self):
+        for feed in [render.render_rss(self.issue),
+                     render.render_rss_daily(self.daily),
+                     render.render_jsonfeed(self.issue)]:
+            self.assertNotIn("plr", feed)
+
+    def test_render_ships_the_pull_to_refresh_files_the_pages_reference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "issues").mkdir()
+            (tmp / "issues" / "2026-W36.json").write_text(json.dumps(self.issue), encoding="utf-8")
+            with mock.patch.multiple(render, SITE=tmp / "site", ISSUES=tmp / "issues", DAILY=tmp / "daily"):
+                render.main()
+            page = (tmp / "site" / "index.html").read_text(encoding="utf-8")
+            for name in render.PULL_REFRESH_ASSETS:
+                with self.subTest(asset=name):
+                    self.assertIn(f"/{name}?v=", page)
+                    self.assertEqual((tmp / "site" / name).read_bytes(), (render._REPO / "assets" / name).read_bytes())
 
 
 if __name__ == "__main__":
