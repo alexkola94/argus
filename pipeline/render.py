@@ -30,6 +30,13 @@ STYLE = (_REPO / "assets" / "newswire.css").read_text(encoding="utf-8")
 STYLE_VERSION = hashlib.sha256(STYLE.encode()).hexdigest()[:12]
 READER_VERSION = hashlib.sha256((_REPO / "assets" / "reader.js").read_bytes()).hexdigest()[:12]
 
+# Pull-to-refresh on the masthead logo. Both files are vendored as they are and
+# never edited here; reader.js starts the module.
+PULL_REFRESH_ASSETS = ("pull-logo-refresh.css", "pull-logo-refresh.global.js")
+PULL_REFRESH_CSS_VERSION, PULL_REFRESH_JS_VERSION = (
+    hashlib.sha256((_REPO / "assets" / name).read_bytes()).hexdigest()[:12] for name in PULL_REFRESH_ASSETS
+)
+
 # Canonical public base for sitemap.xml, robots.txt, canonical links and the
 # feeds. config.env on the VPS sets SITE_BASE_URL=https://ai.generalsvc.com.
 BASE = config.get_env("SITE_BASE_URL", "https://ai.generalsvc.com").rstrip("/")
@@ -156,6 +163,8 @@ def _head(title, description="", path="/"):
         f"<script type='application/ld+json'>{ld}</script>"
         "<link rel='stylesheet' href='/foundation.css'>"
         f"<link rel='stylesheet' href='/style.css?v={STYLE_VERSION}'>"
+        f"<link rel='stylesheet' href='/pull-logo-refresh.css?v={PULL_REFRESH_CSS_VERSION}'>"
+        f"<script src='/pull-logo-refresh.global.js?v={PULL_REFRESH_JS_VERSION}' defer></script>"
         f"<script src='/reader.js?v={READER_VERSION}' defer></script><script src='/m.js' defer></script></head><body>"
         "<a class='foundation-skip-link' href='#content'>Μετάβαση στο περιεχόμενο</a>"
     )
@@ -165,7 +174,10 @@ def _nav(num_issues=None, has_dailies=True):
     archive = f"<a href='/archive.html'>Αρχείο ({num_issues})</a>" if num_issues is not None else "<a href='/archive.html'>Αρχείο</a>"
     daily = "<a href='/daily.html'>Καθημερινά</a>" if has_dailies else ""
     return (
-        "<header><div class='wrap'><div class='identity'>"
+        # data-plr-logo: what the pull-to-refresh gesture animates, the mark and
+        # the wordmark as one unit. The header carries the status text a screen
+        # reader hears while the page reloads.
+        "<header data-plr-refreshing='Ανανέωση σελίδας'><div class='wrap'><div class='identity' data-plr-logo>"
         "<img class='mark' src='/argus-mark.svg' alt='' aria-hidden='true'>"
         "<a class='logo' href='/'>ARGUS</a></div>"
         f"<nav aria-label='Κύρια πλοήγηση'><a href='/'>Πρωτοσέλιδο</a>{daily}{archive}"
@@ -573,6 +585,8 @@ def main():
         (SITE / "feed.json").write_text(render_jsonfeed(latest), encoding="utf-8")
     (SITE / "style.css").write_text(STYLE, encoding="utf-8")
     shutil.copyfile(_REPO / "assets" / "reader.js", SITE / "reader.js")
+    for asset in PULL_REFRESH_ASSETS:
+        shutil.copyfile(_REPO / "assets" / asset, SITE / asset)
     (SITE / "about.html").write_text(render_about(), encoding="utf-8")
 
     # Google: sitemap + robots (crawlers find them at /sitemap.xml + /robots.txt)

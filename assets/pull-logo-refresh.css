@@ -1,0 +1,142 @@
+/*
+ * pull-logo-refresh
+ * The script only toggles these classes and sets the custom properties below:
+ *   --plr-p     0..1  drain progress (0 = full logo, 1 = fully dimmed)
+ *   --plr-y     px    vertical travel of the logo / floating indicator
+ *   --plr-s     number scale of the logo
+ *   --plr-dim   0..1  opacity of the drained part
+ *   --plr-base  the logo's own transform, re-applied inside ours
+ *   --plr-pull  px    damped pull distance, set on the `stretch` element
+ * Tunables for the floating indicator: --plr-size, --plr-float-bg,
+ * --plr-float-color, --plr-float-shadow, --plr-z.
+ */
+
+/* Stops Chrome Android's native pull-to-refresh from fighting the gesture. */
+html.plr-enabled {
+  overscroll-behavior-y: contain;
+}
+
+/*
+ * The drain: a mask with a hard stop. Above the line the element keeps
+ * --plr-dim of its alpha, below it stays intact. A mask works on <img>,
+ * inline <svg> or any box, without duplicating the logo.
+ * !important: this class is only present during a gesture, and it has to win
+ * over whatever utility or component rule already styles the logo.
+ */
+.plr-logo,
+.plr-float-mark {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, var(--plr-dim, 0.38)) calc(var(--plr-p, 0) * 100%),
+    #000 calc(var(--plr-p, 0) * 100%)
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, var(--plr-dim, 0.38)) calc(var(--plr-p, 0) * 100%),
+    #000 calc(var(--plr-p, 0) * 100%)
+  ) !important;
+  -webkit-mask-size: 100% 100% !important;
+  mask-size: 100% 100% !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: 0 0 !important;
+  mask-position: 0 0 !important;
+}
+
+/* The script drives every frame itself; an inherited transition would lag behind the finger. */
+.plr-logo {
+  transition: none !important;
+}
+
+.plr-float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--plr-z, 2147483000);
+  display: flex;
+  justify-content: center;
+  /* The padding is part of the travel distance, so the chip always lands below the notch. */
+  padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+  pointer-events: none;
+}
+
+.plr-float-chip {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  /* System colours follow the page's `color-scheme`, so a dark page gets a dark chip. */
+  background: var(--plr-float-bg, Canvas);
+  color: var(--plr-float-color, CanvasText);
+  box-shadow: var(--plr-float-shadow, 0 2px 10px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(128, 128, 128, 0.3));
+}
+
+.plr-float-mark {
+  display: block;
+  width: var(--plr-size, 24px);
+  height: var(--plr-size, 24px);
+}
+
+.plr-float-mark > img,
+.plr-float-mark > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* No fallbackLogo given: a plain disc still shows the drain. */
+.plr-float-mark:empty {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.plr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plr-logo {
+    transform: translate3d(0, var(--plr-y, 0px), 0) var(--plr-base, translate(0)) scale(var(--plr-s, 1)) !important;
+    will-change: transform;
+  }
+
+  /* Starts fully above the top edge and slides down by --plr-y. */
+  .plr-float {
+    transform: translate3d(0, calc(var(--plr-y, 0px) - 100%), 0);
+    will-change: transform;
+  }
+
+  .plr-float-mark {
+    transform: scale(var(--plr-s, 1));
+  }
+
+  /*
+   * Present only while the pull is non-zero. A transformed element becomes the
+   * containing block of its position:fixed descendants, so pick a stretch
+   * element that has none.
+   */
+  .plr-stretch {
+    transform: translate3d(0, var(--plr-pull, 0px), 0);
+    will-change: transform;
+  }
+}
+
+/* Reduced motion: nothing moves. The indicator fades in place and only the drain remains. */
+@media (prefers-reduced-motion: reduce) {
+  .plr-float {
+    opacity: var(--plr-p, 0);
+  }
+}
