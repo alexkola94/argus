@@ -287,27 +287,27 @@ class ThinLimit(Web):
         return [item(n, 'papers' if n % 2 else 'arxiv', text=FULL, technical=True, **more) for n in range(20)] + [
             item(n, 'wired', text=FULL if n < 40 else FEED, technical=True, **more) for n in range(20, 45)]
 
-    def test_the_issue_takes_at_most_six_papers(self):
+    def test_the_issue_takes_at_most_three_papers(self):
         items = self.mix(greek_summary='S', status='summarized')
         picked = build_issue.pick_items(items, 15)
-        self.assertEqual([it['score'] for it in picked], [100 - n for n in (*range(6), *range(20, 26), 40, 41, 42)])
-        self.assertEqual(len(build_issue.pick_items(items[:20], 15)), 6, 'papers never fill a short issue')
-        self.assertEqual(len(build_issue.pick_items([{**it, 'text': FEED} for it in items[:2]] + items[2:20], 15)), 6)
+        self.assertEqual([it['score'] for it in picked], [100 - n for n in (*range(3), *range(20, 29), 40, 41, 42)])
+        self.assertEqual(len(build_issue.pick_items(items[:20], 15)), 3, 'papers never fill a short issue')
+        self.assertEqual(len(build_issue.pick_items([{**it, 'text': FEED} for it in items[:2]] + items[2:20], 15)), 3)
 
     def test_the_weekly_queue_leaves_the_spare_papers_out(self):
         items = self.mix()
         picked = self.queue(items, max_papers=summarize._QUEUE_PAPERS)
-        self.assertEqual(sum(i.startswith(('papers', 'arxiv')) for i in picked), 8)
+        self.assertEqual(sum(i.startswith(('papers', 'arxiv')) for i in picked), 5)
         self.assertEqual(picked[-3:], ['wired40', 'wired41', 'wired42'])
         self.assertEqual(len(picked), 20)
         self.assertEqual({it['status'] for it in items}, {'new'})
-        for it in items[:7]:
+        for it in items[:4]:
             it.update(processed=True, status='summarized', greek_summary='S')
-        self.assertEqual(sum(i.startswith(('papers', 'arxiv')) for i in self.queue(items, max_papers=8)), 1, 'rerun')
+        self.assertEqual(sum(i.startswith(('papers', 'arxiv')) for i in self.queue(items, max_papers=5)), 1, 'rerun')
 
     def test_only_the_weekly_run_caps_papers(self):
         reply = json.dumps({'greek_title': 'T', 'greek_summary': 'S', 'topics': []})
-        for mode, papers in (('week', 8), ('file', 17)):
+        for mode, papers in (('week', 5), ('file', 17)):
             with self.subTest(mode), tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / '2026-W01.json'
                 path.write_text(json.dumps(self.mix()), encoding='utf-8')

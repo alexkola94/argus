@@ -23,7 +23,7 @@ from collect import week_window
 TECH_QUOTA = 6   # technical items per issue (papers/benchmarks/models)
 US_QUOTA = 4     # US-lab items per issue (openai / google / techreview)
 US_LAB = {"openai", "google", "techreview"}
-MAX_PAPERS = 6   # papers per weekly issue, by source: the model's `technical` flag also marks news
+MAX_PAPERS = 3   # papers per weekly issue: readers use AI, few research it. By source: `technical` also marks news
 
 
 def _scored(items, pred=None):
