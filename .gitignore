@@ -6,3 +6,5 @@ pipeline/last-run.json
 pipeline/run.log
 .env
 *.env
+# Item files hold publishers' article text and this repository is public.
+data/items/

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Thin stories: the article page is read only where the publisher allows it, page text stays inside the summary step, and
-at most MAX_THIN thin stories get a summary or a place in the issue. No network: the opener's https handler is a stub."""
+at most MAX_THIN thin stories get a summary or a place in the issue. The weekly issue has at most MAX_PAPERS papers. No network: the opener's https handler is a stub."""
 import contextlib
 import io
 import json
@@ -223,16 +223,17 @@ FULL = 'x' * article.THIN_CHARS
 
 
 class ThinLimit(Web):
-    def queue(self, items, limit=20, force=False):
+    def queue(self, items, limit=20, force=False, max_papers=None):
         with contextlib.redirect_stderr(io.StringIO()) as log:
-            picked = [it['id'] for it in summarize.build_queue(items, limit, force)]
+            picked = [it['id'] for it in summarize.build_queue(items, limit, force, max_papers)]
         self.log = log.getvalue()
         return picked
 
     def test_the_queue_takes_full_stories_first_then_three_thin(self):
         items = [item(n, 'wired', text=FEED if n < 8 else FULL) for n in range(14)]
         self.assertEqual(self.queue(items), [f'wired{n}' for n in (8, 9, 10, 11, 12, 13, 0, 1, 2)])
-        self.assertEqual(self.queue(items, limit=4), [f'wired{n}' for n in (8, 9, 10, 11)])
+        self.assertEqual(self.queue(items, limit=5), [f'wired{n}' for n in (8, 9, 0, 1, 2)], 'thin stories keep 3 slots')
+        self.assertEqual(self.queue(items[7:], limit=5), [f'wired{n}' for n in (8, 9, 10, 11, 7)])
 
     def test_a_story_whose_page_was_read_keeps_its_place_by_score(self):
         self.web({'https://openai.com/index/0': PAGE})
@@ -242,7 +243,7 @@ class ThinLimit(Web):
 
     def test_pages_past_the_queue_are_not_read(self):
         fake = self.web({})
-        self.queue([item(0, 'wired', text=FULL), item(1, 'wired', text=FULL), item(2)], limit=2)
+        self.queue([item(0, 'wired', text=FULL), item(1, 'wired', text=FULL), item(2)], limit=4)
         self.assertEqual(fake.asked, [])
 
     def test_a_story_without_text_is_read_or_dropped(self):
@@ -266,9 +267,47 @@ class ThinLimit(Web):
         picked = self.issue(thin=6, full=5)
         self.assertEqual([it['id'] for it in picked], [f'wired{n}' for n in (6, 7, 8, 9, 10, 0, 1, 2)])
 
-    def test_thin_stories_take_no_place_from_full_ones(self):
-        self.assertFalse(any(article.is_thin(it) for it in self.issue(thin=6, full=15)))
-        self.assertEqual(sum(article.is_thin(it) for it in self.issue(thin=6, full=14)), 1)
+    def test_the_three_best_thin_stories_keep_a_place(self):
+        picked = self.issue(thin=6, full=20)
+        self.assertEqual([it['id'] for it in picked], [f'wired{n}' for n in (*range(6, 18), 0, 1, 2)])
+        self.assertEqual([article.is_thin(it) for it in self.issue(thin=1, full=20)], [False] * 14 + [True])
+
+    def mix(self, **more):
+        """20 papers on top of the score, then 20 full and 5 thin news stories."""
+        return [item(n, 'papers' if n % 2 else 'arxiv', text=FULL, technical=True, **more) for n in range(20)] + [
+            item(n, 'wired', text=FULL if n < 40 else FEED, technical=True, **more) for n in range(20, 45)]
+
+    def test_the_issue_takes_at_most_six_papers(self):
+        items = self.mix(greek_summary='S', status='summarized')
+        picked = build_issue.pick_items(items, 15)
+        self.assertEqual([it['score'] for it in picked], [100 - n for n in (*range(6), *range(20, 26), 40, 41, 42)])
+        self.assertEqual(len(build_issue.pick_items(items[:20], 15)), 6, 'papers never fill a short issue')
+        self.assertEqual(len(build_issue.pick_items([{**it, 'text': FEED} for it in items[:2]] + items[2:20], 15)), 6)
+
+    def test_the_weekly_queue_leaves_the_spare_papers_out(self):
+        items = self.mix()
+        picked = self.queue(items, max_papers=summarize._QUEUE_PAPERS)
+        self.assertEqual(sum(i.startswith(('papers', 'arxiv')) for i in picked), 8)
+        self.assertEqual(picked[-3:], ['wired40', 'wired41', 'wired42'])
+        self.assertEqual(len(picked), 20)
+        self.assertEqual({it['status'] for it in items}, {'new'})
+        for it in items[:7]:
+            it.update(processed=True, status='summarized', greek_summary='S')
+        self.assertEqual(sum(i.startswith(('papers', 'arxiv')) for i in self.queue(items, max_papers=8)), 1, 'rerun')
+
+    def test_only_the_weekly_run_caps_papers(self):
+        reply = json.dumps({'greek_title': 'T', 'greek_summary': 'S', 'topics': []})
+        for mode, papers in (('week', 8), ('file', 17)):
+            with self.subTest(mode), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / '2026-W01.json'
+                path.write_text(json.dumps(self.mix()), encoding='utf-8')
+                args = ['--week', '2026-W01', '--items-dir', tmp] if mode == 'week' else ['--file', str(path)]
+                with mock.patch.object(summarize.llm, 'chat', return_value=reply), \
+                        mock.patch.object(sys, 'argv', ['summarize.py', *args, '--limit', '20']), \
+                        contextlib.redirect_stderr(io.StringIO()):
+                    summarize.main()
+                done = [it for it in json.loads(path.read_text(encoding='utf-8')) if it['greek_summary']]
+                self.assertEqual(sum(map(build_issue.is_paper, done)), papers)
 
     def test_a_short_technical_issue_has_no_story_twice(self):
         ids = [it['id'] for it in self.issue(thin=0, full=9, technical=True)]

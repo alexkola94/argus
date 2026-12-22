@@ -15,9 +15,11 @@ import article
 import config
 import llm
 import prompts
+from build_issue import MAX_PAPERS, is_paper
 
 _MAX_ITEMS_PER_RUN = 15
 _BATCH = 5
+_QUEUE_PAPERS = MAX_PAPERS + 2  # two spare for broken replies; every other paper would be a wasted paid call
 _SUMMARY_LIMIT = 1000
 # A sentence ends at . ! ? ; or … (plus closing quotes or brackets) when a capital or a digit starts the next one.
 # "·" joins two clauses, so it is not an end.
@@ -82,25 +84,32 @@ def summarize_item(item, temperature=0.3):
     }
 
 
-def build_queue(items, limit, force=False):
-    """The stories to summarise now: score order, those with real text first, then at most MAX_THIN thin ones."""
+def build_queue(items, limit, force=False, max_papers=None):
+    """The stories to summarise now, in score order: those with real text, then the best MAX_THIN thin ones, which keep
+    their slots. `max_papers` caps the papers (weekly only; the daily edition has no cap)."""
     todo = [it for it in items if force or not it.get("processed")]
     waiting = {id(it) for it in todo}
-    # A rerun must not add thin stories on top of the ones an earlier run already summarised.
-    thin_done = sum(1 for it in items if id(it) not in waiting and it.get("greek_summary")
-                    and it.get("status") != "dropped" and article.is_thin(it))
+    # A rerun must not add thin stories or papers on top of the ones an earlier run already summarised.
+    done = [it for it in items if id(it) not in waiting and it.get("greek_summary") and it.get("status") != "dropped"]
+    thin_slots = max(0, article.MAX_THIN - sum(map(article.is_thin, done)))
+    extra_papers = set()
+    if max_papers is not None:
+        papers = sorted(filter(is_paper, todo), key=article.is_thin)  # stable: score order, those with text first
+        extra_papers = {id(it) for it in papers[max(0, max_papers - sum(map(is_paper, done))):]}
     reader, full, thin = article.Reader(), [], []
     for it in todo:
-        if len(full) < limit:  # the queue still has room, so this story's page is worth reading
+        # Once the other slots are full, a story still thin can only take a thin slot: no reason to read its page.
+        if len(full) < limit - thin_slots:
             reader.enrich(it)
         if not (it.get("text") or "").strip():
             # A story with no source text can only be guessed from its title, so it never reaches the model.
             it["processed"] = True
             it["status"] = "dropped"
-        else:
+        elif id(it) not in extra_papers:
             (thin if article.is_thin(it) else full).append(it)
     reader.report()
-    return (full + thin[: max(0, article.MAX_THIN - thin_done)])[:limit]
+    thin = thin[: min(thin_slots, limit)]
+    return full[: limit - len(thin)] + thin
 
 
 def main():
@@ -122,7 +131,7 @@ def main():
         sys.exit(f"[summarize] missing items file: {path}")
     items = json.loads(path.read_text())
 
-    todo = build_queue(items, args.limit, args.force)
+    todo = build_queue(items, args.limit, args.force, None if args.file else _QUEUE_PAPERS)
     print(f"[summarize] {len(items)} total, {len(todo)} to process (max {args.limit})", file=sys.stderr)
 
     try:
