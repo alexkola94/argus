@@ -14,7 +14,7 @@ Argus (Greek AI News) is a Greek-language AI news digest: weekly and daily editi
 
 | Path | Role |
 |---|---|
-| `pipeline/` | collect, summarize, build_issue, render; `run.sh` (weekly) and `daily_run.sh` |
+| `pipeline/` | collect, summarize (reads the article page of thin stories, `article.py`; a second call checks each summary against its source), build_issue, render; `run.sh` (weekly) and `daily_run.sh` |
 | `data/` | issue and item JSON; published content, never rewrite it |
 | `assets/` | CSS, `reader.js`, self-hosted fonts, icons, 404 page |
 | `systemd/` | server units (reference) |

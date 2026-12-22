@@ -24,7 +24,7 @@ Purpose: a Greek-language AI news digest and public site, `https://ai.generalsvc
 - **Visits:** Μέτρον «Κίνηση» counts visits since 2026-11-18 (site id `argus`, cookieless beacon `/m.js` + `/_m`).
   The tag lives in `pipeline/render.py` and `assets/404.html`.
 - **Backup:** the runtime checkout is in the encrypted Kopia source `/home/deploy/apps/greek-ai-news`.
-- **State to keep:** generated issues and items in `data/`. Logs and `last-run.json` stay out of git.
+- **State to keep:** generated issues and items in `data/`. New item files (they hold article text), logs and `last-run.json` stay out of git.
 
 Verification: `sudo -n srv-argus-status` checks the latest pipeline result and the site.
 

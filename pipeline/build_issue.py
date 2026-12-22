@@ -16,13 +16,14 @@ from pathlib import Path
 
 import llm
 import prompts
+from article import MAX_THIN, is_thin
 from collect import week_window
 
 
 TECH_QUOTA = 6   # technical items per issue (papers/benchmarks/models)
 US_QUOTA = 4     # US-lab items per issue (openai / google / techreview)
 US_LAB = {"openai", "google", "techreview"}
-TECH_FILL = 2    # extra technical allowed to backfill a short rest pool
+MAX_PAPERS = 3   # papers per weekly issue: readers use AI, few research it. By source: `technical` also marks news
 
 
 def _scored(items, pred=None):
@@ -30,10 +31,21 @@ def _scored(items, pred=None):
     return sorted(pool, key=lambda it: it.get("score") or 0, reverse=True)
 
 
+def is_paper(item):
+    return item["source"] in ("papers", "arxiv")
+
+
 def pick_items(items, limit):
     """Pick `limit` items with balance: TECH_QUOTA technical, US_QUOTA US-lab,
-    then top-scored rest (plus a bit more technical if the rest pool runs out)."""
-    eligible = [it for it in items if it.get("greek_summary") and it.get("status") != "dropped"]
+    then top-scored rest, with at most MAX_PAPERS papers. The best MAX_THIN thin stories keep a place and come last;
+    stories with text take the places thin ones leave empty. Never the reverse: a shorter issue is better than one the
+    review gate blocks."""
+    summarised = [it for it in items if it.get("greek_summary") and it.get("status") != "dropped"]
+    papers = sorted(_scored(summarised, is_paper), key=is_thin)[:MAX_PAPERS]
+    summarised = [it for it in summarised if not is_paper(it)] + papers
+    thin = _scored(summarised, is_thin)[: min(MAX_THIN, limit)]
+    places = limit - len(thin)
+    eligible = [it for it in summarised if not is_thin(it)]
 
     tech = _scored(eligible, lambda it: it.get("technical"))[:TECH_QUOTA]
     picked = list(tech)
@@ -44,14 +56,9 @@ def pick_items(items, limit):
     picked_ids |= {it["id"] for it in lab}
 
     rest = _scored(eligible, lambda it: it["id"] not in picked_ids)
-    picked += rest[: limit - len(picked)]
+    picked += rest[: max(0, places - len(picked))]
 
-    if len(picked) < limit:  # rest pool exhausted -> fill with more technical
-        extra_tech = _scored(eligible, lambda it: it.get("technical") and it["id"] not in picked_ids)[:TECH_FILL]
-        picked += extra_tech[: limit - len(picked)]
-
-    picked.sort(key=lambda it: it.get("score") or 0, reverse=True)
-    return picked
+    return _scored(picked[:places]) + thin
 
 
 def next_number(issues_dir, week):
