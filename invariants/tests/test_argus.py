@@ -156,7 +156,7 @@ class Rule16ArgusStories(unittest.TestCase):
     def test_broken_model_json_drops_the_story(self):
         raw = 'RAW-MODEL-TEXT this reply is not JSON at all'
         good = json.dumps({'greek_title': 'Good', 'greek_summary': 'Good summary', 'topics': ['t']})
-        items = self.summarize([good, raw], [story(1), story(2)])
+        items = self.summarize([good, '{"problems": []}', raw], [story(1), story(2)])
         picked = self.mods['build_issue'].pick_items(items, 10)
         self.assertIn('story1', [it['id'] for it in picked], 'summarize.py: the valid story was lost')
         leaked = [key for key, value in items[1].items() if isinstance(value, str) and 'RAW-MODEL-TEXT' in value]
@@ -167,7 +167,7 @@ class Rule16ArgusStories(unittest.TestCase):
     def test_story_url_is_the_collector_url(self):
         forged = 'https://model.invalid/made-up'
         reply = json.dumps({'greek_title': 'T', 'greek_summary': 'S', 'topics': [], 'url': forged, 'source_url': forged, 'link': forged})
-        items = self.summarize([reply], [story(1)])
+        items = self.summarize([reply, '{"problems": []}'], [story(1)])
         payload = self.mods['build_issue'].build_issue_payload(items[0], '2026-W01', '2026-01-01', '2026-01-07')
         self.assertEqual(payload['url'], story(1)['url'], 'pipeline/build_issue.py: story URL is not the collector URL')
         html = self.mods['render'].item_block(payload)
