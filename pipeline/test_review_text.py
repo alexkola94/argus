@@ -47,7 +47,7 @@ class StoriesWithoutText(unittest.TestCase):
     def test_they_are_dropped_without_a_model_call(self):
         items = [{'id': 'a', 'source': 'hackernews', 'title': 'Only a title', 'text': None},
                  {'id': 'b', 'source': 'techcrunch', 'title': 'Has text', 'text': 'Body'}]
-        reply = json.dumps({'greek_title': 'T', 'greek_summary': 'S', 'topics': []})
+        reply = json.dumps({'greek_title': 'T', 'greek_summary': 'S', 'topics': [], 'problems': []})
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp, 'items.json')
             path.write_text(json.dumps(items), encoding='utf-8')
@@ -56,7 +56,8 @@ class StoriesWithoutText(unittest.TestCase):
                     contextlib.redirect_stderr(io.StringIO()):
                 summarize.main()
             saved = json.loads(path.read_text(encoding='utf-8'))
-        self.assertEqual(chat.call_count, 1)
+        self.assertEqual(chat.call_count, 2)  # the summary and its check, both for the story with text
+        self.assertNotIn('Only a title', str(chat.call_args_list))
         self.assertEqual(saved[0]['status'], 'dropped')
         self.assertNotIn('greek_summary', saved[0])
         self.assertEqual(saved[1]['status'], 'summarized')

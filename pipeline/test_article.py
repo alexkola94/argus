@@ -222,6 +222,16 @@ class Fallback(Web):
 FULL = 'x' * article.THIN_CHARS
 
 
+def model(summary, check='{"problems": []}'):
+    """llm.chat: the summary call gets `summary`, the check call `check`. An exception is raised."""
+    def chat(messages, **_):
+        answer = check if 'Ελληνική περίληψη:' in messages[0]['content'] else summary
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+    return mock.patch.object(summarize.llm, 'chat', side_effect=chat)
+
+
 class ThinLimit(Web):
     def queue(self, items, limit=20, force=False, max_papers=None):
         with contextlib.redirect_stderr(io.StringIO()) as log:
@@ -302,12 +312,21 @@ class ThinLimit(Web):
                 path = Path(tmp) / '2026-W01.json'
                 path.write_text(json.dumps(self.mix()), encoding='utf-8')
                 args = ['--week', '2026-W01', '--items-dir', tmp] if mode == 'week' else ['--file', str(path)]
-                with mock.patch.object(summarize.llm, 'chat', return_value=reply), \
+                with model(reply), \
                         mock.patch.object(sys, 'argv', ['summarize.py', *args, '--limit', '20']), \
                         contextlib.redirect_stderr(io.StringIO()):
                     summarize.main()
                 done = [it for it in json.loads(path.read_text(encoding='utf-8')) if it['greek_summary']]
                 self.assertEqual(sum(map(build_issue.is_paper, done)), papers)
+
+    def test_the_weekly_queue_still_fills_the_issue_after_three_drops(self):
+        items = self.mix()
+        queued = set(self.queue(items, max_papers=summarize._QUEUE_PAPERS))
+        news = [it for it in items if it['id'] in queued and not build_issue.is_paper(it) and not article.is_thin(it)]
+        for it in items:
+            if it['id'] in queued:
+                it.update(greek_summary='S', status='dropped' if it in news[:3] else 'summarized')
+        self.assertEqual(len(build_issue.pick_items(items, 15)), 15)
 
     def test_a_short_technical_issue_has_no_story_twice(self):
         ids = [it['id'] for it in self.issue(thin=0, full=9, technical=True)]
@@ -323,12 +342,12 @@ class PageTextStaysInside(Web):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'items.json'
             path.write_text(json.dumps([item(0)]), encoding='utf-8')
-            with mock.patch.object(summarize.llm, 'chat', return_value=reply) as chat, \
+            with model(reply) as chat, \
                     mock.patch.object(sys, 'argv', ['summarize.py', '--file', str(path)]), \
                     contextlib.redirect_stderr(io.StringIO()):
                 summarize.main()
             items = json.loads(path.read_text(encoding='utf-8'))
-        self.assertIn(secret, chat.call_args.args[0][0]['content'])
+        self.assertEqual([secret in call.args[0][0]['content'] for call in chat.call_args_list], [True, True])
         self.assertIn(secret, items[0]['text'])
         payload = build_issue.build_issue_payload(build_issue.pick_items(items, 15)[0], '2026-W01', 'a', 'b')
         self.assertNotIn('text', payload)

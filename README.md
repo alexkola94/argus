@@ -5,7 +5,7 @@ Greek-language AI news digest with weekly and daily editions, published as a sta
 ## Pipeline stages
 
 1. **Collect** (`pipeline/collect.py`, `pipeline/video.py`, `pipeline/transcribe.py`) — gathers AI news items and video transcripts.
-2. **Summarize** (`pipeline/summarize.py`, `pipeline/article.py`, `pipeline/llm.py`, `pipeline/prompts.py`) — reads the article page when a feed gives under 300 characters and the publisher allows it, then produces Greek titles, summaries, and editorial notes.
+2. **Summarize** (`pipeline/summarize.py`, `pipeline/article.py`, `pipeline/llm.py`, `pipeline/prompts.py`) — reads the article page when a feed gives under 300 characters and the publisher allows it, then produces Greek titles and summaries. A second model call checks each one against its source and corrects it, or the story is dropped.
 3. **Build** (`pipeline/build_issue.py`, `pipeline/build_daily.py`) — assembles issue and daily JSON payloads under `data/`.
 4. **Review & repair** (`pipeline/review_text.py`, `pipeline/repair_issue.py`) — validates output and enforces the publish gate (`I1`).
 5. **Render** (`pipeline/render.py`) — generates static HTML pages, archive, sitemap, RSS feeds, and JSON feed into `site/` (git-ignored).

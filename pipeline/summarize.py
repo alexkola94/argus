@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Summarize/translate items into Greek, assign topics. Sequential, batched,
-checkpointed (processed=true per item) so a rerun resumes.
+"""Summarize/translate items into Greek, assign topics, then check each summary against its source with a second call.
+Sequential, batched, checkpointed (processed=true per item) so a rerun resumes.
 
 Usage:
     python3 pipeline/summarize.py --week 2026-W35 --limit 15
@@ -16,6 +16,7 @@ import config
 import llm
 import prompts
 from build_issue import MAX_PAPERS, is_paper
+from repair_issue import REPLY_ROOM, facts
 
 _MAX_ITEMS_PER_RUN = 15
 _BATCH = 5
@@ -84,6 +85,35 @@ def summarize_item(item, temperature=0.3):
     }
 
 
+def _new_facts(text, known):
+    """Numbers, links and Latin-script names in `text` that `known` does not have."""
+    old = facts(known)
+    old |= {f.translate(str.maketrans(",.", ".,")) for f in old if f[0].isdigit()}  # 1.5 is 1,5 in Greek
+    words = set(re.findall(r"[a-z0-9-]+", known.lower()))  # a name may only change its capitals
+    return sorted(f for f in facts(text) - old if f[0].isdigit() or f.lower() not in words)
+
+
+def apply_check(item, draft, reply):
+    """Return (the checked story, how many problems were corrected). ValueError: the story cannot be trusted, drop it."""
+    parsed = _extract_json(reply)
+    problems = parsed.get("problems") if isinstance(parsed, dict) else None
+    if not isinstance(problems, list):
+        raise ValueError("broken check reply")
+    if not problems:
+        return draft, 0  # whatever text came back, nothing was wrong with ours
+    title, summary = parsed.get("greek_title"), parsed.get("greek_summary")
+    if not all(isinstance(t, str) and t.strip() for t in (title, summary)):
+        raise ValueError("broken check reply")
+    fixed = {**draft, "greek_title": title.strip()[:300], "greek_summary": _shorten(summary.strip())}
+    if fixed == draft:
+        raise ValueError("problems found but not corrected")
+    known = " ".join((item.get("title") or "", item.get("text") or "", draft["greek_title"], draft["greek_summary"]))
+    extra = _new_facts(f"{title} {summary}", known)
+    if extra:
+        raise ValueError(f"correction brings new facts: {extra[:5]}")
+    return fixed, len(problems)
+
+
 def build_queue(items, limit, force=False, max_papers=None):
     """The stories to summarise now, in score order: those with real text, then the best MAX_THIN thin ones, which keep
     their slots. `max_papers` caps the papers (weekly only; the daily edition has no cap)."""
@@ -129,28 +159,45 @@ def main():
         path = Path(args.items_dir) / f"{args.week}.json"
     if not path.is_file():
         sys.exit(f"[summarize] missing items file: {path}")
-    items = json.loads(path.read_text())
+    items = json.loads(path.read_text(encoding="utf-8"))
 
     todo = build_queue(items, args.limit, args.force, None if args.file else _QUEUE_PAPERS)
     print(f"[summarize] {len(items)} total, {len(todo)} to process (max {args.limit})", file=sys.stderr)
 
+    corrected = dropped = 0
     try:
         for i, item in enumerate(todo, 1):
-            result = summarize_item(item)
+            # A draft is a paid summary whose check never came back: the rerun only checks it. It stays out of
+            # greek_summary, so build_issue cannot pick an unchecked story.
+            draft = None if args.force else item.get("draft")
+            draft = item["draft"] = draft or summarize_item(item)
+            item["processed"] = False  # also with --force: not done until the check is back
+            reason = "broken model JSON"
+            result = None
+            if draft:
+                # Outside the try: a failed call stops the run, only a bad reply drops the story.
+                reply = llm.chat(prompts.user_message(prompts.check_summary(item, draft)), room=REPLY_ROOM)
+                try:
+                    result, fixes = apply_check(item, draft, reply)
+                except ValueError as exc:
+                    reason = f"check: {exc}"
+            del item["draft"]
             item["processed"] = True
             if result is None:
+                dropped += 1
                 item["status"] = "dropped"
-                print(f"[summarize] {i}/{len(todo)} [{item['source']}] dropped: broken model JSON", file=sys.stderr)
+                print(f"[summarize] {i}/{len(todo)} [{item['source']}] dropped: {reason}", file=sys.stderr)
             else:
+                corrected += fixes
                 item.update(result)
                 item["status"] = "summarized"
-                print(f"[summarize] {i}/{len(todo)} [{item['source']}] {item['greek_title'][:50]}", file=sys.stderr)
+                print(f"[summarize] {i}/{len(todo)} [{item['source']}] {item['greek_title'][:50]} (corrected {fixes})", file=sys.stderr)
             if i % _BATCH == 0:
-                path.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n")
+                path.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     finally:
         # Keep paid results when the meter stops the run, so a rerun does not charge for them again.
-        path.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n")
-    print(f"[summarize] done; wrote {path}", file=sys.stderr)
+        path.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[summarize] done; {corrected} problems corrected, {dropped} stories dropped; wrote {path}", file=sys.stderr)
 
 
 if __name__ == "__main__":
