@@ -21,6 +21,10 @@ Purpose: a Greek-language AI news digest and public site, `https://ai.generalsvc
 - **Schedule:** the weekly systemd timer is enabled and stays so (owner, 2026-12-05): Monday 06:00 Athens. Live
   `run.sh` skips git sync by default. Never change the timer as part of a source change.
 - **Publish gate:** `srv-opp-review` (operator repository) must return 0 before `render.py` runs (I1).
+- **English edition:** `ARGUS_ENGLISH` (environment or `/etc/srv-secrets/argus.env`) is `off` by default. `preview`
+  writes and reviews the English text and keeps it in `.ready-en-<week>.json` for the owner; `publish` also puts it live.
+  The first English issue needs the owner's yes (2026-12-22). To publish a waiting one:
+  `python3 pipeline/english_edition.py publish --week <week> --candidate .ready-en-<week>.json`, then `render.py`.
 - **Visits:** Μέτρον «Κίνηση» counts visits since 2026-11-18 (site id `argus`, cookieless beacon `/m.js` + `/_m`).
   The tag lives in `pipeline/render.py` and `assets/404.html`.
 - **Backup:** the runtime checkout is in the encrypted Kopia source `/home/deploy/apps/greek-ai-news`.

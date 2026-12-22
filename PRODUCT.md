@@ -29,7 +29,8 @@ issue is and invite reading.
   The news and its sources stay more important than the frame around them.
 
 ## Constraints / facts
-- Greek language, UTF-8 throughout, `lang="el"`.
+- Greek is the main edition: UTF-8 throughout, `lang="el"`. New issues can also have an English edition under `/en/`
+  (owner, 2026-12-22); older issues stay Greek only.
 - No external JS/CSS/font CDN deps; self-hosted fonts with Greek glyphs are allowed.
 - Static site rendered from JSON by `pipeline/render.py`; served by nginx at
   https://ai.generalsvc.com/.

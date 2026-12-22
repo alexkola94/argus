@@ -68,17 +68,19 @@ python3 pipeline/build_issue.py --week "$WEEK" --limit 15 --out "$CANDIDATE"
 stage=review
 # A private folder per run: root must not write to a predictable /tmp name.
 REVIEW_DIR=$(mktemp -d /tmp/argus-review.XXXXXX)
-# review_all <round>: every part is reviewed, so one repair pass sees every finding. rc is the worst verdict:
+# review_all <round> [english]: every part is reviewed, so one repair pass sees every finding. rc is the worst verdict:
 # 3 kill, 1 error, 2 fix, 0 ship. With no parts the glob stays literal, so the review fails and nothing publishes.
 review_all() {
   local part code
   rc=0
   rm -f "$REVIEW_DIR"/part-*.txt
   last="$REVIEW_DIR/review-$1.out"
-  python3 pipeline/review_text.py "$CANDIDATE" "$REVIEW_DIR" || { rc=1; return 0; }
+  local site=argus
+  [ -z "${2:-}" ] || site=argus-en
+  python3 pipeline/review_text.py ${2:+--english} "$CANDIDATE" "$REVIEW_DIR" || { rc=1; return 0; }
   for part in "$REVIEW_DIR"/part-*.txt; do
     code=0
-    srv-opp-review "$part" --kind article --site argus >> "$last" 2>&1 || code=$?
+    srv-opp-review "$part" --kind article --site "$site" >> "$last" 2>&1 || code=$?
     case "$code" in
       3) rc=3 ;;
       1) [ "$rc" = 3 ] || rc=1 ;;
@@ -165,4 +167,49 @@ lr_write finished "$(date -u +%FT%TZ)" result ok issue "$ISSUE_NUM" || true
 notify "Νέο τεύχος #$ISSUE_NUM ready στο https://ai.generalsvc.com/${cut:+ Κόπηκαν: $cut}"
 
 trap - ERR
+
+# --- English edition, after the Greek issue is out: whatever happens here, that one stays published. ---
+# ARGUS_ENGLISH: publish = goes out when the review returns 0; preview = waits for the owner; anything else = off.
+english() {
+  CANDIDATE="$REPO/.candidate-en-$WEEK.json"
+  local ready="$REPO/.ready-en-$WEEK.json"
+  rm -f "$ready"
+  python3 pipeline/english_edition.py write --week "$WEEK" --out "$CANDIDATE" || { why="η συγγραφή απέτυχε"; return 1; }
+  REVIEW_DIR=$(mktemp -d /tmp/argus-en-review.XXXXXX) || return 1
+  review_all 1 english
+  local round
+  for round in 2 3; do   # every cut is followed by a full review; the cuts share the limits of repair_issue.py
+    [ "$rc" = "2" ] || break
+    log "english: rc=2, cut pass"
+    python3 pipeline/repair_issue.py --drop-only "$CANDIDATE" "$last" || break
+    review_all "$round" english
+  done
+  if [ "$rc" != "0" ]; then
+    why="ο έλεγχος έδωσε κωδικό $rc (σημειώσεις: $REVIEW_DIR)"
+    return 1
+  fi
+  rm -rf "$REVIEW_DIR"
+  [ ! -f "$CANDIDATE" ] || mv "$CANDIDATE" "$ready" || return 1
+  if [ "$ENGLISH" = "preview" ]; then
+    log "english: reviewed, waiting for the owner: $ready"
+    notify "Το αγγλικό τεύχος $WEEK πέρασε τον έλεγχο και περιμένει το ναι σου."
+    return 0
+  fi
+  why="η δημοσίευση απέτυχε"
+  python3 pipeline/english_edition.py publish --week "$WEEK" --candidate "$ready" || return 1
+  python3 pipeline/render.py || return 1
+  rm -f "$ready"
+  log "english: published"
+  notify "Το αγγλικό τεύχος βγήκε: https://ai.generalsvc.com/en/"
+}
+ENGLISH="${ARGUS_ENGLISH:-$(cd pipeline && python3 -c "import config; print(config.get_env('ARGUS_ENGLISH', 'off'))" 2>/dev/null || echo off)}"
+case "$ENGLISH" in
+  publish|preview)
+    why=""
+    if ! english; then
+      rm -f "$CANDIDATE"
+      log "english: not published${why:+: $why}"
+      notify "⚠ Argus: το αγγλικό τεύχος $WEEK δεν βγήκε${why:+: $why}. Το ελληνικό είναι κανονικά στον αέρα."
+    fi ;;
+esac
 exit 0

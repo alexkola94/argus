@@ -22,6 +22,10 @@ publish are separate stages with external effects.
 - Sitemap and feed dates come from real publication data; invalid or missing dates are left out (I16), never
   replaced with a made-up fallback. Old daily titles never say "today".
 - A story's page address is its `id`, so it survives a title change. Never reuse or rewrite an `id`.
+- English lives under `/en/`. An issue has an English edition when its JSON has `editorial_en` and its stories have
+  `en_title` and `en_summary`; `english_edition.py` adds them after the Greek issue is out and only after
+  `srv-opp-review` returned 0 for the English text. A failure there never touches the Greek issue. Page words are in `pipeline/english.py`; a Greek string without an English one stops
+  the render. Greek addresses never change.
 - Keep canonical URLs, feeds, the public archive and the Google verification file.
 
 ## Read first in source
