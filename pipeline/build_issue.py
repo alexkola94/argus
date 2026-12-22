@@ -16,13 +16,13 @@ from pathlib import Path
 
 import llm
 import prompts
+from article import MAX_THIN, is_thin
 from collect import week_window
 
 
 TECH_QUOTA = 6   # technical items per issue (papers/benchmarks/models)
 US_QUOTA = 4     # US-lab items per issue (openai / google / techreview)
 US_LAB = {"openai", "google", "techreview"}
-TECH_FILL = 2    # extra technical allowed to backfill a short rest pool
 
 
 def _scored(items, pred=None):
@@ -32,8 +32,10 @@ def _scored(items, pred=None):
 
 def pick_items(items, limit):
     """Pick `limit` items with balance: TECH_QUOTA technical, US_QUOTA US-lab,
-    then top-scored rest (plus a bit more technical if the rest pool runs out)."""
-    eligible = [it for it in items if it.get("greek_summary") and it.get("status") != "dropped"]
+    then top-scored rest. Thin stories only fill what is left, at most MAX_THIN, and come last:
+    a shorter issue is better than one the review gate blocks."""
+    summarised = [it for it in items if it.get("greek_summary") and it.get("status") != "dropped"]
+    eligible = [it for it in summarised if not is_thin(it)]
 
     tech = _scored(eligible, lambda it: it.get("technical"))[:TECH_QUOTA]
     picked = list(tech)
@@ -46,12 +48,8 @@ def pick_items(items, limit):
     rest = _scored(eligible, lambda it: it["id"] not in picked_ids)
     picked += rest[: limit - len(picked)]
 
-    if len(picked) < limit:  # rest pool exhausted -> fill with more technical
-        extra_tech = _scored(eligible, lambda it: it.get("technical") and it["id"] not in picked_ids)[:TECH_FILL]
-        picked += extra_tech[: limit - len(picked)]
-
-    picked.sort(key=lambda it: it.get("score") or 0, reverse=True)
-    return picked
+    picked = _scored(picked)
+    return picked + _scored(summarised, is_thin)[: min(MAX_THIN, max(0, limit - len(picked)))]
 
 
 def next_number(issues_dir, week):

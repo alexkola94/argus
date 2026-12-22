@@ -11,6 +11,7 @@ import re
 import sys
 from pathlib import Path
 
+import article
 import config
 import llm
 import prompts
@@ -81,6 +82,27 @@ def summarize_item(item, temperature=0.3):
     }
 
 
+def build_queue(items, limit, force=False):
+    """The stories to summarise now: score order, those with real text first, then at most MAX_THIN thin ones."""
+    todo = [it for it in items if force or not it.get("processed")]
+    waiting = {id(it) for it in todo}
+    # A rerun must not add thin stories on top of the ones an earlier run already summarised.
+    thin_done = sum(1 for it in items if id(it) not in waiting and it.get("greek_summary")
+                    and it.get("status") != "dropped" and article.is_thin(it))
+    reader, full, thin = article.Reader(), [], []
+    for it in todo:
+        if len(full) < limit:  # the queue still has room, so this story's page is worth reading
+            reader.enrich(it)
+        if not (it.get("text") or "").strip():
+            # A story with no source text can only be guessed from its title, so it never reaches the model.
+            it["processed"] = True
+            it["status"] = "dropped"
+        else:
+            (thin if article.is_thin(it) else full).append(it)
+    reader.report()
+    return (full + thin[: max(0, article.MAX_THIN - thin_done)])[:limit]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--week", default=None, help="ISO week e.g. 2026-W35 (weekly mode)")
@@ -100,14 +122,8 @@ def main():
         sys.exit(f"[summarize] missing items file: {path}")
     items = json.loads(path.read_text())
 
-    # A story with no source text can only be guessed from its title, so it never reaches the model.
-    for it in items:
-        if (args.force or not it.get("processed")) and not (it.get("text") or "").strip():
-            it["processed"] = True
-            it["status"] = "dropped"
-    todo = [it for it in items if (args.force or not it.get("processed")) and (it.get("text") or "").strip()]
+    todo = build_queue(items, args.limit, args.force)
     print(f"[summarize] {len(items)} total, {len(todo)} to process (max {args.limit})", file=sys.stderr)
-    todo = todo[: args.limit]
 
     try:
         for i, item in enumerate(todo, 1):
