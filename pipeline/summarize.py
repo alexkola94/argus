@@ -18,6 +18,8 @@ import prompts
 _MAX_ITEMS_PER_RUN = 15
 _BATCH = 5
 _SUMMARY_LIMIT = 1000
+PAPER_SOURCES = {"papers", "arxiv"}
+PAPER_QUOTA = 3  # research papers per weekly issue: the reader uses AI, few read papers (owner, 2026-12-22)
 # A sentence ends at . ! ? ; or … (plus closing quotes or brackets) when a capital or a digit starts the next one.
 # "·" joins two clauses, so it is not an end.
 _SENTENCE_END = re.compile(r"""[.!?;\u037e…]+[»”’"')\]]*(?=\s+[«“‘"'(\[]*[A-ZΑ-ΩΆΈ-Ώ\d]|\s+$)""")
@@ -81,6 +83,19 @@ def summarize_item(item, temperature=0.3):
     }
 
 
+def cap_papers(items, done=0):
+    """Keep the order and the first PAPER_QUOTA papers, minus the `done` ones that already have a summary."""
+    room = max(0, PAPER_QUOTA - done)
+    kept = []
+    for it in items:
+        if it["source"] in PAPER_SOURCES:
+            if room == 0:
+                continue
+            room -= 1
+        kept.append(it)
+    return kept
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--week", default=None, help="ISO week e.g. 2026-W35 (weekly mode)")
@@ -106,6 +121,12 @@ def main():
             it["processed"] = True
             it["status"] = "dropped"
     todo = [it for it in items if (args.force or not it.get("processed")) and (it.get("text") or "").strip()]
+    if not args.file:
+        # Papers score highest, so without this they take most of the paid summaries and few news stories are left.
+        waiting = {id(it) for it in todo}
+        done = sum(1 for it in items if it["source"] in PAPER_SOURCES and it.get("greek_summary")
+                   and it.get("status") != "dropped" and id(it) not in waiting)
+        todo = cap_papers(todo, done)
     print(f"[summarize] {len(items)} total, {len(todo)} to process (max {args.limit})", file=sys.stderr)
     todo = todo[: args.limit]
 

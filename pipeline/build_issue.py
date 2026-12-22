@@ -17,9 +17,10 @@ from pathlib import Path
 import llm
 import prompts
 from collect import week_window
+from summarize import cap_papers
 
 
-TECH_QUOTA = 6   # technical items per issue (papers/benchmarks/models)
+TECH_QUOTA = 6   # technical items per issue (benchmarks/models, and at most summarize.PAPER_QUOTA papers)
 US_QUOTA = 4     # US-lab items per issue (openai / google / techreview)
 US_LAB = {"openai", "google", "techreview"}
 TECH_FILL = 2    # extra technical allowed to backfill a short rest pool
@@ -31,9 +32,9 @@ def _scored(items, pred=None):
 
 
 def pick_items(items, limit):
-    """Pick `limit` items with balance: TECH_QUOTA technical, US_QUOTA US-lab,
+    """Pick `limit` items with balance: at most PAPER_QUOTA papers, TECH_QUOTA technical, US_QUOTA US-lab,
     then top-scored rest (plus a bit more technical if the rest pool runs out)."""
-    eligible = [it for it in items if it.get("greek_summary") and it.get("status") != "dropped"]
+    eligible = cap_papers(_scored(items, lambda it: it.get("greek_summary") and it.get("status") != "dropped"))
 
     tech = _scored(eligible, lambda it: it.get("technical"))[:TECH_QUOTA]
     picked = list(tech)
