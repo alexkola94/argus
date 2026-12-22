@@ -88,6 +88,8 @@ def _fmt_date(iso):
 
 # A story page with less text than this is still published, but search engines are asked to skip it.
 INDEX_MIN_WORDS = 60
+# Hacker News gives a title and no text, so those summaries (issues up to 2026-W47) rest on the title alone.
+UNSOURCED = {"hackernews"}
 
 
 def story_path(it):
@@ -97,7 +99,7 @@ def story_path(it):
 
 
 def story_indexed(it):
-    return len((it.get("greek_summary") or "").split()) >= INDEX_MIN_WORDS
+    return it.get("source") not in UNSOURCED and len((it.get("greek_summary") or "").split()) >= INDEX_MIN_WORDS
 
 
 def _story_meta(it):

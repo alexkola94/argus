@@ -166,6 +166,7 @@ class RenderTests(unittest.TestCase):
         sitemap = render.render_sitemap([issue], [])
         self.assertIn("/stories/0000000000000001.html", sitemap)
         self.assertNotIn("/stories/0000000000000002.html", sitemap)
+        self.assertFalse(render.story_indexed(dict(issue["items"][0], source="hackernews")), "written from a title alone")
 
     def test_a_story_id_that_is_not_a_hash_gets_no_page(self):
         for bad in (None, "", "../../index", "0" * 15, "0" * 16 + "\n"):
