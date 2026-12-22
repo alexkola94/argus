@@ -241,8 +241,9 @@ watch-grid mark and index rows.
   the original title, the AI note, then up to four related stories as a ruled list.
 - Flat: no sheet, no card, no motion. The headline in an issue opens this page; the
   source link under each story still goes to the original.
-- Summaries under 60 words, and Hacker News stories (written from a title alone), get
-  `noindex` and stay out of the sitemap.
+- Summaries under 60 words get `noindex` and stay out of the sitemap.
+- A story without source text (Hacker News) shows no summary and has no page: its
+  headline goes to the original.
 
 ### Reader Tools
 - Search and topic selection filter only the current issue; indexes follow the

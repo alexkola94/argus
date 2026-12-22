@@ -88,18 +88,27 @@ def _fmt_date(iso):
 
 # A story page with less text than this is still published, but search engines are asked to skip it.
 INDEX_MIN_WORDS = 60
-# Hacker News gives a title and no text, so those summaries (issues up to 2026-W47) rest on the title alone.
+# Hacker News gives a title and no text, so those summaries (issues up to 2026-W47) were guessed from the title.
 UNSOURCED = {"hackernews"}
 
 
+def load_edition(path):
+    """An edition's JSON without the summaries that have no source text. The file itself never changes."""
+    edition = json.loads(path.read_text(encoding="utf-8"))
+    for it in edition.get("items", []):
+        if it.get("source") in UNSOURCED:
+            it["greek_summary"] = ""
+    return edition
+
+
 def story_path(it):
-    """The story's own page, or None when the id cannot be a file name."""
+    """The story's own page, or None without a summary to show or an id that can be a file name."""
     story_id = str(it.get("id") or "")
-    return f"/stories/{story_id}.html" if re.fullmatch(r"[0-9a-f]{16}", story_id) else None
+    return f"/stories/{story_id}.html" if it.get("greek_summary") and re.fullmatch(r"[0-9a-f]{16}", story_id) else None
 
 
 def story_indexed(it):
-    return it.get("source") not in UNSOURCED and len((it.get("greek_summary") or "").split()) >= INDEX_MIN_WORDS
+    return len((it.get("greek_summary") or "").split()) >= INDEX_MIN_WORDS
 
 
 def _story_meta(it):
@@ -125,7 +134,8 @@ def item_block(it, index=None, has_page=False):
     return (
         f"<article class='item' data-topics='{esc(json.dumps(it.get('topics') or [], ensure_ascii=False))}'{anchor}><div class='meta'>{meta}</div>"
         f"<h2><a href='{esc(headline_link)}'>{esc(title)}</a></h2>"
-        f"<p class='summary'>{esc(it.get('greek_summary') or '')}</p><a class='source-link' href='{esc(link)}'>Διαβάστε την πηγή <span aria-hidden='true'>↗</span></a></article>"
+        + (f"<p class='summary'>{esc(it['greek_summary'])}</p>" if it.get("greek_summary") else "")
+        + f"<a class='source-link' href='{esc(link)}'>Διαβάστε την πηγή <span aria-hidden='true'>↗</span></a></article>"
     )
 
 
@@ -638,13 +648,13 @@ def main():
     if ISSUES.is_dir():
         for p in sorted(ISSUES.glob("*.json")):
             try:
-                issues.append(json.loads(p.read_text(encoding="utf-8")))
+                issues.append(load_edition(p))
             except Exception as exc:
                 print(f"[render] skip {p.name}: {exc}", file=sys.stderr)
     if DAILY.is_dir():
         for p in sorted(DAILY.glob("*.json")):
             try:
-                dailies.append(json.loads(p.read_text(encoding="utf-8")))
+                dailies.append(load_edition(p))
             except Exception as exc:
                 print(f"[render] skip {p.name}: {exc}", file=sys.stderr)
 

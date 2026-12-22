@@ -166,11 +166,25 @@ class RenderTests(unittest.TestCase):
         sitemap = render.render_sitemap([issue], [])
         self.assertIn("/stories/0000000000000001.html", sitemap)
         self.assertNotIn("/stories/0000000000000002.html", sitemap)
-        self.assertFalse(render.story_indexed(dict(issue["items"][0], source="hackernews")), "written from a title alone")
+
+    def test_a_summary_guessed_from_a_title_is_not_shown(self):
+        issue = self.story_issue()
+        issue["items"][0].update(source="hackernews", greek_summary="ΜΑΝΤΕΨΙΑ " * 80)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "2026-W36.json"
+            path.write_text(json.dumps(issue), encoding="utf-8")
+            before = path.read_bytes()
+            loaded = render.load_edition(path)
+            self.assertEqual(path.read_bytes(), before)
+        page = render.render_issue_html(loaded, 1)
+        self.assertNotIn("ΜΑΝΤΕΨΙΑ", page + render.render_rss(loaded))
+        self.assertIn("<h2><a href='https://www.example.com/1?a=1&amp;b=2'>Θέμα &lt;1&gt;</a></h2>", page)
+        self.assertIn("Σύντομο", page)
+        self.assertNotIn("/stories/0000000000000001.html", page + render.render_sitemap([loaded], []))
 
     def test_a_story_id_that_is_not_a_hash_gets_no_page(self):
         for bad in (None, "", "../../index", "0" * 15, "0" * 16 + "\n"):
-            self.assertIsNone(render.story_path({"id": bad}), bad)
+            self.assertIsNone(render.story_path({"id": bad, "greek_summary": "Π"}), bad)
         content = render.render_issue_html(self.issue, 1)
         self.assertNotIn("/stories/", content)
 
