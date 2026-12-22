@@ -19,6 +19,7 @@
   });
   const form = document.querySelector('.reader-tools');
   if (!form) return;
+  const [of, stories, inIssue] = document.documentElement.lang === 'en' ? ['of', 'stories', 'In this issue'] : ['από', 'θέματα', 'Στο δελτίο'];
   const search = form.querySelector('#story-search');
   const topic = form.querySelector('#story-topic');
   const articles = [...document.querySelectorAll('.story-list article')];
@@ -34,10 +35,10 @@
       document.querySelectorAll(`a[href="#${article.id}"]`).forEach(link => { link.closest('li').hidden = !visible; });
       if (visible) count++;
     }
-    form.querySelector('#story-count').textContent = `${count} από ${articles.length} θέματα`;
-    const indexCount = query || topic.value ? `${count} από ${articles.length} θέματα` : `${articles.length} θέματα`;
+    form.querySelector('#story-count').textContent = `${count} ${of} ${articles.length} ${stories}`;
+    const indexCount = query || topic.value ? `${count} ${of} ${articles.length} ${stories}` : `${articles.length} ${stories}`;
     const indexLabel = document.querySelector('.mobile-index summary');
-    if (indexLabel) indexLabel.textContent = `Στο δελτίο · ${indexCount}`;
+    if (indexLabel) indexLabel.textContent = `${inIssue} · ${indexCount}`;
     const desktopCount = document.querySelector('.desk-index > p');
     if (desktopCount) desktopCount.textContent = indexCount;
     document.querySelector('#no-stories').hidden = count > 0;

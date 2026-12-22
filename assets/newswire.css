@@ -484,3 +484,7 @@ header nav a { text-underline-offset: 6px; }
   .story-back:hover, .story-all:hover, .story-more li a:hover { color: var(--color-accent-hover); text-decoration: underline; }
   .story-source:hover { background: color-mix(in oklch, var(--color-text) 84%, var(--color-bg)); color: var(--color-bg); }
 }
+/* The language link takes the place of RSS on phones; RSS stays in the footer. */
+@media (max-width: 480px) {
+  header nav:has(.language) a[href$='/feed.xml'] { display: none; }
+}

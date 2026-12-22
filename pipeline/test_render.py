@@ -193,6 +193,63 @@ class RenderTests(unittest.TestCase):
         self.assertIn("<h2><a href='/stories/0000000000000001.html'>", render.render_issue_html(issue, 1))
         self.assertNotIn("/stories/", render.render_daily_page(dict(self.daily, items=issue["items"])))
 
+    def english_site(self, change=lambda issue: None):
+        """Render a site with one Greek issue and one that is also in English; returns {path: text}."""
+        old, new = self.story_issue(), self.story_issue()
+        old.update(number=2, week="2026-W35")
+        for it in old["items"]:
+            it["id"] = "a" + it["id"][1:]
+        new["editorial_en"] = "The English introduction."
+        for it in new["items"]:
+            it.update(en_title="Story <in> English", en_summary="An English summary. " * 25, topics=["models"], source="openai")
+        change(new)
+        with tempfile.TemporaryDirectory() as folder:
+            data, site = Path(folder) / "issues", Path(folder) / "site"
+            data.mkdir()
+            for issue in (old, new):
+                (data / f"{issue['week']}.json").write_text(json.dumps(issue), encoding="utf-8")
+            with mock.patch.multiple(render, ISSUES=data, DAILY=data / "none", SITE=site), mock.patch("sys.stderr"):
+                render.main()
+            self.addCleanup(render.BILINGUAL.clear)
+            return {"/" + p.relative_to(site).as_posix(): p.read_text(encoding="utf-8")
+                    for p in site.rglob("*") if p.suffix in (".html", ".xml", ".json")}
+
+    def test_english_pages_hold_no_greek_and_link_to_their_greek_page(self):
+        site = self.english_site()
+        english = {path: text for path, text in site.items() if path.startswith("/en/")}
+        self.assertEqual(sorted(p for p in english if "/stories/" not in p),
+                         ["/en/about.html", "/en/archive.html", "/en/feed.json", "/en/feed.xml", "/en/index.html",
+                          "/en/issues/2026-W36.html"])
+        for path, text in english.items():
+            with self.subTest(path):
+                rest = text.replace("aria-label='Ελληνικά'>ΕΛ<", "")
+                self.assertEqual(re.findall(r"[Ά-ώ]+", rest), [])
+                if path.endswith(".html"):
+                    self.assertIn("<html lang='en'>", text)
+                    greek = path[3:].replace("/index.html", "/")
+                    self.assertIn(f"hreflang='el' href='{render.BASE}{greek}'", text)
+                    self.assertIn(f"hreflang='en' href='{render.BASE}/en{greek}'", site[greek if greek != "/" else "/index.html"])
+        self.assertFalse(render.PREFIX, "the renderer must be back on Greek")
+
+    def test_every_internal_link_of_both_languages_exists(self):
+        site = self.english_site()
+        assets = {p.name for p in (Path(render.__file__).parent.parent / "assets").iterdir()} | {"style.css", "m.js"}
+        for path, text in site.items():
+            for link in re.findall(r"(?:href|src)='(/[^'#?]*)", text) if path.endswith(".html") else []:
+                target = link + "index.html" if link.endswith("/") else link
+                self.assertTrue(target in site or link.lstrip("/") in assets, f"{path} -> {link}")
+
+    def test_an_issue_without_english_stays_greek_only(self):
+        site = self.english_site()
+        self.assertNotIn("/en/issues/2026-W35.html", site)
+        self.assertNotIn("rel='alternate' hreflang", site["/issues/2026-W35.html"])
+        self.assertIn("class='language' href='/en/'", site["/issues/2026-W35.html"])
+        self.assertNotIn("/en/issues/2026-W35.html", site["/sitemap.xml"])
+        self.assertIn("/en/issues/2026-W36.html", site["/sitemap.xml"])
+        no_english = self.english_site(lambda issue: issue.pop("editorial_en"))
+        self.assertFalse([path for path in no_english if path.startswith("/en/")])
+        self.assertFalse([path for path, text in no_english.items() if "class='language'" in text or "/en/" in text])
+
     def test_week_span(self):
         def span(start, end):
             return render.week_span({"week": "W", "date_from": start, "date_to": end})

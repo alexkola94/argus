@@ -245,6 +245,11 @@ watch-grid mark and index rows.
 - A story without source text (Hacker News) shows no summary and has no page: its
   headline goes to the original.
 
+### Language Link
+- The last masthead link, `EN` or `ΕΛ`, opens the same page in the other language, or that
+  language's front page. It shows only once an English issue exists. On phones it takes the
+  place of RSS, which stays in the footer.
+
 ### Reader Tools
 - Search and topic selection filter only the current issue; indexes follow the
   filtered stories. Controls are 44px minimum height, with visible focus.
