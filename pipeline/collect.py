@@ -247,11 +247,13 @@ def _fetch_rss_feed(source, url, limit):
     """Generic RSS 2.0 fetcher (urllib follows HTTP redirects, e.g. blog.google)."""
     items = []
     root = ET.fromstring(fetch(url))
-    ns = {"dc": "http://purl.org/dc/elements/1.1/", "atom": "http://www.w3.org/2005/Atom"}
+    ns = {"dc": "http://purl.org/dc/elements/1.1/", "atom": "http://www.w3.org/2005/Atom",
+          "content": "http://purl.org/rss/1.0/modules/content/"}
     for node in root.findall(".//item")[:limit]:
         title = node.findtext("title", "").strip()
         link = node.findtext("link", "").strip()
-        desc = strip_html(node.findtext("description", ""))
+        # Some feeds carry the article text next to a one-line description; the summary needs the longer one.
+        desc = max(strip_html(node.findtext("description", "")), strip_html(node.findtext("content:encoded", "", ns)), key=len)
         pub = node.findtext("pubDate", "") or node.findtext("dc:date", "", ns) or node.findtext("atom:updated", "", ns)
         author = node.findtext("dc:creator", "", ns)
         if title and link:
