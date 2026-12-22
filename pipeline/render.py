@@ -9,10 +9,12 @@ import html as _html
 import hashlib
 import json
 import math
+import re
 import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 import config
@@ -41,6 +43,8 @@ PULL_REFRESH_CSS_VERSION, PULL_REFRESH_JS_VERSION = (
 # feeds. config.env on the VPS sets SITE_BASE_URL=https://ai.generalsvc.com.
 BASE = config.get_env("SITE_BASE_URL", "https://ai.generalsvc.com").rstrip("/")
 
+OG_IMAGE = "/og-argus.png"
+SITE_TAGLINE = "Ειδήσεις τεχνητής νοημοσύνης στα ελληνικά"
 SITE_DESC = "Ειδήσεις τεχνητής νοημοσύνης στα ελληνικά — εβδομαδιαία τεύχη και ημερήσιες συνόψεις."
 
 
@@ -55,11 +59,20 @@ def esc(s):
     return _html.escape(s or "", quote=True)
 
 
-def week_title(issue):
-    return f"Τεύχος #{issue['number']} — {issue['week']}"
-
-
 MONTHS_EL = ["Ιαν","Φεβ","Μάρ","Απρ","Μάι","Ιούν","Ιούλ","Αύγ","Σεπ","Οκτ","Νοέ","Δεκ"]
+
+
+def week_span(issue):
+    """The issue's dates for people: 14–21 Δεκ 2026. The ISO week when a date is missing."""
+    start, end = (_fmt_date(issue.get(key)).split() for key in ("date_from", "date_to"))
+    if not start or not end:
+        return issue["week"]
+    shared = 2 if start[1:] == end[1:] else 1 if start[2] == end[2] else 0
+    return f"{' '.join(start[:3 - shared])}–{' '.join(end)}"
+
+
+def week_title(issue):
+    return f"Τεύχος {issue['number']}, {week_span(issue)}"
 
 
 def _fmt_date(iso):
@@ -73,9 +86,32 @@ def _fmt_date(iso):
         return ""
 
 
-def item_block(it, index=None):
-    title = it.get("greek_title") or it.get("title") or ""
-    link = it.get("url") or "#"
+# A story page with less text than this is still published, but search engines are asked to skip it.
+INDEX_MIN_WORDS = 60
+# Hacker News gives a title and no text, so those summaries (issues up to 2026-W47) were guessed from the title.
+UNSOURCED = {"hackernews"}
+
+
+def load_edition(path):
+    """An edition's JSON without the summaries that have no source text. The file itself never changes."""
+    edition = json.loads(path.read_text(encoding="utf-8"))
+    for it in edition.get("items", []):
+        if it.get("source") in UNSOURCED:
+            it["greek_summary"] = ""
+    return edition
+
+
+def story_path(it):
+    """The story's own page, or None without a summary to show or an id that can be a file name."""
+    story_id = str(it.get("id") or "")
+    return f"/stories/{story_id}.html" if it.get("greek_summary") and re.fullmatch(r"[0-9a-f]{16}", story_id) else None
+
+
+def story_indexed(it):
+    return len((it.get("greek_summary") or "").split()) >= INDEX_MIN_WORDS
+
+
+def _story_meta(it):
     meta = f"<span class='src'>{esc(it.get('source',''))}</span>"
     if it.get("technical"):
         meta += "<span class='tech'>τεχνικό</span>"
@@ -86,15 +122,24 @@ def item_block(it, index=None):
         meta += f"<span class='dot'>·</span><span>{esc(t)}</span>"
     if (it.get("media") or {}).get("video_id"):
         meta += f"<span class='dot'>·</span><span>βίντεο</span>"
+    return meta
+
+
+def item_block(it, index=None, has_page=False):
+    title = it.get("greek_title") or it.get("title") or ""
+    link = it.get("url") or "#"
+    headline_link = (story_path(it) if has_page else None) or link
+    meta = _story_meta(it)
     anchor = f" id='story-{index}'" if index is not None else ""
     return (
         f"<article class='item' data-topics='{esc(json.dumps(it.get('topics') or [], ensure_ascii=False))}'{anchor}><div class='meta'>{meta}</div>"
-        f"<h2><a href='{esc(link)}'>{esc(title)}</a></h2>"
-        f"<p class='summary'>{esc(it.get('greek_summary') or '')}</p><a class='source-link' href='{esc(link)}'>Διαβάστε την πηγή <span aria-hidden='true'>↗</span></a></article>"
+        f"<h2><a href='{esc(headline_link)}'>{esc(title)}</a></h2>"
+        + (f"<p class='summary'>{esc(it['greek_summary'])}</p>" if it.get("greek_summary") else "")
+        + f"<a class='source-link' href='{esc(link)}'>Διαβάστε την πηγή <span aria-hidden='true'>↗</span></a></article>"
     )
 
 
-def story_list(items):
+def story_list(items, has_pages=False):
     if not items:
         return ("<div class='wrap wide reading-layout' id='stories'><div class='story-content'>"
                 "<p class='empty-edition'>Δεν υπάρχουν θέματα σε αυτή την έκδοση.</p></div></div>")
@@ -103,7 +148,7 @@ def story_list(items):
     for index, item in enumerate(items, 1):
         title = item.get("greek_title") or item.get("title") or ""
         links.append(f"<li><a href='#story-{index}'><span>{index:02}</span>{esc(title)}</a></li>")
-        articles.append(item_block(item, index))
+        articles.append(item_block(item, index, has_pages))
     topics = sorted({str(topic) for item in items for topic in item.get("topics", [])})
     options = "".join(f"<option value='{esc(topic)}'>{esc(topic)}</option>" for topic in topics)
     controls = ("<form class='reader-tools' role='search' hidden><label>Αναζήτηση στο τεύχος<input type='search' id='story-search' aria-controls='story-list' enterkeyhint='search' autocomplete='off' placeholder='Τίτλος, πηγή ή λέξη…'></label>"
@@ -119,14 +164,14 @@ def story_list(items):
     )
 
 
-def _head(title, description="", path="/"):
+def _head(title, description="", path="/", og_type="website", robots="index,follow", ld=None):
     # Google-standard head: description, robots, canonical, Open Graph,
     # Twitter card, JSON-LD WebSite, RSS autodiscovery. Every page carries the
     # full set so crawlers (Google, Facebook, X, feed readers) get consistent
     # metadata without extra round-trips.
     desc = _desc(description)
     canonical = BASE + path
-    ld = json.dumps({
+    ld = json.dumps(ld or {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Argus",
@@ -134,13 +179,13 @@ def _head(title, description="", path="/"):
         "inLanguage": "el",
         "description": SITE_DESC,
         "publisher": {"@type": "Organization", "name": "Argus", "url": BASE + "/"},
-    }, ensure_ascii=False).replace("</", "<\\/")
+    }, ensure_ascii=False).replace("<", "\\u003c")
     return (
         "<!DOCTYPE html><html lang='el'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"<title>{esc(title)}</title>"
         f"<meta name='description' content='{esc(desc)}'>"
-        "<meta name='robots' content='index,follow'>"
+        f"<meta name='robots' content='{robots}'>"
         f"<link rel='canonical' href='{esc(canonical)}'>"
         "<meta name='theme-color' content='#eef2ee'>"
         "<link rel='icon' href='/favicon.ico' sizes='any'>"
@@ -152,12 +197,15 @@ def _head(title, description="", path="/"):
         "<meta name='apple-mobile-web-app-title' content='Argus'>"
         "<link rel='alternate' type='application/rss+xml' title='Argus RSS' href='/feed.xml'>"
         f"<meta property='og:site_name' content='Argus'>"
-        f"<meta property='og:type' content='website'>"
+        f"<meta property='og:type' content='{og_type}'>"
         f"<meta property='og:locale' content='el_GR'>"
         f"<meta property='og:title' content='{esc(title)}'>"
         f"<meta property='og:description' content='{esc(desc)}'>"
         f"<meta property='og:url' content='{canonical}'>"
-        f"<meta name='twitter:card' content='summary'>"
+        f"<meta property='og:image' content='{BASE}{OG_IMAGE}'>"
+        "<meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'>"
+        f"<meta property='og:image:alt' content='Argus. {esc(SITE_TAGLINE)}'>"
+        f"<meta name='twitter:card' content='summary_large_image'>"
         f"<meta name='twitter:title' content='{esc(title)}'>"
         f"<meta name='twitter:description' content='{esc(desc)}'>"
         f"<script type='application/ld+json'>{ld}</script>"
@@ -228,7 +276,7 @@ def _hero(latest):
     return (
         "<div class='hero'>"
         f"<time datetime='{esc(latest.get('date_from') or '')}'>{esc(_fmt_date(latest.get('date_from')))} → {esc(_fmt_date(latest.get('date_to')))}</time>"
-        f"<h1>Η εβδομάδα στην τεχνητή νοημοσύνη</h1><p class='issue-edition'>{esc(week_title(latest))}</p>"
+        f"<h1>Η εβδομάδα στην τεχνητή νοημοσύνη</h1><p class='issue-edition'>Τεύχος {esc(str(latest['number']))}</p>"
         + issue_facts(latest) +
         f"<a class='jump-stories' href='#stories'>Στα {len(latest.get('items', []))} θέματα <span aria-hidden='true'>↓</span></a>"
         "</div>"
@@ -287,7 +335,7 @@ def render_index(dailies, latest, num_issues):
         out.append(_footer())
         out.append("</body></html>")
         return "\n".join(out)
-    title = f"{daily_title(dailies[0])} | Argus" if dailies else f"{week_title(latest)} | Argus"
+    title = f"{daily_title(dailies[0])} | Argus" if dailies else f"{SITE_TAGLINE} | Argus"
     desc = (dailies[0].get("editorial", "") if dailies else latest.get("editorial", ""))
     out = [_head(title, desc, "/"), _nav(num_issues, has_dailies=bool(dailies))]
     if not dailies:
@@ -296,7 +344,7 @@ def render_index(dailies, latest, num_issues):
         out.append(_hero(latest))
         out.append(_editorial(latest))
         out.append("</div>")
-        out.append(story_list(latest.get("items", [])))
+        out.append(story_list(latest.get("items", []), has_pages=True))
         out.append("<div class='wrap'>")
         out.append(house_link("home"))
         out.append("</div></main>")
@@ -366,11 +414,14 @@ def render_archive(issues, dailies):
             )
     out.append("<section class='editorial'><h2>Εβδομαδιαία τεύχη</h2></section>")
     for issue in reversed(issues):
+        items = issue.get("items", [])
+        lead = (items[0].get("greek_title") or items[0].get("title")) if items else None
+        headline = week_title(issue) if not lead else lead if len(items) == 1 else f"{lead} και άλλα {len(items) - 1}"
         out.append(
             f"<article class='item'><div class='meta'><span class='src'>ΤΕΥΧΟΣ {issue['number']}</span>"
-            f"<span class='dot'>·</span><span>{esc(issue['week'])}</span>"
-            f"<span class='dot'>·</span><span>{len(issue.get('items', []))} θέματα</span></div>"
-            f"<h2><a href='/issues/{esc(issue['week'])}.html'>{esc(week_title(issue))}</a></h2></article>"
+            f"<span class='dot'>·</span><span>{esc(week_span(issue))}</span>"
+            f"<span class='dot'>·</span><span>{len(items)} θέματα</span></div>"
+            f"<h2><a href='/issues/{esc(issue['week'])}.html'>{esc(headline)}</a></h2></article>"
         )
     out.append("</div></main>")
     out.append(_footer())
@@ -379,18 +430,67 @@ def render_archive(issues, dailies):
 
 
 def render_issue_html(issue, index, has_dailies=True):
-    out = [_head(f"{week_title(issue)} | Argus", issue.get("editorial", ""), f"/issues/{esc(issue['week'])}.html"), _nav(has_dailies=has_dailies)]
+    out = [_head(f"Νέα τεχνητής νοημοσύνης {week_span(issue)} | Argus", issue.get("editorial", ""), f"/issues/{esc(issue['week'])}.html"), _nav(has_dailies=has_dailies)]
     out.append("<main id='content' tabindex='-1'><div class='wrap'>")
     out.append(_hero(issue))
     out.append(_editorial(issue))
     out.append("</div>")
-    out.append(story_list(issue.get("items", [])))
+    out.append(story_list(issue.get("items", []), has_pages=True))
     out.append("<div class='wrap'>")
     out.append(house_link("weekly"))
     out.append("</div></main>")
     out.append(_footer())
     out.append("</body></html>")
     return "\n".join(out)
+
+
+def related_stories(it, issue, issues, limit=4):
+    """Stories that share the most topics, newest first; the rest of the same issue fills the list."""
+    topics = set(it.get("topics") or [])
+    others = [(other, home) for home in sorted(issues, key=lambda i: i.get("number", 0), reverse=True)
+              for other in home.get("items", []) if other is not it and story_path(other)]
+    shared = [pair for pair in others if topics & set(pair[0].get("topics") or [])]
+    shared.sort(key=lambda pair: -len(topics & set(pair[0].get("topics") or [])))
+    picked = shared[:limit]
+    picked += [pair for pair in others if pair[1] is issue and pair not in picked][:limit - len(picked)]
+    return [pair[0] for pair in picked]
+
+
+def render_story(it, position, issue, issues):
+    title = it.get("greek_title") or it.get("title") or ""
+    summary = it.get("greek_summary") or ""
+    url = it.get("url") or ""
+    host = (urlsplit(url).hostname or "").removeprefix("www.")
+    path = story_path(it)
+    organization = {"@type": "Organization", "name": "Argus", "url": BASE + "/"}
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": _desc(summary),
+          "inLanguage": "el", "mainEntityOfPage": BASE + path, "image": BASE + OG_IMAGE, "isBasedOn": url,
+          "author": organization, "publisher": organization}
+    if _lastmod(issue.get("published_at")):
+        ld["datePublished"] = issue["published_at"]
+    original = it.get("title") or ""
+    original_html = (f"<p class='story-original'>Αρχικός τίτλος: <span lang='en'>{esc(original)}</span></p>"
+                     if original and original != title else "")
+    related = "".join(
+        f"<li><a href='{story_path(other)}'>{esc(other.get('greek_title') or other.get('title') or '')}</a>"
+        f"<span>{esc(other.get('source') or '')}"
+        + (f" · {esc(_fmt_date(other.get('published_at')))}" if _fmt_date(other.get("published_at")) else "") + "</span></li>"
+        for other in related_stories(it, issue, issues))
+    issue_url = f"/issues/{esc(issue['week'])}.html"
+    return "\n".join([
+        _head(f"{title} | Argus", summary, path, og_type="article",
+              robots="index,follow" if story_indexed(it) else "noindex,follow", ld=ld),
+        _nav(has_dailies=False),
+        "<main id='content' tabindex='-1'><div class='wrap story-page'>",
+        f"<a class='story-back' href='{issue_url}#story-{position}'><span aria-hidden='true'>←</span> {esc(week_title(issue))}</a>",
+        f"<article class='item'><h1>{esc(title)}</h1><div class='meta'>{_story_meta(it)}</div>"
+        f"<p class='story-lead'>{esc(summary)}</p>"
+        f"<a class='story-source' href='{esc(url)}'>{esc('Διαβάστε το στο ' + host) if host else 'Διαβάστε την πηγή'} <span aria-hidden='true'>↗</span></a>"
+        f"{original_html}<p class='story-note'>Ο τίτλος και η περίληψη γράφτηκαν με τεχνητή νοημοσύνη. <a href='/about.html'>Πώς λειτουργεί</a></p></article>",
+        (f"<section class='story-more'><h2>Διαβάστε ακόμα</h2><ul>{related}</ul></section>" if related else ""),
+        f"<a class='story-all' href='{issue_url}'>Όλο το τεύχος, {len(issue.get('items', []))} θέματα</a>",
+        "</div></main>", _footer(), "</body></html>",
+    ])
 
 
 def _lastmod(iso):
@@ -415,6 +515,9 @@ def render_sitemap(issues, dailies):
         urls.append(("/daily.html", _lastmod(dailies[0].get("day")), "daily", "0.8"))
     for issue in issues:
         urls.append((f"/issues/{issue['week']}.html", _lastmod(issue.get("modified_at") or issue.get("published_at")), "weekly", "0.6"))
+        for it in issue.get("items", []):
+            if story_path(it) and story_indexed(it):
+                urls.append((story_path(it), _lastmod(issue.get("published_at")), "yearly", "0.5"))
     for d in dailies:
         urls.append((f"/daily/{d['day']}.html", _lastmod(d.get("day")), "daily", "0.6"))
     rows = []
@@ -545,13 +648,13 @@ def main():
     if ISSUES.is_dir():
         for p in sorted(ISSUES.glob("*.json")):
             try:
-                issues.append(json.loads(p.read_text(encoding="utf-8")))
+                issues.append(load_edition(p))
             except Exception as exc:
                 print(f"[render] skip {p.name}: {exc}", file=sys.stderr)
     if DAILY.is_dir():
         for p in sorted(DAILY.glob("*.json")):
             try:
-                dailies.append(json.loads(p.read_text(encoding="utf-8")))
+                dailies.append(load_edition(p))
             except Exception as exc:
                 print(f"[render] skip {p.name}: {exc}", file=sys.stderr)
 
@@ -566,7 +669,7 @@ def main():
     SITE.mkdir(parents=True, exist_ok=True)
     for asset in (
         "apple-touch-icon.png", "argus-mark.svg", "favicon-16.png",
-        "favicon-32.png", "favicon-48.png", "favicon.ico",
+        "favicon-32.png", "favicon-48.png", "favicon.ico", OG_IMAGE.lstrip("/"),
     ):
         shutil.copyfile(_REPO / "assets" / asset, SITE / asset)
     shutil.copyfile(_REPO / "assets" / "foundation.css", SITE / "foundation.css")
@@ -601,6 +704,13 @@ def main():
     (SITE / "issues").mkdir(parents=True, exist_ok=True)
     for i, issue in enumerate(issues, 1):
         (SITE / "issues" / f"{issue['week']}.html").write_text(render_issue_html(issue, i, has_dailies=bool(dailies)), encoding="utf-8")
+
+    # One page per weekly story under site/stories/
+    (SITE / "stories").mkdir(parents=True, exist_ok=True)
+    for issue in issues:
+        for position, it in enumerate(issue.get("items", []), 1):
+            if story_path(it):
+                (SITE / story_path(it).lstrip("/")).write_text(render_story(it, position, issue, issues), encoding="utf-8")
 
     # Daily per-day pages under site/daily/
     if dailies:

@@ -131,6 +131,76 @@ class RenderTests(unittest.TestCase):
                 self.assertIn("https://example.com/?a=1&amp;b=2", content)
                 self.assertIn("Νέα &amp; έρευνα", content)
 
+    def story_issue(self):
+        long_text = "λέξη " * render.INDEX_MIN_WORDS
+        items = [dict(self.item, id=f"{n:016x}", url=f"https://www.example.com/{n}?a=1&b=2", title=f"Story {n}",
+                      greek_title=f"Θέμα <{n}>", greek_summary=long_text if n == 1 else "Σύντομο") for n in range(1, 4)]
+        items[2]["topics"] = ["άλλο"]
+        return dict(self.issue, items=items, published_at="2026-09-07T06:00:00Z")
+
+    def test_story_page_names_its_source_and_its_issue(self):
+        issue = self.story_issue()
+        content = render.render_story(issue["items"][0], 1, issue, [issue])
+        self.check_page(content)
+        page = PageStructure()
+        page.feed(content)
+        self.assertEqual(page.headings, 1)
+        self.assertIn("https://www.example.com/1?a=1&b=2", page.links)
+        self.assertIn("/issues/2026-W36.html#story-1", page.links)
+        self.assertIn("/about.html", page.links)
+        self.assertNotIn("/stories/0000000000000001.html", page.links, "a story must not suggest itself")
+        self.assertLess(page.links.index("/stories/0000000000000002.html"), page.links.index("/stories/0000000000000003.html"),
+                        "the story with a shared topic comes first")
+        self.assertNotIn("<1>", content)
+        data = json.loads(re.search(r"application/ld\+json'>(.*?)</script>", content).group(1))
+        self.assertEqual((data["isBasedOn"], data["datePublished"]), ("https://www.example.com/1?a=1&b=2", "2026-09-07T06:00:00Z"))
+
+    def test_short_stories_stay_out_of_search(self):
+        issue = self.story_issue()
+        robots = []
+        for n, it in enumerate(issue["items"], 1):
+            page = PageStructure()
+            page.feed(render.render_story(it, n, issue, [issue]))
+            robots.append(page.meta["robots"])
+        self.assertEqual(robots, ["index,follow", "noindex,follow", "noindex,follow"])
+        sitemap = render.render_sitemap([issue], [])
+        self.assertIn("/stories/0000000000000001.html", sitemap)
+        self.assertNotIn("/stories/0000000000000002.html", sitemap)
+
+    def test_a_summary_guessed_from_a_title_is_not_shown(self):
+        issue = self.story_issue()
+        issue["items"][0].update(source="hackernews", greek_summary="ΜΑΝΤΕΨΙΑ " * 80)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "2026-W36.json"
+            path.write_text(json.dumps(issue), encoding="utf-8")
+            before = path.read_bytes()
+            loaded = render.load_edition(path)
+            self.assertEqual(path.read_bytes(), before)
+        page = render.render_issue_html(loaded, 1)
+        self.assertNotIn("ΜΑΝΤΕΨΙΑ", page + render.render_rss(loaded))
+        self.assertIn("<h2><a href='https://www.example.com/1?a=1&amp;b=2'>Θέμα &lt;1&gt;</a></h2>", page)
+        self.assertIn("Σύντομο", page)
+        self.assertNotIn("/stories/0000000000000001.html", page + render.render_sitemap([loaded], []))
+
+    def test_a_story_id_that_is_not_a_hash_gets_no_page(self):
+        for bad in (None, "", "../../index", "0" * 15, "0" * 16 + "\n"):
+            self.assertIsNone(render.story_path({"id": bad, "greek_summary": "Π"}), bad)
+        content = render.render_issue_html(self.issue, 1)
+        self.assertNotIn("/stories/", content)
+
+    def test_only_the_weekly_edition_links_to_story_pages(self):
+        issue = self.story_issue()
+        self.assertIn("<h2><a href='/stories/0000000000000001.html'>", render.render_issue_html(issue, 1))
+        self.assertNotIn("/stories/", render.render_daily_page(dict(self.daily, items=issue["items"])))
+
+    def test_week_span(self):
+        def span(start, end):
+            return render.week_span({"week": "W", "date_from": start, "date_to": end})
+        self.assertEqual(span("2026-12-14T09:00:00Z", "2026-12-21T09:00:00Z"), "14–21 Δεκ 2026")
+        self.assertEqual(span("2026-11-30T09:00:00Z", "2026-12-07T09:00:00Z"), "30 Νοέ–7 Δεκ 2026")
+        self.assertEqual(span("2026-12-28T09:00:00Z", "2027-01-04T09:00:00Z"), "28 Δεκ 2026–4 Ιαν 2027")
+        self.assertEqual(span(None, "bad"), "W")
+
     def test_index_routes(self):
         for content in [render.render_daily_index([self.daily]),
                         render.render_archive([self.issue], [self.daily])]:

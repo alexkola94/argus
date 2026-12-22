@@ -21,6 +21,7 @@ publish are separate stages with external effects.
 - Keep Greek text, issue dates and source links exactly. Description attributes stay escaped.
 - Sitemap and feed dates come from real publication data; invalid or missing dates are left out (I16), never
   replaced with a made-up fallback. Old daily titles never say "today".
+- A story's page address is its `id`, so it survives a title change. Never reuse or rewrite an `id`.
 - Keep canonical URLs, feeds, the public archive and the Google verification file.
 
 ## Read first in source

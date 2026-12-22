@@ -235,6 +235,16 @@ watch-grid mark and index rows.
   Deep — then the summary in Ink.
 - The first story opens with a Rule line; the rest are separated by hairlines.
 
+### Story Page
+- One weekly story at `/stories/<id>.html`: a link back to its issue, the headline
+  as h1, the meta line, the summary at 1.25rem, one Ink pill to the original source,
+  the original title, the AI note, then up to four related stories as a ruled list.
+- Flat: no sheet, no card, no motion. The headline in an issue opens this page; the
+  source link under each story still goes to the original.
+- Summaries under 60 words get `noindex` and stay out of the sitemap.
+- A story without source text (Hacker News) shows no summary and has no page: its
+  headline goes to the original.
+
 ### Reader Tools
 - Search and topic selection filter only the current issue; indexes follow the
   filtered stories. Controls are 44px minimum height, with visible focus.
