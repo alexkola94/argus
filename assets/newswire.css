@@ -461,3 +461,26 @@ header nav a { text-underline-offset: 6px; }
   header .logo { font-size: 1.5rem; }
   header nav { flex-wrap: nowrap; overflow-x: auto; gap: 14px; }
 }
+/* One story on its own page: same type and rules as the issue, one measure. */
+.story-page { max-width: 808px; padding-top: clamp(20px, 4vw, 48px); }
+.story-back, .story-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--color-text-muted); font-size: var(--type-sm); font-weight: 600; text-decoration: none; }
+.story-page article.item { padding-block: var(--space-sm) var(--space-xl); border-top: 0; }
+.story-page h1 { margin: 0 0 var(--space-sm); font: 600 clamp(2.1rem, 5.2vw, 3.4rem)/1.08 var(--font-display); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.story-page .meta { margin-bottom: var(--space-md); }
+.story-lead { max-width: 64ch; margin: 0; font-size: 1.25rem; line-height: 1.65; overflow-wrap: anywhere; }
+.story-source { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: var(--space-md); padding: 10px 26px; border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-bg); font-weight: 600; text-decoration: none; transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) ease; }
+.story-source:active { transform: scale(.97); }
+.story-original, .story-note { max-width: var(--measure); margin: var(--space-md) 0 0; color: var(--color-text-muted); font-size: var(--type-sm); }
+.story-original + .story-note { margin-top: var(--space-2xs); }
+.story-more { padding-top: var(--space-lg); border-top: 1px solid var(--color-line); }
+.story-more h2 { margin: 0 0 var(--space-xs); font: 600 var(--type-xl)/1.15 var(--font-display); }
+.story-more ul { margin: 0; padding: 0; list-style: none; }
+.story-more li { padding-block: var(--space-sm); border-top: 1px solid var(--hairline); }
+.story-more li:first-child { border-top: 0; }
+.story-more li a { display: block; font-weight: 600; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+.story-more li span { color: var(--color-text-muted); font-size: var(--type-sm); }
+.story-all { margin-top: var(--space-md); color: var(--color-accent); }
+@media (hover: hover) and (pointer: fine) {
+  .story-back:hover, .story-all:hover, .story-more li a:hover { color: var(--color-accent-hover); text-decoration: underline; }
+  .story-source:hover { background: color-mix(in oklch, var(--color-text) 84%, var(--color-bg)); color: var(--color-bg); }
+}
