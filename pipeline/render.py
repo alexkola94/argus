@@ -65,7 +65,8 @@ def _(text):
 
 def english_issue(issue):
     """The English edition of an issue, or None when it has none."""
-    items = [{**it, "greek_title": it["en_title"], "greek_summary": it["en_summary"]}
+    items = [{**it, "greek_title": it["en_title"], "greek_summary": it["en_summary"],
+              "topics": [t for t in it.get("topics") or [] if not re.search("[Ά-ώ]", t)]}
              for it in issue.get("items", []) if it.get("en_title") and it.get("en_summary")]
     if not issue.get("editorial_en") or not items:
         return None

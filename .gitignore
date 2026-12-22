@@ -8,3 +8,6 @@ pipeline/run.log
 *.env
 # Item files hold publishers' article text and this repository is public.
 data/items/
+# Issues that wait for the review or for the owner.
+.candidate-*
+.ready-en-*
