@@ -3,7 +3,7 @@
   "id": "argus",
   "tier": "live",
   "kind": "content-pipeline",
-  "stack": ["Python", "HTML", "CSS", "JavaScript", "systemd"],
+  "stack": ["python", "html", "css", "javascript", "systemd"],
   "commands": {
     "check": "python -m unittest discover -s pipeline -p \"test_*.py\" && python -m unittest discover -s invariants/tests -p \"test_*.py\""
   },
