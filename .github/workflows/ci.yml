@@ -18,6 +18,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Pipeline unit tests
+        env:
+          # test_english_edition uses the locked invariant harness, which breaks run.sh when TMPDIR is under /tmp.
+          TMPDIR: ${{ runner.temp }}
         run: python3 -m unittest discover -s pipeline -p "test_*.py"
       - name: Invariant tests
         env:
