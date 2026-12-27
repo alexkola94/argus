@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "argus",
+  "tier": "live",
+  "kind": "content-pipeline",
+  "stack": ["Python", "HTML", "CSS", "JavaScript", "systemd"],
+  "commands": {
+    "check": "python -m unittest discover -s pipeline -p \"test_*.py\" && python -m unittest discover -s invariants/tests -p \"test_*.py\""
+  },
+  "live": {
+    "url": "https://ai.generalsvc.com/",
+    "health": "https://ai.generalsvc.com/"
+  },
+  "deploy": "vps",
+  "capsule": "agentic_workspace:knowledge/projects/argus.md"
+}
